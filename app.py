@@ -121,6 +121,8 @@ UTD_CS_CATALOG = {
     "ECS2390": {"title": "Professional and Technical Communication", "credits": 3, "prereqs": ["RHET1302"]},
     "GOVT2305": {"title": "American National Government", "credits": 3, "prereqs": []},
     "GOVT2306": {"title": "State and Local Government", "credits": 3, "prereqs": []},
+    "ECS1100": {"title": "Introduction to Engineering and Computer Science", "credits": 1, "prereqs": []},
+    "CS1200": {"title": "Introduction to Computer Science and Software Engineering", "credits": 3, "prereqs": []},
     "ECS1210": {"title": "Foundations in Engineering and Computer Science", "credits": 2, "prereqs": []},
     "MATH2413": {"title": "Differential Calculus", "credits": 4, "prereqs": []},
     "MATH2414": {"title": "Integral Calculus", "credits": 4, "prereqs": ["MATH2413"]},
@@ -161,8 +163,8 @@ COURSE_MAPS = {
     "25-26": {
         "label": "UTD 2025-2026 Catalog",
         "terms": [
-            ["RHET1302", "MATH2413", "CS1436", "PHYS2325"],
-            ["GOVT2305", "MATH2414", "CS1337", "CS2305"],
+            ["RHET1302", "MATH2413", "ECS1100", "CS1436"],
+            ["GOVT2305", "MATH2414", "CS1200", "CS1337"],
             ["GOVT2306", "PHYS2125", "CS2336", "LPC"],
             ["ECS2390", "MATH2418", "CS3345", "COMP_AREA"],
             ["LIFE_PHYS", "CS2340", "CS3377", "CREATIVE_ARTS"],
@@ -174,8 +176,8 @@ COURSE_MAPS = {
     "26-27": {
         "label": "UTD 2026-2027 Catalog",
         "terms": [
-            ["RHET1302", "MATH2413", "CS1436", "PHYS2325"],
-            ["GOVT2305", "MATH2414", "CS1337", "CS2305"],
+            ["RHET1302", "MATH2413", "ECS1100", "CS1436"],
+            ["GOVT2305", "MATH2414", "CS1200", "CS1337"],
             ["GOVT2306", "PHYS2125", "CS2336", "LPC"],
             ["ECS2390", "MATH2418", "CS3345", "COMP_AREA"],
             ["LIFE_PHYS", "CS2340", "CS3377", "CREATIVE_ARTS"],

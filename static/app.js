@@ -1,5 +1,5 @@
-﻿const GRADE_OPTIONS = ['', 'A', 'B', 'C', 'D', 'F', 'T'];
-const PASSING_GRADES = new Set(['A', 'B', 'C', 'T']);
+﻿const GRADE_OPTIONS = ['', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F', 'T'];
+const PASSING_GRADES = new Set(['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'T']);
 
 const mapSelect = document.getElementById('mapSelect');
 const completedInput = document.getElementById('completedInput');
@@ -96,33 +96,47 @@ function renderRoadmap(roadmap, selectedMap) {
     `;
     outputContainer.appendChild(header);
 
+    const mapGrid = document.createElement('div');
+    mapGrid.className = 'map-grid';
+
     roadmap.forEach((semester, index) => {
         let coursesHtml = '';
         semester.courses.forEach(course => {
             const completedBadge = course.completed ? '<span class="badge bg-success ms-2">Completed</span>' : '';
+            const prereqText = course.prereqs.length ? course.prereqs.join(', ') : 'None';
             coursesHtml += `
-                <div class="d-flex justify-content-between align-items-center p-3 mb-2 bg-white rounded border shadow-sm">
-                    <div>
-                        <span class="badge course-badge me-2 p-2">${course.id}</span>
-                        <span class="fw-semibold text-dark">${course.title}</span>
-                        ${completedBadge}
+                <div class="map-node shadow-sm rounded bg-white p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <span class="badge course-badge me-2 p-2">${course.id}</span>
+                            <span class="fw-semibold text-dark">${course.title}</span>
+                        </div>
+                        <span class="text-muted small fw-bold">${course.credits} cr</span>
                     </div>
-                    <span class="text-muted small fw-bold">${course.credits} credits</span>
+                    <div class="small text-secondary mb-2">Prereqs: ${prereqText}</div>
+                    ${completedBadge}
                 </div>
             `;
         });
 
         const semCard = document.createElement('div');
-        semCard.className = 'card semester-card mb-4 border-0 shadow-sm';
+        semCard.className = 'map-column';
         semCard.innerHTML = `
-            <div class="card-header bg-light d-flex justify-content-between border-0 py-3">
-                <h5 class="mb-0 fw-bold text-success">Semester ${index + 1}</h5>
-                <span class="badge bg-secondary rounded-pill p-2">${semester.credits} Planned Credits</span>
+            <div class="map-term-card rounded-3 shadow-sm p-3 bg-light">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="mb-1 fw-bold text-success">Semester ${index + 1}</h5>
+                        <div class="small text-muted">${semester.credits} planned credits</div>
+                    </div>
+                    <span class="badge bg-primary rounded-pill">Term ${index + 1}</span>
+                </div>
+                <div>${coursesHtml}</div>
             </div>
-            <div class="card-body bg-light pt-0">${coursesHtml}</div>
         `;
-        outputContainer.appendChild(semCard);
+        mapGrid.appendChild(semCard);
     });
+
+    outputContainer.appendChild(mapGrid);
 }
 
 function renderMapPreview(selectedMap) {
@@ -139,24 +153,33 @@ function renderMapPreview(selectedMap) {
         let termCredits = 0;
         const coursesHtml = term.map(course => {
             termCredits += course.credits;
+            const prereqText = course.prereqs && course.prereqs.length ? course.prereqs.join(', ') : 'None';
             return `
-                <div class="d-flex justify-content-between align-items-center p-3 mb-2 bg-white rounded border shadow-sm">
-                    <div>
-                        <span class="badge course-badge me-2 p-2">${course.id}</span>
-                        <span class="fw-semibold text-dark">${course.title}</span>
+                <div class="map-node shadow-sm rounded bg-white p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <span class="badge course-badge me-2 p-2">${course.id}</span>
+                            <span class="fw-semibold text-dark">${course.title}</span>
+                        </div>
+                        <span class="text-muted small fw-bold">${course.credits} cr</span>
                     </div>
-                    <span class="text-muted small fw-bold">${course.credits} credits</span>
+                    <div class="small text-secondary">Prereqs: ${prereqText}</div>
                 </div>
             `;
         }).join('');
         totalCredits += termCredits;
         return `
-            <div class="card semester-card mb-4 border-0 shadow-sm">
-                <div class="card-header bg-light d-flex justify-content-between border-0 py-3">
-                    <h5 class="mb-0 fw-bold text-success">Semester ${index + 1}</h5>
-                    <span class="badge bg-secondary rounded-pill p-2">${termCredits} Credits</span>
+            <div class="map-column">
+                <div class="map-term-card rounded-3 shadow-sm p-3 bg-light mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h5 class="mb-1 fw-bold text-success">Semester ${index + 1}</h5>
+                            <div class="small text-muted">${termCredits} credits</div>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">Term ${index + 1}</span>
+                    </div>
+                    <div>${coursesHtml}</div>
                 </div>
-                <div class="card-body bg-light pt-0">${coursesHtml}</div>
             </div>
         `;
     }).join('');

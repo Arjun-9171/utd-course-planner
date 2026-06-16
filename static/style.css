@@ -17,3 +17,31 @@ body {
     color: #154734;
     font-weight: 600;
 }
+
+.map-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+}
+
+.map-column {
+    flex: 1 1 280px;
+    min-width: 260px;
+}
+
+.map-term-card {
+    border: 1px solid rgba(21, 71, 52, 0.12);
+}
+
+.map-node {
+    border: 1px solid rgba(21, 71, 52, 0.08);
+}
+
+.map-node .course-badge {
+    background-color: #f1f7f4;
+}
+
+.map-node .text-secondary {
+    color: #5a6d65;
+}

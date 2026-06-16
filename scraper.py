@@ -1,176 +1,169 @@
 """
 scraper.py
 
-Scrapes course data from the UTD undergraduate Computer Science catalog page
-and uploads each course document to Firestore collection `courses`.
+Scrapes UTD undergraduate course data from the catalog index and uploads
+all extracted courses to Firestore collection `courses`.
 
 Usage:
   python scraper.py
 
-Options:
-  --url URL         : Override default catalog URL
-  --limit N         : Limit number of courses (for testing)
-  --sleep SEC       : Seconds to sleep between requests (default 1.0)
-  --dry-run         : Parse but do not upload to Firestore
-
 Requirements:
   pip install requests beautifulsoup4 firebase-admin
 
-Assumes `firebase-key.json` is present in the current working directory.
+This script also ensures `.gitignore` exists and contains `firebase-key.json`.
 """
+
+import argparse
+import json
+import logging
+import os
+import re
+import time
+from typing import List, Dict, Optional
 
 import requests
 from bs4 import BeautifulSoup
-import re
-import time
-import json
-import os
-import argparse
-import logging
-from typing import List, Dict
 
-# Firebase imports are optional; if unavailable we can run in dry-run mode
 try:
     import firebase_admin
     from firebase_admin import credentials, firestore
-except Exception:
+except ImportError:
     firebase_admin = None
     credentials = None
     firestore = None
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
-DEFAULT_URL = "https://catalog.utdallas.edu/2025/undergraduate/programs/ecs/computer-science"
-FIREBASE_KEY = os.getenv("FIREBASE_KEY_PATH", "firebase-key.json")
+ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+MAIN_INDEX_URL = "https://catalog.utdallas.edu/2025/undergraduate/courses"
+BASE_URL = "https://catalog.utdallas.edu"
+GITIGNORE_NAME = ".gitignore"
+FIREBASE_KEY_NAME = "firebase-key.json"
 
-COURSE_CODE_RE = re.compile(r"\b([A-Z]{2,4})\s*-?\s*(\d{3,4})\b")
-CRED_RE = re.compile(r"(\d+)\s*(?:semester\s*)?(?:credit|credit hours)", re.IGNORECASE)
+COURSE_CODE_RE = re.compile(r"\b([A-Z]{2,5})\s*-?\s*(\d{3,4})\b")
+CREDIT_RE = re.compile(r"(\d+)\s*(?:-\s*\d+)?\s*(?:semester\s*)?(?:credit|credit hour|credit hours)", re.IGNORECASE)
+SUBJECT_LINK_RE = re.compile(r"^/2025/undergraduate/courses/([A-Za-z]{2,5})$")
+SUBJECT_TEXT_RE = re.compile(r"^[A-Z]{2,5}$")
 
 
-def normalize_course_id(dept: str, num: str) -> str:
-    return f"{dept.upper()}{num}"
+def ensure_gitignore() -> None:
+    gitignore_path = os.path.join(ROOT_DIR, GITIGNORE_NAME)
+    if not os.path.exists(gitignore_path):
+        with open(gitignore_path, "w", encoding="utf-8") as f:
+            f.write(f"# Local ignores\n{FIREBASE_KEY_NAME}\n")
+        logging.info("Created %s and added %s", GITIGNORE_NAME, FIREBASE_KEY_NAME)
+        return
+
+    with open(gitignore_path, "r", encoding="utf-8") as f:
+        lines = [line.rstrip("\n") for line in f]
+
+    if FIREBASE_KEY_NAME not in lines:
+        if lines and lines[-1].strip() != "":
+            lines.append("")
+        lines.append(FIREBASE_KEY_NAME)
+        with open(gitignore_path, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+        logging.info("Added %s to %s", FIREBASE_KEY_NAME, GITIGNORE_NAME)
+    else:
+        logging.info("%s already contains %s", GITIGNORE_NAME, FIREBASE_KEY_NAME)
 
 
-def extract_course_heading(soup: BeautifulSoup) -> Dict[str, str]:
-    """Try to find course code, title and credits from page soup."""
-    text = soup.get_text(" ", strip=True)
+def fetch_soup(url: str, session: requests.Session) -> BeautifulSoup:
+    response = session.get(url, timeout=30)
+    response.raise_for_status()
+    return BeautifulSoup(response.text, "html.parser")
 
-    # Try to find a heading-like line that contains code + title + credits
-    # Search for patterns like "CS 1337 - Computer Science I (3 semester credit hours)"
-    heading_match = re.search(r"([A-Z]{2,4})\s*-?\s*(\d{3,4})[\s\S]{0,120}?([-–—:\.]\s*)?([A-Za-z0-9 ,&'\-/\(\)]+?)\s*\(?\s*(\d+)\s*(?:semester)?\s*(?:credit|credit hours)", text)
-    if heading_match:
-        dept, num, _, title, credits = heading_match.groups()
-        return {"dept": dept, "number": num, "title": title.strip(". "), "credits": int(credits)}
 
-    # Fallback: find first course code appearance and try to get title and credits nearby
-    code_search = COURSE_CODE_RE.search(text)
-    if code_search:
-        dept, num = code_search.groups()
-        # Attempt to find credit near code
-        slice_start = max(0, code_search.start() - 200)
-        slice_end = min(len(text), code_search.end() + 300)
-        window = text[slice_start:slice_end]
-        cred_match = CRED_RE.search(window)
-        credits = int(cred_match.group(1)) if cred_match else None
-        # heuristically extract title: the words after the code up to a period or credits phrase
-        after = text[code_search.end():code_search.end()+200]
-        after = after.strip(" .-–—:\n")
-        # cut title at first parentheses or credit phrase
-        title_cut = re.split(r"\(|\d+\s*(?:semester)?\s*(?:credit|credit hours)", after)[0]
-        title = title_cut.split(". ")[0].strip(" .-")
-        return {"dept": dept, "number": num, "title": title or "", "credits": credits or 0}
+def find_subject_urls(session: requests.Session) -> List[str]:
+    logging.info("Fetching subject index page: %s", MAIN_INDEX_URL)
+    soup = fetch_soup(MAIN_INDEX_URL, session)
+    subject_urls = set()
 
-    # Nothing found
-    return {"dept": "", "number": "", "title": "", "credits": 0}
+    for a in soup.find_all("a", href=True):
+        text = a.get_text(" ", strip=True).strip()
+        href = a["href"].strip()
+        if SUBJECT_TEXT_RE.fullmatch(text) and SUBJECT_LINK_RE.fullmatch(href):
+            subject_urls.add(requests.compat.urljoin(BASE_URL, href))
+
+    logging.info("Found %d subject pages", len(subject_urls))
+    return sorted(subject_urls)
 
 
 def extract_prereqs(text: str) -> List[str]:
-    """Find prerequisite course codes in a block of text."""
-    # Look for the Prerequisite(s) line
-    m = re.search(r"Prerequisite[s]?:\s*([^\n\r]+)", text, re.IGNORECASE)
-    block = m.group(1) if m else text
-    codes = COURSE_CODE_RE.findall(block)
-    normalized = [normalize_course_id(dept, num) for dept, num in codes]
-    # dedupe while preserving order
+    match = re.search(r"Prerequisite[s]?:\s*(.*?)(?=(?:Corequisite|Co-requisite|Prerequisite[s]?:|Note:|$))", text, re.IGNORECASE | re.DOTALL)
+    prereq_text = match.group(1) if match else ""
+    codes = COURSE_CODE_RE.findall(prereq_text)
+    normalized = []
     seen = set()
-    out = []
-    for c in normalized:
-        if c not in seen:
-            out.append(c)
-            seen.add(c)
-    return out
+    for subject, number in codes:
+        course_id = f"{subject.upper()}{number}"
+        if course_id not in seen:
+            normalized.append(course_id)
+            seen.add(course_id)
+    return normalized
 
 
-def find_course_links(main_url: str, session: requests.Session) -> List[str]:
-    """Find candidate links on the main catalog page that likely point to course descriptions."""
-    logging.info("Fetching main catalog page: %s", main_url)
-    r = session.get(main_url, timeout=20)
-    r.raise_for_status()
-    soup = BeautifulSoup(r.text, "html.parser")
+def extract_course_data(record_text: str) -> Optional[Dict[str, object]]:
+    record_text = re.sub(r"\s+", " ", record_text).strip()
+    code_match = COURSE_CODE_RE.search(record_text)
+    if not code_match:
+        return None
 
-    links = []
+    subject, number = code_match.groups()
+    course_id = f"{subject.upper()}{number}"
+    remainder = record_text[code_match.end():].strip()
+
+    title_match = re.match(r"[-–—:\s]*([^()\d]+?)(?:\(|\d+\s*(?:-\s*\d+)?\s*(?:semester\s*)?(?:credit|credit hour|credit hours)|$)", remainder)
+    title = title_match.group(1).strip(" .,-–—:") if title_match else ""
+    if not title:
+        title = remainder.split("(", 1)[0].strip(" .,-–—:")
+
+    credits = 0
+    credit_match = CREDIT_RE.search(remainder) or CREDIT_RE.search(record_text)
+    if credit_match:
+        try:
+            credits = int(credit_match.group(1))
+        except ValueError:
+            credits = 0
+
+    prereqs = extract_prereqs(record_text)
+
+    return {
+        "id": course_id,
+        "subject": subject.upper(),
+        "title": title,
+        "credits": credits,
+        "prereqs": prereqs,
+    }
+
+
+def parse_subject_page(subject_url: str, session: requests.Session) -> List[Dict[str, object]]:
+    logging.info("Fetching subject page: %s", subject_url)
+    soup = fetch_soup(subject_url, session)
+    courses: List[Dict[str, object]] = []
+    seen_ids = set()
+
     for a in soup.find_all("a", href=True):
-        text = (a.get_text(" ", strip=True) or "")
-        # If link text contains a course code, treat it as a course link
-        if COURSE_CODE_RE.search(text):
-            href = a["href"]
-            # build absolute URL if necessary
-            if href.startswith("/"):
-                base = re.match(r"(https?://[^/]+)", main_url).group(1)
-                href = base + href
-            elif not href.startswith("http"):
-                href = requests.compat.urljoin(main_url, href)
-            links.append(href)
+        link_text = a.get_text(" ", strip=True)
+        if not COURSE_CODE_RE.match(link_text):
+            continue
 
-    # dedupe preserving order
-    seen = set()
-    out = []
-    for l in links:
-        if l not in seen:
-            out.append(l)
-            seen.add(l)
-    logging.info("Found %d candidate course links", len(out))
-    return out
+        block = a
+        while block and block.name not in ("p", "div"):
+            block = block.parent
+        if not block:
+            continue
 
+        record_text = block.get_text(" ", strip=True)
+        course = extract_course_data(record_text)
+        if not course or course["id"] in seen_ids:
+            continue
 
-def parse_course_page(url: str, session: requests.Session) -> Dict:
-    logging.info("Parsing %s", url)
-    try:
-        r = session.get(url, timeout=20)
-        r.raise_for_status()
-    except Exception as e:
-        logging.warning("Failed to fetch %s: %s", url, e)
-        return None
+        seen_ids.add(course["id"])
+        courses.append(course)
 
-    soup = BeautifulSoup(r.text, "html.parser")
-    heading = extract_course_heading(soup)
-    page_text = soup.get_text(" ", strip=True)
-    prereqs = extract_prereqs(page_text)
-
-    dept = heading.get("dept")
-    num = heading.get("number")
-    title = heading.get("title") or ""
-    credits = heading.get("credits") or 0
-
-    if not dept or not num:
-        # try to extract from URL as last resort
-        uu = re.search(r"([A-Z]{2,4})[-_ ]?(\d{3,4})", url, re.IGNORECASE)
-        if uu:
-            dept, num = uu.groups()
-
-    if not dept or not num:
-        logging.warning("Could not determine course code for %s", url)
-        return None
-
-    course_id = normalize_course_id(dept, num)
-
-    # Ensure credits is int
-    try:
-        credits = int(credits)
-    except Exception:
-        credits = 0
-
-    return {"id": course_id, "title": title, "credits": credits, "prereqs": prereqs}
+    logging.info("Parsed %d courses from %s", len(courses), subject_url)
+    return courses
 
 
 def init_firestore(key_path: str):
@@ -178,77 +171,102 @@ def init_firestore(key_path: str):
         raise RuntimeError("firebase_admin package is not installed")
     if not os.path.isfile(key_path):
         raise FileNotFoundError(f"Firebase key file not found: {key_path}")
-
-    # Avoid initializing twice (Flask dev server or repeated runs)
     if not getattr(firebase_admin, "_apps", None):
         cred = credentials.Certificate(key_path)
         firebase_admin.initialize_app(cred)
     return firestore.client()
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--url", default=DEFAULT_URL)
-    parser.add_argument("--limit", type=int, default=0, help="Limit number of courses to fetch (0 = no limit)")
-    parser.add_argument("--sleep", type=float, default=1.0, help="Seconds to sleep between requests")
-    parser.add_argument("--dry-run", action="store_true", help="Do not upload to Firestore; instead save to local JSON")
-    parser.add_argument("--key", default=FIREBASE_KEY, help="Path to firebase service account JSON")
+def save_local_json(courses: List[Dict[str, object]], path: str) -> None:
+    output = {
+        course["id"]: {
+            "title": course["title"],
+            "subject": course["subject"],
+            "credits": course["credits"],
+            "prereqs": course["prereqs"],
+        }
+        for course in courses
+    }
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(output, f, indent=2, ensure_ascii=False)
+    logging.info("Saved %d courses to %s", len(output), path)
+
+
+def upload_to_firestore(courses: List[Dict[str, object]], key_path: str) -> None:
+    db = init_firestore(key_path)
+    failures = []
+    for course in courses:
+        payload = {
+            "title": course["title"],
+            "subject": course["subject"],
+            "credits": course["credits"],
+            "prereqs": course["prereqs"],
+        }
+        try:
+            db.collection("courses").document(course["id"]).set(payload)
+            logging.info("Uploaded %s", course["id"])
+        except Exception as exc:
+            logging.error("Failed to upload %s: %s", course["id"], exc)
+            failures.append(course["id"])
+    logging.info("Upload finished: %d succeeded, %d failed", len(courses) - len(failures), len(failures))
+    if failures:
+        logging.warning("Upload failures: %s", ", ".join(failures))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Scrape UTD undergraduate courses and upload to Firestore")
+    parser.add_argument("--key", default=os.path.join(ROOT_DIR, FIREBASE_KEY_NAME), help="Path to Firebase service account JSON")
+    parser.add_argument("--sleep", type=float, default=1.0, help="Seconds to sleep between subject page requests")
+    parser.add_argument("--dry-run", action="store_true", help="Parse courses without uploading to Firestore")
+    parser.add_argument("--limit", type=int, default=0, help="Limit number of subject pages to fetch (0 = all)")
     args = parser.parse_args()
 
-    session = requests.Session()
-    course_links = find_course_links(args.url, session)
+    ensure_gitignore()
 
-    results = []
-    for i, link in enumerate(course_links):
-        if args.limit and i >= args.limit:
-            break
-        course = parse_course_page(link, session)
-        if course:
-            results.append(course)
+    session = requests.Session()
+    try:
+        subject_urls = find_subject_urls(session)
+    except Exception as exc:
+        logging.error("Unable to fetch course index: %s", exc)
+        return
+
+    if args.limit > 0:
+        subject_urls = subject_urls[: args.limit]
+
+    all_courses: List[Dict[str, object]] = []
+    seen_ids = set()
+    for subject_url in subject_urls:
+        try:
+            courses = parse_subject_page(subject_url, session)
+        except Exception as exc:
+            logging.warning("Skipping %s because of error: %s", subject_url, exc)
+            continue
+
+        for course in courses:
+            if course["id"] in seen_ids:
+                continue
+            seen_ids.add(course["id"])
+            all_courses.append(course)
+
         time.sleep(max(0.1, args.sleep))
 
-    if not results:
-        logging.error("No courses parsed; exiting")
+    if not all_courses:
+        logging.error("No courses extracted")
         return
 
-    # Prepare dicts for upload
-    docs = {}
-    for c in results:
-        docs[c["id"]] = {"title": c["title"], "credits": c["credits"], "prereqs": c["prereqs"]}
+    save_local_json(all_courses, os.path.join(ROOT_DIR, "courses_export.json"))
 
-    if args.dry_run or firebase_admin is None:
-        # Save to local JSON and print summary
-        out_path = "courses_export.json"
-        with open(out_path, "w", encoding="utf-8") as f:
-            json.dump(docs, f, indent=2)
-        logging.info("Wrote %d course entries to %s", len(docs), out_path)
+    if args.dry_run:
+        logging.info("Dry run complete; skipping Firestore upload")
         if firebase_admin is None:
-            logging.warning("firebase_admin not available; run `pip install firebase-admin` and provide --key to upload")
+            logging.warning("Install firebase-admin to enable upload")
         return
 
-    # Upload to Firestore
     try:
-        db = init_firestore(args.key)
-    except Exception as e:
-        logging.error("Failed to initialize Firestore: %s", e)
-        # fallback: write JSON
-        with open("courses_export.json", "w", encoding="utf-8") as f:
-            json.dump(docs, f, indent=2)
-        logging.info("Saved output to courses_export.json")
-        return
-
-    failed = []
-    for cid, payload in docs.items():
-        try:
-            db.collection("courses").document(cid).set(payload)
-            logging.info("Uploaded %s", cid)
-        except Exception as e:
-            logging.error("Failed to upload %s: %s", cid, e)
-            failed.append(cid)
-
-    logging.info("Upload complete: %d succeeded, %d failed", len(docs) - len(failed), len(failed))
-    if failed:
-        logging.warning("Failed uploads: %s", ",".join(failed))
+        upload_to_firestore(all_courses, args.key)
+    except Exception as exc:
+        logging.error("Failed to upload courses: %s", exc)
+        logging.info("Saved parsed course data to courses_export.json")
 
 
 if __name__ == "__main__":
