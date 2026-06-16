@@ -10,9 +10,26 @@
 <body class="bg-light">
 
     <div id="auth-gate" class="container d-flex justify-content-center align-items-center min-vh-100">
-        <div class="card p-5 text-center shadow-lg border-0 rounded-3" style="max-width: 450px; width: 100%;">
+        <div class="card p-4 shadow-lg border-0 rounded-3" style="max-width: 520px; width: 100%;">
             <h2 class="fw-bold mb-3 text-success">☄️ UTD Course Planner</h2>
-            <p class="text-muted mb-4">Please sign in with your Google account to manage your graduation path.</p>
+            <p class="text-muted mb-4">Use email/password or Google to log in and manage your graduation path.</p>
+            <div id="authMessage"></div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Email</label>
+                <input id="emailInput" type="email" class="form-control form-control-lg" placeholder="example@gmail.com" autocomplete="email">
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Password</label>
+                <input id="passwordInput" type="password" class="form-control form-control-lg" placeholder="Enter your password" autocomplete="current-password">
+            </div>
+            <div class="d-grid gap-2 mb-3">
+                <button id="emailSignInBtn" class="btn btn-primary btn-lg fw-bold">Sign in with Email</button>
+                <button id="registerBtn" class="btn btn-outline-primary btn-lg fw-bold">Create Account</button>
+            </div>
+            <div class="text-center mb-3">
+                <button id="forgotPasswordBtn" type="button" class="btn btn-link small">Forgot password?</button>
+            </div>
+            <div class="text-center text-secondary mb-3">OR</div>
             <button id="loginBtn" class="btn btn-outline-dark btn-lg w-100 d-flex align-items-center justify-content-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-google" viewBox="0 0 16 16">
                     <path d="M15.545 6.558a9.42 9.42 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.689 7.689 0 0 1 5.352 2.082l-2.284 2.284A4.347 4.347 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.792 4.792 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.702 3.702 0 0 0 1.599-2.431H8v-3.08h7.545z"/>
@@ -99,7 +116,7 @@
     <script type="module">
        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
        import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-analytics.js";
-       import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+       import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "{{ firebase_config.apiKey }}",
@@ -119,6 +136,13 @@
         window.auth = auth;
         window.signInWithGoogle = () => signInWithPopup(auth, provider);
         window.logoutUser = () => signOut(auth);
+        window.signInWithEmail = (email, password) => signInWithEmailAndPassword(auth, email, password);
+        window.registerWithEmail = async (email, password) => {
+            const result = await createUserWithEmailAndPassword(auth, email, password);
+            await sendEmailVerification(result.user);
+            return result;
+        };
+        window.resetPassword = (email) => sendPasswordResetEmail(auth, email);
 
         const authGate = document.getElementById('auth-gate');
         const appContainer = document.getElementById('app-container');
@@ -128,7 +152,9 @@
             if (user) {
                 authGate.classList.add('d-none');
                 appContainer.classList.remove('d-none');
-                userDisplay.textContent = `Hello, ${user.displayName}`;
+                const name = user.displayName || user.email || 'Student';
+                const verified = user.emailVerified ? '' : ' — verify your email to complete setup';
+                userDisplay.textContent = `Hello, ${name}${verified}`;
             } else {
                 authGate.classList.remove('d-none');
                 appContainer.classList.add('d-none');

@@ -1,5 +1,17 @@
 ﻿const GRADE_OPTIONS = ['', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F', 'T'];
 const PASSING_GRADES = new Set(['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'T']);
+const GRADE_POINTS = {
+    'A+': 4.0,
+    'A': 4.0,
+    'B+': 3.330,
+    'B': 3.0,
+    'B-': 2.670,
+    'C+': 2.330,
+    'C': 2.0,
+    'C-': 1.670,
+    'D': 1.0,
+    'F': 0.0
+};
 
 const mapSelect = document.getElementById('mapSelect');
 const completedInput = document.getElementById('completedInput');
@@ -7,11 +19,75 @@ const creditInput = document.getElementById('creditInput');
 const outputContainer = document.getElementById('outputContainer');
 const builderContainer = document.getElementById('builderContainer');
 const previewContainer = document.getElementById('previewContainer');
+const previewCard = previewContainer ? previewContainer.closest('.card') : null;
+const emailInput = document.getElementById('emailInput');
+const passwordInput = document.getElementById('passwordInput');
+const authMessage = document.getElementById('authMessage');
+const emailSignInBtn = document.getElementById('emailSignInBtn');
+const registerBtn = document.getElementById('registerBtn');
+const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+
+function displayAuthMessage(type, message) {
+    if (!authMessage) return;
+    authMessage.innerHTML = `<div class="alert alert-${type} py-2 mb-3">${message}</div>`;
+}
 
 let catalogData = {};
 let currentMap = mapSelect ? mapSelect.value : '25-26';
 let completedSet = new Set();
 let builderState = { semesters: [] };
+
+function parseCourseCredits(courseId) {
+    if (!courseId) return 0;
+    const courseData = catalogData[courseId];
+    if (courseData && typeof courseData.credits === 'number') {
+        return Number(courseData.credits);
+    }
+    const match = courseId.match(/(\d+)/);
+    if (!match) return 0;
+    const digits = match[1];
+    if (digits.length >= 2) {
+        return Number(digits[1]) || 0;
+    }
+    return Number(digits[0]) || 0;
+}
+
+function calculateGPA() {
+    const semesterGPAs = [];
+    let totalQuality = 0;
+    let totalCredits = 0;
+
+    builderState.semesters.forEach(semester => {
+        let semQuality = 0;
+        let semCredits = 0;
+
+        semester.rows.forEach(row => {
+            const grade = row.grade;
+            const courseId = row.courseId;
+            if (!courseId || !grade || grade === 'T') return;
+            const points = GRADE_POINTS[grade];
+            if (points === undefined) return;
+            const credits = parseCourseCredits(courseId);
+            if (credits <= 0) return;
+            semQuality += points * credits;
+            semCredits += credits;
+        });
+
+        if (semCredits > 0) {
+            semesterGPAs.push(Number((semQuality / semCredits).toFixed(3)));
+            totalQuality += semQuality;
+            totalCredits += semCredits;
+        } else {
+            semesterGPAs.push(null);
+        }
+    });
+
+    return {
+        semesterGPAs,
+        totalGPA: totalCredits > 0 ? Number((totalQuality / totalCredits).toFixed(3)) : null,
+        totalCredits
+    };
+}
 
 if (mapSelect && previewContainer) {
     renderMapPreview(currentMap);
@@ -20,12 +96,62 @@ if (mapSelect && previewContainer) {
 
 // Auth Event Listeners
 document.getElementById('loginBtn').addEventListener('click', () => {
-    window.signInWithGoogle().catch(err => console.error('Login Error: ', err));
+    window.signInWithGoogle().catch(err => displayAuthMessage('danger', `Google login failed: ${err.message || err}`));
 });
 
 document.getElementById('logoutBtn').addEventListener('click', () => {
     window.logoutUser().catch(err => console.error('Logout Error: ', err));
 });
+
+if (emailSignInBtn) {
+    emailSignInBtn.addEventListener('click', async () => {
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+        if (!email || !password) {
+            displayAuthMessage('warning', 'Enter both email and password.');
+            return;
+        }
+        try {
+            await window.signInWithEmail(email, password);
+            displayAuthMessage('success', 'Signed in successfully.');
+        } catch (err) {
+            displayAuthMessage('danger', `Email sign-in failed: ${err.message || err}`);
+        }
+    });
+}
+
+if (registerBtn) {
+    registerBtn.addEventListener('click', async () => {
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+        if (!email || !password) {
+            displayAuthMessage('warning', 'Enter both email and password before creating an account.');
+            return;
+        }
+        try {
+            await window.registerWithEmail(email, password);
+            displayAuthMessage('success', 'Account created. Verification email sent.');
+        } catch (err) {
+            displayAuthMessage('danger', `Account creation failed: ${err.message || err}`);
+        }
+    });
+}
+
+if (forgotPasswordBtn) {
+    forgotPasswordBtn.addEventListener('click', async () => {
+        const email = emailInput.value.trim();
+        if (!email) {
+            displayAuthMessage('warning', 'Enter your email to reset your password.');
+            return;
+        }
+        try {
+            await window.resetPassword(email);
+            displayAuthMessage('success', 'Password reset sent. Check your inbox.');
+        } catch (err) {
+            displayAuthMessage('danger', `Password reset failed: ${err.message || err}`);
+        }
+    });
+}
 
 // Planner Engine
 document.getElementById('plannerForm').addEventListener('submit', async (e) => {
@@ -64,9 +190,15 @@ document.getElementById('plannerForm').addEventListener('submit', async (e) => {
 
         renderRoadmap(data.roadmap, currentMap);
         initializeBuilder(data.roadmap);
+        if (previewCard) previewCard.style.display = 'none';
+        
+        if (emailInput && passwordInput) {
+            emailInput.value = '';
+            passwordInput.value = '';
+        }
     } catch (err) {
-        outputContainer.innerHTML = `<div class="alert alert-danger">${err.message}</div>`;
-        builderContainer.innerHTML = '';
+        console.error(err);
+        outputContainer.innerHTML = `<div class="alert alert-danger">Unable to generate roadmap. Please try again.</div>`;
     }
 });
 
@@ -204,8 +336,8 @@ function renderMapPreview(selectedMap) {
 
 function initializeBuilder(roadmap) {
     builderState.semesters = roadmap.map(term => {
-        const rows = term.courses.filter(course => !course.completed).map(course => ({ courseId: course.id, grade: '' }));
-        if (rows.length === 0) rows.push({ courseId: '', grade: '' });
+        const rows = term.courses.filter(course => !course.completed).map(course => ({ courseId: course.id, grade: '', overridePrereqs: false }));
+        if (rows.length === 0) rows.push({ courseId: '', grade: '', overridePrereqs: false });
         return { rows };
     });
 
@@ -272,6 +404,16 @@ function renderBuilderRow(semIndex, rowIndex, row) {
         return `<option value="${grade}" ${selected}>${label}</option>`;
     }).join('');
 
+    const courseData = row.courseId ? (catalogData[row.courseId] || { prereqs: [] }) : { prereqs: [] };
+    const prereqs = courseData.prereqs || [];
+    const overrideChecked = row.overridePrereqs ? 'checked' : '';
+    const overrideHtml = prereqs.length ? `
+        <div class="form-check mt-3">
+            <input class="form-check-input builder-override-prereq" type="checkbox" value="1" id="override-${semIndex}-${rowIndex}" data-sem="${semIndex}" data-row="${rowIndex}" ${overrideChecked}>
+            <label class="form-check-label" for="override-${semIndex}-${rowIndex}">Mark prerequisites satisfied by transfer/test-out</label>
+        </div>
+    ` : '';
+
     return `
         <div class="builder-row mb-3 p-3 rounded border bg-white">
             <div class="row g-3 align-items-end">
@@ -292,6 +434,7 @@ function renderBuilderRow(semIndex, rowIndex, row) {
                     <button type="button" class="btn btn-outline-danger btn-sm builder-remove-course" data-sem="${semIndex}" data-row="${rowIndex}">Remove</button>
                 </div>
             </div>
+            ${overrideHtml}
             <div id="row-info-${semIndex}-${rowIndex}" class="mt-3 text-muted small"></div>
         </div>
     `;
@@ -322,7 +465,7 @@ function attachBuilderListeners() {
             const rowIndex = Number(event.target.dataset.row);
             builderState.semesters[semIndex].rows.splice(rowIndex, 1);
             if (builderState.semesters[semIndex].rows.length === 0) {
-                builderState.semesters[semIndex].rows.push({ courseId: '', grade: '' });
+                builderState.semesters[semIndex].rows.push({ courseId: '', grade: '', overridePrereqs: false });
             }
             renderSemesterBuilder();
         });
@@ -331,7 +474,16 @@ function attachBuilderListeners() {
     document.querySelectorAll('.builder-add-course').forEach(button => {
         button.addEventListener('click', event => {
             const semIndex = Number(event.target.dataset.sem);
-            builderState.semesters[semIndex].rows.push({ courseId: '', grade: '' });
+            builderState.semesters[semIndex].rows.push({ courseId: '', grade: '', overridePrereqs: false });
+            renderSemesterBuilder();
+        });
+    });
+
+    document.querySelectorAll('.builder-override-prereq').forEach(input => {
+        input.addEventListener('change', event => {
+            const semIndex = Number(event.target.dataset.sem);
+            const rowIndex = Number(event.target.dataset.row);
+            builderState.semesters[semIndex].rows[rowIndex].overridePrereqs = event.target.checked;
             renderSemesterBuilder();
         });
     });
@@ -367,11 +519,14 @@ function updateBuilderValidation() {
             const prereqs = courseData.prereqs || [];
             const passedBefore = buildPassedSet(semIndex);
             const missing = prereqs.filter(pr => !passedBefore.has(pr));
+            const overrideActive = row.overridePrereqs === true;
 
             let infoHtml = `<div><strong>Prereqs:</strong> ${prereqs.length ? prereqs.join(', ') : 'None'}</div>`;
-            if (missing.length) {
+            if (missing.length && !overrideActive) {
                 warnings.push(`Semester ${semIndex + 1}, ${row.courseId}: missing ${missing.join(', ')} before this term.`);
                 infoHtml += `<div class="text-danger">Missing prerequisite(s): ${missing.join(', ')}</div>`;
+            } else if (missing.length && overrideActive) {
+                infoHtml += `<div class="text-warning">Missing prerequisite(s) are overridden by the user.</div>`;
             } else {
                 infoHtml += `<div class="text-success">Prerequisites satisfied with prior courses.</div>`;
             }
@@ -390,16 +545,27 @@ function updateBuilderValidation() {
     });
 
     if (!summary) return;
-    if (warnings.length === 0) {
-        summary.innerHTML = `<div class="alert alert-success mb-0">No prerequisite or grade warnings detected. Your schedule plan looks valid.</div>`;
-    } else {
-        summary.innerHTML = `
-            <div class="alert alert-warning mb-0">
-                <strong>Validation warnings:</strong>
-                <ul class="mb-0 mt-2">
-                    ${warnings.slice(0, 6).map(w => `<li>${w}</li>`).join('')}
-                </ul>
+
+    const gpa = calculateGPA();
+    const semesterGpaHtml = gpa.semesterGPAs.map((value, idx) => {
+        const label = value === null ? 'N/A' : value.toFixed(3);
+        return `<div class="me-3"><strong>Sem ${idx + 1}:</strong> ${label}</div>`;
+    }).join('');
+
+    let gpaSummary = `
+        <div class="alert alert-info mb-3 py-3">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <div><strong>Semester GPA</strong></div>
+                ${semesterGpaHtml}
+                <div><strong>Total GPA:</strong> ${gpa.totalGPA === null ? 'N/A' : gpa.totalGPA.toFixed(3)}</div>
+                <div><strong>Graded Credits:</strong> ${gpa.totalCredits}</div>
             </div>
-        `;
+        </div>
+    `;
+
+    if (warnings.length === 0) {
+        summary.innerHTML = `${gpaSummary}<div class="alert alert-success mb-0">No prerequisite or grade warnings detected. Your schedule plan looks valid.</div>`;
+    } else {
+        summary.innerHTML = `${gpaSummary}<div class="alert alert-warning mb-0"><strong>Validation warnings:</strong><ul class="mb-0 mt-2">${warnings.slice(0, 6).map(w => `<li>${w}</li>`).join('')}</ul></div>`;
     }
 }
