@@ -45,6 +45,7 @@
                 <span class="navbar-brand mb-0 h1">☄️ UTD Degree Path Engine</span>
                 <div class="d-flex align-items-center gap-3">
                     <span id="user-display" class="text-white small fw-bold"></span>
+                    <button id="cometToggleBtn" class="btn btn-sm btn-outline-info">CometHelp</button>
                     <button id="logoutBtn" class="btn btn-sm btn-outline-light">Logout</button>
                 </div>
             </div>
@@ -85,30 +86,56 @@
                 </div>
 
                 <div class="col-lg-8">
-                    <div class="card shadow-sm border-0 rounded-3">
-                        <div class="card-body p-4">
-                            <h4 class="card-title mb-4 fw-bold text-dark">Generated Graduation Plan</h4>
-                            <div id="outputContainer">
-                                <div class="text-center py-5 text-muted">
-                                    <p class="lead mb-0">Set your variables and run the generator to trace optimal course flow.</p>
+                    <ul class="nav nav-tabs mb-3" id="mainTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="plan-tab" data-bs-toggle="tab" type="button" role="tab">Plan</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="comet-tab" data-bs-toggle="tab" type="button" role="tab">CometHelp</button>
+                        </li>
+                    </ul>
+
+                    <div id="planPane">
+                        <div class="card shadow-sm border-0 rounded-3">
+                            <div class="card-body p-4">
+                                <h4 class="card-title mb-4 fw-bold text-dark">Generated Graduation Plan</h4>
+                                <div id="outputContainer">
+                                    <div class="text-center py-5 text-muted">
+                                        <p class="lead mb-0">Set your variables and run the generator to trace optimal course flow.</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                        <div class="card shadow-sm border-0 rounded-3 mt-4">
+                            <div class="card-body p-4">
+                                <h4 class="card-title mb-4 fw-bold text-dark">Course Map Preview</h4>
+                                <div id="previewContainer">
+                                    <div class="text-center py-5 text-muted">
+                                        <p class="lead mb-0">Choose a map to preview the exact 25-26 or 26-27 course roadmap and average load.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <div id="builderContainer"></div>
+                        </div>
                     </div>
-                    <div class="card shadow-sm border-0 rounded-3 mt-4">
-                        <div class="card-body p-4">
-                            <h4 class="card-title mb-4 fw-bold text-dark">Course Map Preview</h4>
-                            <div id="previewContainer">
-                                <div class="text-center py-5 text-muted">
-                                    <p class="lead mb-0">Choose a map to preview the exact 25-26 or 26-27 course roadmap and average load.</p>
+
+                    <div id="cometPane" class="d-none">
+                        <div class="card shadow-sm border-0 rounded-3 mt-0">
+                            <div class="card-body p-4">
+                                <h4 class="card-title mb-3 fw-bold text-dark">CometHelp — AI Schedule Assistant</h4>
+                                <div id="cometChat" class="mb-3" style="min-height:240px; max-height:420px; overflow:auto; border:1px solid #eee; padding:12px; border-radius:8px; background:#fafafa;"></div>
+                                <div class="d-flex gap-2">
+                                    <input id="cometInput" class="form-control" placeholder="Ask CometHelp or click 'Analyze schedule'" />
+                                    <button id="cometSend" class="btn btn-primary">Send</button>
+                                    <button id="cometAnalyze" class="btn btn-outline-success">Analyze schedule</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-12">
-                    <div id="builderContainer"></div>
-                </div>
+                
             </div>
         </div>
     </div>

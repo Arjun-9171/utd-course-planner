@@ -26,6 +26,15 @@ const authMessage = document.getElementById('authMessage');
 const emailSignInBtn = document.getElementById('emailSignInBtn');
 const registerBtn = document.getElementById('registerBtn');
 const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+const cometToggleBtn = document.getElementById('cometToggleBtn');
+const planPane = document.getElementById('planPane');
+const cometPane = document.getElementById('cometPane');
+const cometChat = document.getElementById('cometChat');
+const cometInput = document.getElementById('cometInput');
+const cometSend = document.getElementById('cometSend');
+const cometAnalyze = document.getElementById('cometAnalyze');
+const planTabBtn = document.getElementById('plan-tab');
+const cometTabBtn = document.getElementById('comet-tab');
 
 function displayAuthMessage(type, message) {
     if (!authMessage) return;
@@ -568,4 +577,79 @@ function updateBuilderValidation() {
     } else {
         summary.innerHTML = `${gpaSummary}<div class="alert alert-warning mb-0"><strong>Validation warnings:</strong><ul class="mb-0 mt-2">${warnings.slice(0, 6).map(w => `<li>${w}</li>`).join('')}</ul></div>`;
     }
+}
+
+// ------------------ CometHelp Chat Integration ------------------
+function appendCometMessage(who, text) {
+    if (!cometChat) return;
+    const el = document.createElement('div');
+    el.className = who === 'user' ? 'text-end mb-2' : 'text-start mb-2';
+    el.innerHTML = `<div style="display:inline-block; max-width:85%; padding:8px 10px; border-radius:10px; ${who==='user' ? 'background:#dbeafe;' : 'background:#f1f5f9;'}">${text}</div>`;
+    cometChat.appendChild(el);
+    cometChat.scrollTop = cometChat.scrollHeight;
+}
+
+function getScheduleSummary() {
+    if (!builderState || !builderState.semesters) return 'No schedule loaded.';
+    const lines = [];
+    builderState.semesters.forEach((sem, i) => {
+        const courses = sem.rows.map(r => r.courseId || '(empty)').join(', ');
+        lines.push(`Semester ${i+1}: ${courses}`);
+    });
+    return lines.join('\n');
+}
+
+async function sendToCometHelp(message, includeSchedule=true) {
+    appendCometMessage('user', message || '[Analyze schedule]');
+    appendCometMessage('assistant', 'CometHelp is thinking...');
+    try {
+        const payload = { message: message || 'Please analyze my schedule and suggest improvements.', schedule: includeSchedule ? builderState : null };
+        const resp = await fetch('/api/comethelp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const data = await resp.json();
+        // remove the 'thinking' placeholder
+        if (cometChat && cometChat.lastChild) cometChat.removeChild(cometChat.lastChild);
+        appendCometMessage('assistant', data.reply || 'Sorry, CometHelp could not respond.');
+    } catch (err) {
+        if (cometChat && cometChat.lastChild) cometChat.removeChild(cometChat.lastChild);
+        appendCometMessage('assistant', `Error: ${err.message || err}`);
+    }
+}
+
+function showPane(name) {
+    if (name === 'comet') {
+        if (planPane) planPane.classList.add('d-none');
+        if (cometPane) cometPane.classList.remove('d-none');
+        if (planTabBtn) planTabBtn.classList.remove('active');
+        if (cometTabBtn) cometTabBtn.classList.add('active');
+    } else {
+        if (cometPane) cometPane.classList.add('d-none');
+        if (planPane) planPane.classList.remove('d-none');
+        if (cometTabBtn) cometTabBtn.classList.remove('active');
+        if (planTabBtn) planTabBtn.classList.add('active');
+    }
+}
+
+if (cometToggleBtn) {
+    cometToggleBtn.addEventListener('click', () => {
+        showPane('comet');
+        appendCometMessage('assistant', 'Hello — I am CometHelp. Ask me to analyze your schedule or type a question.');
+    });
+}
+
+if (planTabBtn) planTabBtn.addEventListener('click', () => showPane('plan'));
+if (cometTabBtn) cometTabBtn.addEventListener('click', () => showPane('comet'));
+
+if (cometSend) {
+    cometSend.addEventListener('click', () => {
+        const txt = cometInput.value.trim();
+        if (!txt) return;
+        cometInput.value = '';
+        sendToCometHelp(txt, false);
+    });
+}
+
+if (cometAnalyze) {
+    cometAnalyze.addEventListener('click', () => {
+        sendToCometHelp('Analyze schedule and suggest improvements.', true);
+    });
 }

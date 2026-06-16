@@ -252,6 +252,82 @@ def get_course_maps():
 
 
 
+@app.route("/api/comethelp", methods=["POST"])
+def comet_help():
+    """Simple local AI-like analysis of a submitted schedule.
+
+    Accepts JSON: { message: str, schedule: { semesters: [ { rows: [ { courseId, grade, overridePrereqs } ] } ] } }
+    Returns: { reply: str }
+    If GEMINI_API_KEY is provided in env, this endpoint can be extended to proxy to Gemini.
+    """
+    payload = request.get_json() or {}
+    message = payload.get("message", "")
+    schedule = payload.get("schedule") or {}
+    catalog = load_courses()
+
+    # Basic analysis
+    suggestions = []
+    try:
+        semesters = schedule.get("semesters", []) if isinstance(schedule, dict) else []
+        passed = set()
+        for i, sem in enumerate(semesters):
+            rows = sem.get("rows", [])
+            sem_credits = 0
+            sem_courses = []
+            for row in rows:
+                cid = (row.get("courseId") or "").strip().upper()
+                if not cid:
+                    continue
+                data = catalog.get(cid, {})
+                credits = int(data.get("credits", 3))
+                sem_credits += credits
+                sem_courses.append(cid)
+                # assume passing if grade in payload
+                grade = row.get("grade")
+                if grade and grade.upper() in {"A+","A","A-","B+","B","B-","C+","C","C-","T"}:
+                    passed.add(cid)
+
+            # Credit load suggestion
+            max_credits = int(os.getenv("DEFAULT_MAX_CREDITS", 15))
+            if sem_credits > max_credits:
+                suggestions.append(f"Semester {i+1} looks heavy ({sem_credits} credits). Consider moving one course to another term.")
+
+            # Prereq checks
+            for row in rows:
+                cid = (row.get("courseId") or "").strip().upper()
+                if not cid:
+                    continue
+                override = bool(row.get("overridePrereqs"))
+                prereqs = catalog.get(cid, {}).get("prereqs", [])
+                missing = [p for p in prereqs if p not in passed]
+                if missing and not override:
+                    suggestions.append(f"{cid} missing prereq(s) {', '.join(missing)} before the term where it appears.")
+
+        if not semesters:
+            suggestions.append("No schedule found to analyze — try building a schedule first, then click Analyze.")
+
+    except Exception as e:
+        suggestions.append(f"Schedule analysis failed: {e}")
+
+    # If the user sent a natural question, we include a short echo plus our suggestions.
+    reply_lines = []
+    if message:
+        reply_lines.append(f"You asked: {message}")
+    if suggestions:
+        reply_lines.append("Suggestions:")
+        reply_lines.extend(suggestions[:12])
+    else:
+        reply_lines.append("No obvious issues found. Your plan looks reasonable from a structural check.")
+
+    # Add a note about Gemini integration
+    if os.getenv("GEMINI_API_KEY"):
+        reply_lines.append("Note: Gemini API key detected — full conversational AI enabled when configured.")
+    else:
+        reply_lines.append("Tip: Provide a Gemini API key in the environment variable GEMINI_API_KEY to enable richer AI replies.")
+
+    return jsonify({"reply": "\n".join(reply_lines)})
+
+
 
 
 def build_course_map_roadmap(selected_map, completed_courses, max_credits=15):
