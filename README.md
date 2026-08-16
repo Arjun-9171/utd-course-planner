@@ -1,0 +1,135 @@
+# ☄️ UTD Course Planner & Degree Path Engine
+
+A web-based interactive degree mapping and scheduling application tailored for undergraduate Computer Science (and related engineering) students at the University of Texas at Dallas (UTD).
+
+This platform helps students visualise their academic trajectory, dynamically resolve complex course prerequisite networks, customize credits per semester, and consult a dedicated AI course advisor.
+
+---
+
+## 🚀 Key Features
+
+* **Interactive Course Scheduling Roadmap**: Drag, drop, check off, or custom-assign courses to specific semesters.
+* **Topological Sort Scheduling Engine**: Dynamically calculates a valid path to graduation using a Directed Acyclic Graph (DAG) based on academic prerequisite guidelines.
+* **Smart Parameters**:
+  * Input completed courses (which are skipped in future planning).
+  * Input transfer/AP credits (which count toward prerequisites and total credit requirements).
+  * Set per-semester credit boundaries (defaults to 15, configurable up to 21).
+  * Enable "Finish Early" optimizations to consolidate hours.
+* **CometHelp AI Course Advisor**: A sidebar chat interface powered by **Google Gemini** that analyzes the active roadmap, validates the student's graduation feasibility, and offers advice on course loads.
+* **UTD Undergraduate Catalog Scraper**: Crawls the official UTD catalog website (`https://catalog.utdallas.edu/`) to extract up-to-date courses, credit weights, prerequisites, and corequisites.
+* **Flexible Database Fallbacks**:
+  * Integrates with **Firebase/Firestore** for remote course catalogs and account authentication.
+  * Falls back to a local JSON dataset (`courses_export.json`) or hardcoded sample mappings (`UTD_CS_CATALOG`) if Firebase credentials are not provided.
+* **Authentication Gate**: Full Firebase Authentication layer (supporting Email/Password sign-ins, signup verification, password resets, and Google OAuth) alongside a Developer Bypass for local testing.
+
+---
+
+## 📁 Project Structure
+
+```text
+├── app.py                  # Flask backend containing endpoints, scheduling algorithms, and Gemini logic
+├── scraper.py              # BeautifulSoup4 web scraper to compile UTD catalog course data
+├── courses_export.json     # Local fallback cache containing scraped catalog data
+├── firebase-key.json       # (Optional) Firestore service account credentials (git-ignored)
+├── .env.example            # Environment configuration template
+├── .env                    # (Optional) Local secret environment variables (git-ignored)
+├── .gitignore              # Configured ignore patterns (e.g. env files, virtual envs, keys)
+├── templates/
+│   └── index.html          # Main HTML structure, Firebase configuration, and client-side gate
+└── static/
+    ├── app.js              # Client-side routing, roadmap building, and user interaction logic
+    └── style.css           # Styling customizations built on top of Bootstrap
+```
+
+---
+
+## 🛠️ Environment Setup & Installation
+
+### 1. Clone & Set Up a Virtual Environment
+
+Navigate to the project directory and create a Python virtual environment:
+
+```bash
+# Create virtual environment
+python -m venv .venv
+
+# Activate on Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+
+# Activate on Unix/macOS:
+source .venv/bin/activate
+```
+
+### 2. Install Required Packages
+
+Install the application dependencies:
+
+```bash
+pip install Flask requests beautifulsoup4 firebase-admin google-generativeai
+```
+
+### 3. Configure Local Environment Variables
+
+Create a file named `.env` in the root folder of the project. You can copy the structure from `.env.example`:
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` and fill in the values:
+
+```ini
+# Firebase web configuration (for authentication and firestore keys)
+FIREBASE_API_KEY=your_firebase_api_key
+FIREBASE_AUTH_DOMAIN=your_project_id.firebaseapp.com
+FIREBASE_PROJECT_ID=your_project_id
+FIREBASE_STORAGE_BUCKET=your_project_id.appspot.com
+FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+FIREBASE_APP_ID=your_app_id
+FIREBASE_MEASUREMENT_ID=your_measurement_id
+
+# (Optional) Local path to service account key JSON for Firestore writes
+FIREBASE_SERVICE_ACCOUNT=firebase-key.json
+# or: GOOGLE_APPLICATION_CREDENTIALS=firebase-key.json
+
+# (Optional) Google Gemini API Key for CometHelp Advisor
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+> [!NOTE]
+> If Firestore/Firebase config variables are left blank, the application automatically runs in local offline mode using the catalog fallback data in `courses_export.json`. You can also bypass client authentication by clicking the **"Bypass authentication for local testing"** link on the login page.
+
+---
+
+## 🏃 Running the Application
+
+### Running the Web Scraper (Optional)
+To pull fresh course listings directly from the UTD catalog website:
+
+```bash
+python scraper.py
+```
+This crawls the UTD undergraduate pages, processes prerequisites into logical constraints, creates `courses_export.json`, and uploads them to your Firestore collection if Firestore is available.
+
+### Running the Flask Server
+Start the local server in development mode:
+
+```bash
+python app.py
+```
+
+The app will start at `http://127.0.0.1:5000/`. Open this URL in your browser, press the **Bypass Authentication** button (or sign up), and start planning your degree roadmaps!
+
+---
+
+## ⚙️ How the Scheduling Engine Works
+
+The scheduler builds roadmap sequences by modeling courses as a **Directed Acyclic Graph (DAG)**:
+1. **Node Filtering**: It excludes already completed courses and transfer/AP credits.
+2. **In-Degree Setup**: It tracks the prerequisites of each course. A course is ready to be taken when its in-degree count drops to zero.
+3. **Topological Sort**: Semesters are populated level-by-level:
+   * Ready courses are sorted alphabetically (to keep sequences deterministic).
+   * Courses are added to the active semester until the semester's credit boundary is hit.
+   * If a boundary is reached, remaining ready courses are deferred to subsequent terms.
+   * Once scheduled, course prerequisites are cleared for neighboring courses, decrementing their in-degree values.
+4. **Error Detection**: Detects deadlocks and prerequisite loops, notifying the student if their selected constraints or boundaries make the degree path impossible.
