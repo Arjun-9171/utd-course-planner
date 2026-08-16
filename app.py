@@ -42,7 +42,12 @@ def load_env_file(env_path=".env"):
 
 load_env_file()
 
-
+try:
+    import google.generativeai as genai
+    if os.getenv("GEMINI_API_KEY"):
+        genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+except ImportError:
+    genai = None
 
 try:
 
@@ -285,12 +290,89 @@ def comet_help():
     schedule = payload.get("schedule") or {}
     catalog = load_courses()
     semester_limits = payload.get("semester_limits", [15]*8)
+    completed = payload.get("completed", [])
+    transfer = payload.get("transfer", [])
+    selected_map = payload.get("selected_map", "25-26")
 
-    # Basic analysis
+    # If Gemini is configured, use it
+    api_key = os.getenv("GEMINI_API_KEY")
+    if genai and api_key:
+        try:
+            genai.configure(api_key=api_key)
+            
+            # Format catalog and schedule for the model
+            catalog_summary = {}
+            for cid, info in catalog.items():
+                catalog_summary[cid] = {
+                    "title": info.get("title", ""),
+                    "credits": info.get("credits", 3),
+                    "prereqs": info.get("prereqs", [])
+                }
+            
+            import json
+            catalog_json = json.dumps(catalog_summary, indent=2)
+            
+            semesters_summary = []
+            semesters = schedule.get("semesters", []) if isinstance(schedule, dict) else []
+            for idx, sem in enumerate(semesters):
+                courses_in_sem = []
+                rows = sem.get("rows", [])
+                for row in rows:
+                    cid = (row.get("courseId") or "").strip().upper()
+                    if cid:
+                        grade = row.get("grade", "")
+                        override = row.get("overridePrereqs", False)
+                        courses_in_sem.append(f"{cid} (Grade/Transfer: '{grade}'" + (", Override Prereqs" if override else "") + ")")
+                sem_str = f"Semester {idx+1}: " + (", ".join(courses_in_sem) if courses_in_sem else "Empty")
+                semesters_summary.append(sem_str)
+            schedule_str = "\n".join(semesters_summary)
+            
+            system_instruction = (
+                "You are CometHelp, an academic advisor for Computer Science at the University of Texas at Dallas (UTD).\n"
+                "Your role is to help students with their degree plan, schedules, and class selection based on the UTD Course Catalog.\n"
+                "Strictly follow the degree rules:\n"
+                "- Students must satisfy prerequisites before taking a class. Prerequisites are met if the prerequisite course is in the 'Completed Courses', 'Transfer/AP Credits', or taken in a prior semester with a passing grade (C or better, or marked as 'T').\n"
+                "- If a course is taken in the same semester as its prerequisite, that is invalid (unless it's co-requisite, but assume strictly prior terms for prerequisites).\n"
+                "- The standard credit load target is usually 15-18 credits per semester, up to a maximum (credit limits for each semester are provided).\n"
+                "- If there are prerequisite violations, clearly point them out to the student and suggest how they can adjust their schedule.\n"
+                "- Be encouraging, professional, and clear. Format your response using clean Markdown."
+            )
+            
+            prompt = (
+                f"=== UTD CS COURSE CATALOG (Course ID, title, credits, prerequisites) ===\n"
+                f"{catalog_json}\n\n"
+                f"=== DEGREE PLAN CATALOG YEAR ===\n"
+                f"{selected_map}\n\n"
+                f"=== COMPLETED COURSES (UTD) ===\n"
+                f"{', '.join(completed) if completed else 'None'}\n\n"
+                f"=== TRANSFER / AP CREDITS ===\n"
+                f"{', '.join(transfer) if transfer else 'None'}\n\n"
+                f"=== SEMESTER CREDIT LIMITS ===\n"
+                f"{semester_limits}\n\n"
+                f"=== STUDENT'S PLANNED SCHEDULE ===\n"
+                f"{schedule_str if schedule_str else 'No schedule built yet.'}\n\n"
+                f"=== STUDENT'S QUESTION OR REQUEST ===\n"
+                f"\"{message}\"\n\n"
+                f"Provide your analysis, suggestions, or direct answer to the student's question/request based on the above information."
+            )
+            
+            model = genai.GenerativeModel(
+                model_name='gemini-1.5-flash',
+                system_instruction=system_instruction
+            )
+            response = model.generate_content(prompt)
+            return jsonify({"reply": response.text})
+        except Exception as gemini_err:
+            print("Gemini API call failed, falling back to rule-based validation. Error:", gemini_err)
+
+    # Basic analysis (fallback)
     suggestions = []
     try:
         semesters = schedule.get("semesters", []) if isinstance(schedule, dict) else []
-        passed = set()
+        completed_set = {c.strip().upper() for c in completed if c.strip()}
+        transfer_set = {t.strip().upper() for t in transfer if t.strip()}
+        passed = completed_set.union(transfer_set)
+        
         for i, sem in enumerate(semesters):
             rows = sem.get("rows", [])
             sem_credits = 0
@@ -345,12 +427,7 @@ def comet_help():
     else:
         reply_lines.append("No obvious issues found. Your plan looks reasonable from a structural check.")
 
-    # Add a note about Gemini integration
-    if os.getenv("GEMINI_API_KEY"):
-        reply_lines.append("Note: Gemini API key detected — full conversational AI enabled when configured.")
-    else:
-        reply_lines.append("Tip: Provide a Gemini API key in the environment variable GEMINI_API_KEY to enable richer AI replies.")
-
+    reply_lines.append("Note: Running in rule-based fallback mode. Ensure GEMINI_API_KEY is configured properly.")
     return jsonify({"reply": "\n".join(reply_lines)})
 
 

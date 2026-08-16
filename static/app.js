@@ -724,10 +724,20 @@ async function sendToCometHelp(message, includeSchedule=true) {
     appendCometMessage('assistant', 'CometHelp is thinking...');
     try {
         const semLimits = Array.from(semCreditLimits).map(input => Number(input.value) || 15);
+        
+        // Dynamically get completed and transfer inputs
+        const rawInput = completedInput ? completedInput.value : '';
+        const rawTransfer = transferInput ? transferInput.value : '';
+        const completed = rawInput.split(',').map(item => item.trim().toUpperCase()).filter(item => item.length > 0);
+        const transfer = rawTransfer.split(',').map(item => item.trim().toUpperCase()).filter(item => item.length > 0);
+        
         const payload = { 
             message: message || 'Please analyze my schedule and suggest improvements.', 
             schedule: includeSchedule ? builderState : null,
-            semester_limits: semLimits
+            semester_limits: semLimits,
+            completed,
+            transfer,
+            selected_map: currentMap
         };
         const resp = await fetch('/api/comethelp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         const data = await resp.json();
@@ -769,7 +779,18 @@ if (cometSend) {
         const txt = cometInput.value.trim();
         if (!txt) return;
         cometInput.value = '';
-        sendToCometHelp(txt, false);
+        sendToCometHelp(txt, true);
+    });
+}
+
+if (cometInput) {
+    cometInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            const txt = cometInput.value.trim();
+            if (!txt) return;
+            cometInput.value = '';
+            sendToCometHelp(txt, true);
+        }
     });
 }
 
