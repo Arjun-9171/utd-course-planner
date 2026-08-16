@@ -42,9 +42,7 @@
     "subject": "ACCT",
     "credits": 3,
     "prereqs": [
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
+      "MATH1325,MATH2413,MATH2417",
       "ACCT2301",
       "ACCT2302"
     ]
@@ -93,10 +91,7 @@
       "ACCT2301",
       "ACCT2302",
       "ITSS3300",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "ITSS4301"
+      "MATH1325,MATH2413,MATH2417"
     ]
   },
   "ACCT4302": {
@@ -129,8 +124,7 @@
     "credits": 3,
     "prereqs": [
       "ACCT3331",
-      "FIN3320",
-      "FIN4337"
+      "FIN3320"
     ]
   },
   "ACCT4340": {
@@ -155,8 +149,7 @@
     "subject": "ACCT",
     "credits": 3,
     "prereqs": [
-      "ACCT2301",
-      "ACCT2302",
+      "ACCT2301,ACCT2302",
       "FIN3320"
     ]
   },
@@ -240,8 +233,7 @@
     "subject": "ACTS",
     "credits": 3,
     "prereqs": [
-      "STAT3355",
-      "ACTS4307"
+      "STAT3355,ACTS4307"
     ]
   },
   "ACTS4311": {
@@ -274,25 +266,19 @@
     "title": "Medieval Art and Architecture",
     "subject": "AHST",
     "credits": 3,
-    "prereqs": [
-      "RELS3363"
-    ]
+    "prereqs": []
   },
   "AHST3315": {
     "title": "Renaissance Art and Architecture",
     "subject": "AHST",
     "credits": 3,
-    "prereqs": [
-      "RELS3365"
-    ]
+    "prereqs": []
   },
   "AHST3316": {
     "title": "Baroque Art and Architecture",
     "subject": "AHST",
     "credits": 3,
-    "prereqs": [
-      "RELS3366"
-    ]
+    "prereqs": []
   },
   "AHST3317": {
     "title": "Pioneers of Modern Art",
@@ -544,8 +530,7 @@
     "credits": 3,
     "prereqs": [
       "ANGM2303",
-      "ATCM2301",
-      "ATCM2302"
+      "ATCM2301,ATCM2302"
     ]
   },
   "ANGM3304": {
@@ -601,9 +586,7 @@
     "subject": "ANGM",
     "credits": 3,
     "prereqs": [
-      "ANGM2305",
-      "CS1335",
-      "CS1337",
+      "ANGM2305,CS1335,CS1337",
       "ANGM2310"
     ]
   },
@@ -636,9 +619,7 @@
     "subject": "ANGM",
     "credits": 3,
     "prereqs": [
-      "ANGM2315",
-      "ATCM2321",
-      "ATCM3301"
+      "ANGM2315,ATCM2321,ATCM3301"
     ]
   },
   "ANGM3320": {
@@ -660,9 +641,7 @@
     "subject": "ANGM",
     "credits": 3,
     "prereqs": [
-      "ANGM2303",
-      "ANGM2309",
-      "ATCM2345"
+      "ANGM2303,ANGM2309,ATCM2345"
     ]
   },
   "ANGM3323": {
@@ -726,9 +705,7 @@
     "subject": "ANGM",
     "credits": 3,
     "prereqs": [
-      "ANGM2310",
-      "ATCM2320",
-      "ATCM2321"
+      "ANGM2310,ATCM2320,ATCM2321"
     ]
   },
   "ANGM3367": {
@@ -784,8 +761,7 @@
     "subject": "ANGM",
     "credits": 3,
     "prereqs": [
-      "ANGM3304",
-      "ANGM3314"
+      "ANGM3304,ANGM3314"
     ]
   },
   "ANGM4305": {
@@ -833,10 +809,7 @@
     "subject": "ANGM",
     "credits": 3,
     "prereqs": [
-      "ANGM3305",
-      "ANGM3306",
-      "ANGM3307",
-      "ANGM3308"
+      "ANGM3305,ANGM3306,ANGM3307,ANGM3308"
     ]
   },
   "ANGM4312": {
@@ -860,10 +833,7 @@
     "subject": "ANGM",
     "credits": 3,
     "prereqs": [
-      "ANGM3305",
-      "ANGM3306",
-      "ANGM3307",
-      "ANGM3308"
+      "ANGM3305,ANGM3306,ANGM3307,ANGM3308"
     ]
   },
   "ANGM4315": {
@@ -962,8 +932,7 @@
     "subject": "ANGM",
     "credits": 3,
     "prereqs": [
-      "ANGM3380",
-      "ANGM3381"
+      "ANGM3380,ANGM3381"
     ]
   },
   "ANGM4365": {
@@ -1215,12 +1184,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2348",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381"
+      "ARTS1316,ARTS2316,ARTS2348,ARTS2350,ARTS2380,ARTS2381"
     ]
   },
   "ARTS3313": {
@@ -1228,11 +1192,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381"
+      "ARTS1316,ARTS2316,ARTS2350,ARTS2380,ARTS2381"
     ]
   },
   "ARTS3315": {
@@ -1240,11 +1200,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381"
+      "ARTS1316,ARTS2316,ARTS2350,ARTS2380,ARTS2381"
     ]
   },
   "ARTS3340": {
@@ -1252,12 +1208,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2348",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381"
+      "ARTS1316,ARTS2316,ARTS2348,ARTS2350,ARTS2380,ARTS2381"
     ]
   },
   "ARTS3341": {
@@ -1265,11 +1216,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381"
+      "ARTS1316,ARTS2316,ARTS2350,ARTS2380,ARTS2381"
     ]
   },
   "ARTS3363": {
@@ -1277,14 +1224,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2348",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381",
-      "ATCM2301",
-      "ATCM2302"
+      "ARTS1316,ARTS2316,ARTS2348,ARTS2350,ARTS2380,ARTS2381,ATCM2301,ATCM2302"
     ]
   },
   "ARTS3364": {
@@ -1292,9 +1232,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2380"
+      "ARTS1316,ARTS2316,ARTS2380"
     ]
   },
   "ARTS3366": {
@@ -1302,8 +1240,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2380"
+      "ARTS1316,ARTS2380"
     ]
   },
   "ARTS3367": {
@@ -1311,8 +1248,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2380"
+      "ARTS1316,ARTS2380"
     ]
   },
   "ARTS3368": {
@@ -1320,11 +1256,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381"
+      "ARTS1316,ARTS2316,ARTS2350,ARTS2380,ARTS2381"
     ]
   },
   "ARTS3369": {
@@ -1340,14 +1272,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2318",
-      "ARTS2348",
-      "ARTS2350",
-      "ARTS2380",
-      "ATCM2301",
-      "ATCM2302"
+      "ARTS1316,ARTS2316,ARTS2318,ARTS2348,ARTS2350,ARTS2380,ATCM2301,ATCM2302"
     ]
   },
   "ARTS3372": {
@@ -1355,14 +1280,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2318",
-      "ARTS2348",
-      "ARTS2350",
-      "ARTS2380",
-      "ATCM2301",
-      "ATCM2302"
+      "ARTS1316,ARTS2316,ARTS2318,ARTS2348,ARTS2350,ARTS2380,ATCM2301,ATCM2302"
     ]
   },
   "ARTS3373": {
@@ -1370,9 +1288,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2380"
+      "ARTS1316,ARTS2316,ARTS2380"
     ]
   },
   "ARTS3374": {
@@ -1380,14 +1296,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2318",
-      "ARTS2348",
-      "ARTS2350",
-      "ARTS2380",
-      "ATCM2301",
-      "ATCM2302"
+      "ARTS1316,ARTS2316,ARTS2318,ARTS2348,ARTS2350,ARTS2380,ATCM2301,ATCM2302"
     ]
   },
   "ARTS3375": {
@@ -1395,10 +1304,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2380",
-      "ARTS2381"
+      "ARTS1316,ARTS2316,ARTS2380,ARTS2381"
     ]
   },
   "ARTS3376": {
@@ -1406,11 +1312,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381"
+      "ARTS1316,ARTS2316,ARTS2350,ARTS2380,ARTS2381"
     ]
   },
   "ARTS3377": {
@@ -1418,13 +1320,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2348",
-      "ARTS2350",
-      "ARTS2380",
-      "ATCM2301",
-      "ATCM2302"
+      "ARTS1316,ARTS2316,ARTS2348,ARTS2350,ARTS2380,ATCM2301,ATCM2302"
     ]
   },
   "ARTS3378": {
@@ -1432,8 +1328,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS2381",
-      "ARTS2380"
+      "ARTS2381,ARTS2380"
     ]
   },
   "ARTS3379": {
@@ -1441,14 +1336,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2318",
-      "ARTS2348",
-      "ARTS2350",
-      "ARTS2380",
-      "ATCM2301",
-      "ATCM2302"
+      "ARTS1316,ARTS2316,ARTS2318,ARTS2348,ARTS2350,ARTS2380,ATCM2301,ATCM2302"
     ]
   },
   "ARTS3381": {
@@ -1464,14 +1352,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2348",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381",
-      "ATCM2301",
-      "ATCM2302"
+      "ARTS1316,ARTS2316,ARTS2348,ARTS2350,ARTS2380,ARTS2381,ATCM2301,ATCM2302"
     ]
   },
   "ARTS3383": {
@@ -1479,12 +1360,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS2348",
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381"
+      "ARTS2348,ARTS1316,ARTS2316,ARTS2350,ARTS2380,ARTS2381"
     ]
   },
   "ARTS3384": {
@@ -1492,16 +1368,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2318",
-      "ARTS2348",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381",
-      "ATCM2301",
-      "ATCM2302",
-      "ATCM2350"
+      "ARTS1316,ARTS2316,ARTS2318,ARTS2348,ARTS2350,ARTS2380,ARTS2381,ATCM2301,ATCM2302,ATCM2350"
     ]
   },
   "ARTS3385": {
@@ -1509,16 +1376,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2318",
-      "ARTS2348",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381",
-      "ATCM2301",
-      "ATCM2302",
-      "ATCM2350"
+      "ARTS1316,ARTS2316,ARTS2318,ARTS2348,ARTS2350,ARTS2380,ARTS2381,ATCM2301,ATCM2302,ATCM2350"
     ]
   },
   "ARTS3386": {
@@ -1526,16 +1384,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2318",
-      "ARTS2348",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381",
-      "ATCM2301",
-      "ATCM2302",
-      "ATCM2350"
+      "ARTS1316,ARTS2316,ARTS2318,ARTS2348,ARTS2350,ARTS2380,ARTS2381,ATCM2301,ATCM2302,ATCM2350"
     ]
   },
   "ARTS4305": {
@@ -1543,11 +1392,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS2315",
-      "ARTS2348",
-      "ARTS2380",
-      "ATCM2301",
-      "ATCM2302"
+      "ARTS2315,ARTS2348,ARTS2380,ATCM2301,ATCM2302"
     ]
   },
   "ARTS4308": {
@@ -1555,24 +1400,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS3311",
-      "ARTS3313",
-      "ARTS3363",
-      "ARTS3366",
-      "ARTS3368",
-      "ARTS3369",
-      "ARTS3373",
-      "ARTS3371",
-      "ARTS3372",
-      "ARTS3374",
-      "ARTS3376",
-      "ARTS3377",
-      "ARTS3379",
-      "ARTS3381",
-      "ARTS3382",
-      "ARTS3384",
-      "ARTS3385",
-      "ARTS3386"
+      "ARTS3311,ARTS3313,ARTS3363,ARTS3366,ARTS3368,ARTS3369,ARTS3373,ARTS3371,ARTS3372,ARTS3374,ARTS3376,ARTS3377,ARTS3379,ARTS3381,ARTS3382,ARTS3384,ARTS3385,ARTS3386"
     ]
   },
   "ARTS4310": {
@@ -1580,11 +1408,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS1316",
-      "ARTS2316",
-      "ARTS2350",
-      "ARTS2380",
-      "ARTS2381"
+      "ARTS1316,ARTS2316,ARTS2350,ARTS2380,ARTS2381"
     ]
   },
   "ARTS4366": {
@@ -1592,10 +1416,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS3366",
-      "ARTS3367",
-      "ARTS3369",
-      "ARTS3373"
+      "ARTS3366,ARTS3367,ARTS3369,ARTS3373"
     ]
   },
   "ARTS4368": {
@@ -1615,15 +1436,7 @@
     "subject": "ARTS",
     "credits": 3,
     "prereqs": [
-      "ARTS3371",
-      "ARTS3372",
-      "ARTS3374",
-      "ARTS3376",
-      "ARTS3377",
-      "ARTS3379",
-      "ARTS3384",
-      "ARTS3385",
-      "ARTS3386"
+      "ARTS3371,ARTS3372,ARTS3374,ARTS3376,ARTS3377,ARTS3379,ARTS3384,ARTS3385,ARTS3386"
     ]
   },
   "ATCM1100": {
@@ -1759,8 +1572,7 @@
     "subject": "ATCM",
     "credits": 3,
     "prereqs": [
-      "ATCM2321",
-      "ATCM2322"
+      "ATCM2321,ATCM2322"
     ]
   },
   "ATCM3323": {
@@ -1784,9 +1596,7 @@
     "subject": "ATCM",
     "credits": 3,
     "prereqs": [
-      "ATCM2301",
-      "ATCM2302",
-      "ATCM2350"
+      "ATCM2301,ATCM2302,ATCM2350"
     ]
   },
   "ATCM3331": {
@@ -1863,10 +1673,7 @@
     "subject": "ATCM",
     "credits": 3,
     "prereqs": [
-      "ATCM2301",
-      "ARTS2350",
-      "ARTS2380",
-      "FILM2332"
+      "ATCM2301,ARTS2350,ARTS2380,FILM2332"
     ]
   },
   "ATCM3353": {
@@ -1882,9 +1689,7 @@
     "subject": "ATCM",
     "credits": 3,
     "prereqs": [
-      "ATCM2355",
-      "ATCM2301",
-      "ANGM3306"
+      "ATCM2355,ATCM2301,ANGM3306"
     ]
   },
   "ATCM3356": {
@@ -1892,10 +1697,7 @@
     "subject": "ATCM",
     "credits": 3,
     "prereqs": [
-      "ATCM2302",
-      "ATCM2355",
-      "ANGM3306",
-      "ATCM3355"
+      "ATCM2302,ATCM2355,ANGM3306,ATCM3355"
     ]
   },
   "ATCM3357": {
@@ -1903,8 +1705,7 @@
     "subject": "ATCM",
     "credits": 3,
     "prereqs": [
-      "ATCM2355",
-      "ATCM3355"
+      "ATCM2355,ATCM3355"
     ]
   },
   "ATCM3371": {
@@ -1996,8 +1797,7 @@
     "subject": "ATCM",
     "credits": 3,
     "prereqs": [
-      "ATCM2321",
-      "ATCM2322"
+      "ATCM2321,ATCM2322"
     ]
   },
   "ATCM4322": {
@@ -2005,8 +1805,7 @@
     "subject": "ATCM",
     "credits": 3,
     "prereqs": [
-      "ATCM2325",
-      "ATCM3321"
+      "ATCM2325,ATCM3321"
     ]
   },
   "ATCM4323": {
@@ -2014,8 +1813,7 @@
     "subject": "ATCM",
     "credits": 3,
     "prereqs": [
-      "ATCM2325",
-      "ATCM3321"
+      "ATCM2325,ATCM3321"
     ]
   },
   "ATCM4325": {
@@ -2023,8 +1821,7 @@
     "subject": "ATCM",
     "credits": 3,
     "prereqs": [
-      "ATCM2325",
-      "ATCM3321"
+      "ATCM2325,ATCM3321"
     ]
   },
   "ATCM4326": {
@@ -2032,8 +1829,7 @@
     "subject": "ATCM",
     "credits": 3,
     "prereqs": [
-      "ATCM3301",
-      "ATCM3320"
+      "ATCM3301,ATCM3320"
     ]
   },
   "ATCM4327": {
@@ -2055,8 +1851,7 @@
     "subject": "ATCM",
     "credits": 3,
     "prereqs": [
-      "ATCM2330",
-      "ATCM3320"
+      "ATCM2330,ATCM3320"
     ]
   },
   "ATCM4332": {
@@ -2236,8 +2031,7 @@
     "subject": "BA",
     "credits": 3,
     "prereqs": [
-      "BA1105",
-      "BA3105"
+      "BA1105,BA3105"
     ]
   },
   "BA4010": {
@@ -2293,8 +2087,7 @@
     "subject": "BCOM",
     "credits": 3,
     "prereqs": [
-      "BA1105",
-      "BA3105"
+      "BA1105,BA3105"
     ]
   },
   "BCOM4300": {
@@ -2302,8 +2095,7 @@
     "subject": "BCOM",
     "credits": 3,
     "prereqs": [
-      "BCOM1300",
-      "BCOM3300"
+      "BCOM1300,BCOM3300"
     ]
   },
   "BIMS1101": {
@@ -2319,8 +2111,7 @@
     "prereqs": [
       "BIOL2311",
       "BIOL2312",
-      "BIOL2281",
-      "BIOL3306"
+      "BIOL2281"
     ]
   },
   "BIMS3314": {
@@ -2331,8 +2122,7 @@
       "BIOL2281",
       "BIOL2311",
       "BIOL2312",
-      "MATH2417",
-      "BIOL3314"
+      "MATH2417"
     ]
   },
   "BIMS3335": {
@@ -2340,13 +2130,8 @@
     "subject": "BIMS",
     "credits": 3,
     "prereqs": [
-      "MATH1325",
-      "MATH2413",
-      "STAT1342",
-      "STAT2332",
-      "STAT3332",
-      "MATH3335",
-      "STAT3335"
+      "MATH1325,MATH2413",
+      "STAT1342,STAT2332,STAT3332"
     ]
   },
   "BIMS3336": {
@@ -2354,13 +2139,8 @@
     "subject": "BIMS",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2419",
-      "STAT2332",
-      "STAT3332",
-      "MATH3336",
-      "STAT3336",
-      "BIOL3337"
+      "MATH2414,MATH2419",
+      "STAT2332,STAT3332"
     ]
   },
   "BIMS3337": {
@@ -2368,14 +2148,8 @@
     "subject": "BIMS",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2419",
-      "STAT3355",
-      "STAT2332",
-      "STAT3332",
-      "MATH3335",
-      "STAT3335",
-      "STAT3337"
+      "MATH2414,MATH2419",
+      "STAT3355,STAT2332,STAT3332,MATH3335,STAT3335"
     ]
   },
   "BIMS3372": {
@@ -2383,8 +2157,7 @@
     "subject": "BIMS",
     "credits": 3,
     "prereqs": [
-      "BIOL2312",
-      "BIOL3372"
+      "BIOL2312"
     ]
   },
   "BIMS3398": {
@@ -2393,8 +2166,7 @@
     "credits": 3,
     "prereqs": [
       "BIOL2311",
-      "BIOL2312",
-      "BIOL3398"
+      "BIOL2312"
     ]
   },
   "BIMS3413": {
@@ -2402,12 +2174,10 @@
     "subject": "BIMS",
     "credits": 4,
     "prereqs": [
-      "BIOL2281",
-      "CHEM2401",
+      "BIOL2281,CHEM2401",
       "BIOL2311",
       "BIOL2312",
-      "MATH2417",
-      "BIOL3413"
+      "MATH2417"
     ]
   },
   "BIMS4156": {
@@ -2421,9 +2191,7 @@
     "subject": "BIMS",
     "credits": 3,
     "prereqs": [
-      "STAT3337",
-      "BIMS3337",
-      "STAT4338"
+      "STAT3337,BIMS3337"
     ]
   },
   "BIMS4380": {
@@ -2436,9 +2204,7 @@
     "title": "and instructor consent required",
     "subject": "STAT",
     "credits": 1,
-    "prereqs": [
-      "STAT3332"
-    ]
+    "prereqs": []
   },
   "BIOL1318": {
     "title": "",
@@ -2457,11 +2223,7 @@
     "subject": "BIOL",
     "credits": 1,
     "prereqs": [
-      "CHEM1311",
-      "CHEM1315",
-      "CHEM1312",
-      "CHEM1316",
-      "CHEM1301"
+      "CHEM1311,CHEM1315,CHEM1312,CHEM1316,CHEM1301"
     ]
   },
   "BIOL2112": {
@@ -2483,11 +2245,7 @@
     "subject": "BIOL",
     "credits": 3,
     "prereqs": [
-      "CHEM1311",
-      "CHEM1315",
-      "CHEM1312",
-      "CHEM1316",
-      "CHEM1301"
+      "CHEM1311,CHEM1315,CHEM1312,CHEM1316,CHEM1301"
     ]
   },
   "BIOL2312": {
@@ -2539,8 +2297,7 @@
     "prereqs": [
       "BIOL2311",
       "BIOL2312",
-      "BIOL2281",
-      "BIMS3306"
+      "BIOL2281"
     ]
   },
   "BIOL3312": {
@@ -2561,8 +2318,7 @@
       "BIOL2281",
       "BIOL2311",
       "BIOL2312",
-      "MATH2417",
-      "BIMS3314"
+      "MATH2417"
     ]
   },
   "BIOL3315": {
@@ -2604,8 +2360,7 @@
     "subject": "BIOL",
     "credits": 3,
     "prereqs": [
-      "BIOL2281",
-      "CHEM2401",
+      "BIOL2281,CHEM2401",
       "BIOL2311",
       "BIOL2312"
     ]
@@ -2616,8 +2371,7 @@
     "credits": 3,
     "prereqs": [
       "BIOL2311",
-      "BIOL3461",
-      "CHEM3461"
+      "BIOL3461,CHEM3461"
     ]
   },
   "BIOL3336": {
@@ -2625,8 +2379,7 @@
     "subject": "BIOL",
     "credits": 3,
     "prereqs": [
-      "BIOL3461",
-      "CHEM3461"
+      "BIOL3461,CHEM3461"
     ]
   },
   "BIOL3337": {
@@ -2634,13 +2387,8 @@
     "subject": "BIOL",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2419",
-      "STAT2332",
-      "STAT3332",
-      "MATH3336",
-      "BIMS3336",
-      "STAT3336"
+      "MATH2414,MATH2419",
+      "STAT2332,STAT3332"
     ]
   },
   "BIOL3355": {
@@ -2648,8 +2396,7 @@
     "subject": "BIOL",
     "credits": 3,
     "prereqs": [
-      "BIOL2281",
-      "CHEM2401",
+      "BIOL2281,CHEM2401",
       "BIOL2312"
     ]
   },
@@ -2676,8 +2423,7 @@
     "subject": "BIOL",
     "credits": 3,
     "prereqs": [
-      "BIOL2312",
-      "BIMS3372"
+      "BIOL2312"
     ]
   },
   "BIOL3380": {
@@ -2685,8 +2431,7 @@
     "subject": "BIOL",
     "credits": 3,
     "prereqs": [
-      "BIOL2281",
-      "CHEM2401"
+      "BIOL2281,CHEM2401"
     ]
   },
   "BIOL3385": {
@@ -2703,8 +2448,7 @@
     "subject": "BIOL",
     "credits": 3,
     "prereqs": [
-      "BIOL2281",
-      "CHEM2401",
+      "BIOL2281,CHEM2401",
       "BIOL2311",
       "BIOL2312"
     ]
@@ -2715,8 +2459,7 @@
     "credits": 3,
     "prereqs": [
       "BIOL2311",
-      "BIOL2312",
-      "BIMS3398"
+      "BIOL2312"
     ]
   },
   "BIOL3401": {
@@ -2725,8 +2468,7 @@
     "credits": 4,
     "prereqs": [
       "BIOL2311",
-      "BIOL2281",
-      "CHEM2401",
+      "BIOL2281,CHEM2401",
       "CHEM2323"
     ]
   },
@@ -2736,8 +2478,7 @@
     "credits": 4,
     "prereqs": [
       "BIOL3401",
-      "BIOL3461",
-      "CHEM3461"
+      "BIOL3461,CHEM3461"
     ]
   },
   "BIOL3413": {
@@ -2745,12 +2486,10 @@
     "subject": "BIOL",
     "credits": 4,
     "prereqs": [
-      "BIOL2281",
-      "CHEM2401",
+      "BIOL2281,CHEM2401",
       "BIOL2311",
       "BIOL2312",
-      "MATH2417",
-      "BIMS3413"
+      "MATH2417"
     ]
   },
   "BIOL3455": {
@@ -2775,8 +2514,7 @@
     "credits": 4,
     "prereqs": [
       "CHEM2323",
-      "CHEM2325",
-      "CHEM3461"
+      "CHEM2325"
     ]
   },
   "BIOL3462": {
@@ -2784,9 +2522,7 @@
     "subject": "BIOL",
     "credits": 4,
     "prereqs": [
-      "BIOL3461",
-      "CHEM3461",
-      "CHEM3462"
+      "BIOL3461,CHEM3461"
     ]
   },
   "BIOL4002": {
@@ -2812,9 +2548,7 @@
     "subject": "BIOL",
     "credits": 3,
     "prereqs": [
-      "BIOL3401",
-      "BIOL3461",
-      "CHEM3461"
+      "BIOL3401,BIOL3461,CHEM3461"
     ]
   },
   "BIOL4308": {
@@ -2823,8 +2557,7 @@
     "credits": 3,
     "prereqs": [
       "BIOL3401",
-      "BIOL3461",
-      "CHEM3461"
+      "BIOL3461,CHEM3461"
     ]
   },
   "BIOL4310": {
@@ -2840,9 +2573,7 @@
     "subject": "BIOL",
     "credits": 3,
     "prereqs": [
-      "BIOL3401",
-      "BIOL3402",
-      "BIOL3461"
+      "BIOL3401,BIOL3402,BIOL3461"
     ]
   },
   "BIOL4325": {
@@ -2856,8 +2587,7 @@
     "subject": "BIOL",
     "credits": 3,
     "prereqs": [
-      "BIOL2281",
-      "CHEM2401",
+      "BIOL2281,CHEM2401",
       "BIOL2311",
       "CHEM2125"
     ]
@@ -2867,12 +2597,9 @@
     "subject": "BIOL",
     "credits": 3,
     "prereqs": [
-      "BIOL3401",
-      "BIOL3402",
-      "BIOL3461",
-      "CHEM3461",
-      "BIOL3462",
-      "CHEM3462"
+      "BIOL3401,BIOL3402",
+      "BIOL3461,CHEM3461",
+      "BIOL3462,CHEM3462"
     ]
   },
   "BIOL4341": {
@@ -2897,10 +2624,7 @@
     "subject": "BIOL",
     "credits": 3,
     "prereqs": [
-      "BIOL3401",
-      "BIOL3520",
-      "BIOL3303",
-      "BIOL3203"
+      "BIOL3401,BIOL3520,BIOL3303,BIOL3203"
     ]
   },
   "BIOL4353": {
@@ -2918,8 +2642,7 @@
     "prereqs": [
       "BIOL3401",
       "BIOL3402",
-      "BIOL3461",
-      "CHEM3461"
+      "BIOL3461,CHEM3461"
     ]
   },
   "BIOL4357": {
@@ -2929,8 +2652,7 @@
     "prereqs": [
       "BIOL3401",
       "BIOL3402",
-      "BIOL3461",
-      "CHEM3461"
+      "BIOL3461,CHEM3461"
     ]
   },
   "BIOL4360": {
@@ -2980,8 +2702,7 @@
     "credits": 3,
     "prereqs": [
       "BIOL3461",
-      "BIOL3455",
-      "BIOL3456"
+      "BIOL3455,BIOL3456"
     ]
   },
   "BIOL4390": {
@@ -3007,10 +2728,8 @@
     "subject": "BIOL",
     "credits": 4,
     "prereqs": [
-      "PHYS1301",
-      "PHYS2325",
-      "BIOL3461",
-      "CHEM3461"
+      "PHYS1301,PHYS2325",
+      "BIOL3461,CHEM3461"
     ]
   },
   "BIS1100": {
@@ -3146,8 +2865,7 @@
     "subject": "BMEN",
     "credits": 3,
     "prereqs": [
-      "MATH2415",
-      "MATH2419",
+      "MATH2415,MATH2419",
       "ENGR2300"
     ]
   },
@@ -3174,16 +2892,10 @@
     "subject": "BMEN",
     "credits": 3,
     "prereqs": [
-      "CHEM1301",
-      "CHEM1311",
-      "CHEM1312",
-      "CHEM2324",
-      "CHEM2323",
-      "CHEM2325",
-      "MATH2415",
-      "MATH2419",
-      "PHYS2126",
-      "PHYS2326"
+      "CHEM1301,CHEM1311,CHEM1312",
+      "CHEM2324,CHEM2323,CHEM2325",
+      "MATH2415,MATH2419",
+      "PHYS2126,PHYS2326"
     ]
   },
   "BMEN3318": {
@@ -3198,8 +2910,7 @@
     "credits": 3,
     "prereqs": [
       "MATH2420",
-      "PHYS2126",
-      "PHYS2326"
+      "PHYS2126,PHYS2326"
     ]
   },
   "BMEN3325": {
@@ -3230,8 +2941,7 @@
     "subject": "BMEN",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2419"
+      "MATH2414,MATH2419"
     ]
   },
   "BMEN3350": {
@@ -3248,8 +2958,7 @@
     "credits": 3,
     "prereqs": [
       "MATH2420",
-      "PHYS2126",
-      "PHYS2326"
+      "PHYS2126,PHYS2326"
     ]
   },
   "BMEN3380": {
@@ -3298,8 +3007,7 @@
     "subject": "BMEN",
     "credits": 3,
     "prereqs": [
-      "BMEN3399",
-      "ENGR2300"
+      "BMEN3399,ENGR2300"
     ]
   },
   "BMEN4360": {
@@ -3358,17 +3066,8 @@
     "subject": "BPS",
     "credits": 3,
     "prereqs": [
-      "BCOM1300",
-      "BCOM3300",
-      "ACCT2301",
-      "FIN3320",
-      "HMGT3301",
-      "IMS3310",
-      "ITSS3300",
-      "MKT3300",
-      "OBHR3310",
-      "OBHR3330",
-      "OPRE3310"
+      "BCOM1300,BCOM3300",
+      "ACCT2301,FIN3320,HMGT3301,IMS3310,ITSS3300,MKT3300,OBHR3310,OBHR3330,OPRE3310"
     ]
   },
   "BPS4307": {
@@ -3382,15 +3081,7 @@
     "subject": "BPS",
     "credits": 3,
     "prereqs": [
-      "ACCT2301",
-      "FIN3320",
-      "ITSS3300",
-      "HMGT3301",
-      "MKT3300",
-      "OPRE3310",
-      "IMS3310",
-      "OBHR3310",
-      "OBHR3330"
+      "ACCT2301,FIN3320,ITSS3300,HMGT3301,MKT3300,OPRE3310,IMS3310,OBHR3310,OBHR3330"
     ]
   },
   "BPS4396": {
@@ -3418,13 +3109,8 @@
     "prereqs": [
       "ITSS3300",
       "ITSS3311",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333"
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2418,MATH2333,OPRE3333"
     ]
   },
   "BUAN4337": {
@@ -3432,9 +3118,7 @@
     "subject": "BUAN",
     "credits": 3,
     "prereqs": [
-      "MKT3300",
-      "MKT4337",
-      "OPRE4337"
+      "MKT3300"
     ]
   },
   "BUAN4350": {
@@ -3442,8 +3126,7 @@
     "subject": "BUAN",
     "credits": 3,
     "prereqs": [
-      "OPRE3310",
-      "OPRE4350"
+      "OPRE3310"
     ]
   },
   "BUAN4351": {
@@ -3452,16 +3135,9 @@
     "credits": 3,
     "prereqs": [
       "ITSS3300",
-      "BUAN4320",
-      "ITSS4300",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333",
-      "ITSS4351"
+      "BUAN4320,ITSS4300",
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2418,MATH2333,OPRE3333"
     ]
   },
   "BUAN4352": {
@@ -3470,14 +3146,8 @@
     "credits": 3,
     "prereqs": [
       "ITSS3300",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333",
-      "ITSS4352"
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2418,MATH2333,OPRE3333"
     ]
   },
   "BUAN4353": {
@@ -3485,20 +3155,10 @@
     "subject": "BUAN",
     "credits": 3,
     "prereqs": [
-      "ITSS3312",
-      "OPRE3312",
-      "BUAN4381",
-      "ITSS4381",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333",
-      "OPRE3360",
-      "ITSS4353",
-      "OPRE4353"
+      "ITSS3312,OPRE3312,BUAN4381,ITSS4381",
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2418,MATH2333,OPRE3333",
+      "OPRE3360"
     ]
   },
   "BUAN4354": {
@@ -3506,14 +3166,9 @@
     "subject": "BUAN",
     "credits": 3,
     "prereqs": [
-      "ITSS3312",
-      "BUAN4381",
-      "ITSS4381",
-      "BUAN4320",
-      "ITSS4300",
-      "BUAN4351",
-      "ITSS4351",
-      "ITSS4354"
+      "ITSS3312,BUAN4381,ITSS4381",
+      "BUAN4320,ITSS4300",
+      "BUAN4351,ITSS4351"
     ]
   },
   "BUAN4355": {
@@ -3521,14 +3176,9 @@
     "subject": "BUAN",
     "credits": 3,
     "prereqs": [
-      "ITSS3312",
-      "BUAN4381",
-      "ITSS4381",
-      "BUAN4320",
-      "ITSS4300",
-      "BUAN4351",
-      "ITSS4351",
-      "ITSS4355"
+      "ITSS3312,BUAN4381,ITSS4381",
+      "BUAN4320,ITSS4300",
+      "BUAN4351,ITSS4351"
     ]
   },
   "BUAN4357": {
@@ -3536,9 +3186,7 @@
     "subject": "BUAN",
     "credits": 3,
     "prereqs": [
-      "OPRE3360",
-      "STAT3360",
-      "OPRE4357"
+      "OPRE3360,STAT3360"
     ]
   },
   "BUAN4373": {
@@ -3546,8 +3194,7 @@
     "subject": "BUAN",
     "credits": 3,
     "prereqs": [
-      "OPRE3360",
-      "OPRE4373"
+      "OPRE3360"
     ]
   },
   "BUAN4381": {
@@ -3556,14 +3203,8 @@
     "credits": 3,
     "prereqs": [
       "ITSS3311",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2333",
-      "MATH2418",
-      "OPRE3333",
-      "ITSS4381"
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2333,MATH2418,OPRE3333"
     ]
   },
   "BUAN4382": {
@@ -3571,10 +3212,7 @@
     "subject": "BUAN",
     "credits": 3,
     "prereqs": [
-      "ITSS3312",
-      "BUAN4381",
-      "ITSS4381",
-      "ITSS4382"
+      "ITSS3312,BUAN4381,ITSS4381"
     ]
   },
   "BUAN4383": {
@@ -3582,12 +3220,8 @@
     "subject": "BUAN",
     "credits": 3,
     "prereqs": [
-      "ITSS3312",
-      "BUAN4381",
-      "ITSS4381",
-      "BUAN4373",
-      "OPRE4373",
-      "ITSS4383"
+      "ITSS3312,BUAN4381,ITSS4381",
+      "BUAN4373,OPRE4373"
     ]
   },
   "BUAN4395": {
@@ -3595,12 +3229,9 @@
     "subject": "BUAN",
     "credits": 3,
     "prereqs": [
-      "BUAN4320",
-      "ITSS4300",
-      "BUAN4373",
-      "OPRE4373",
-      "BUAN4381",
-      "ITSS4381"
+      "BUAN4320,ITSS4300",
+      "BUAN4373,OPRE4373",
+      "BUAN4381,ITSS4381"
     ]
   },
   "CE1100": {
@@ -3614,8 +3245,7 @@
     "subject": "CE",
     "credits": 2,
     "prereqs": [
-      "CE1100",
-      "EE1202"
+      "CE1100"
     ]
   },
   "CE1337": {
@@ -3623,8 +3253,7 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "CS1436",
-      "CS1337"
+      "CS1436"
     ]
   },
   "CE2301": {
@@ -3633,8 +3262,7 @@
     "credits": 3,
     "prereqs": [
       "MATH2420",
-      "PHYS2326",
-      "EE2301"
+      "PHYS2326"
     ]
   },
   "CE2305": {
@@ -3642,9 +3270,7 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "MATH2413",
-      "MATH2417",
-      "CS2305"
+      "MATH2413,MATH2417"
     ]
   },
   "CE2310": {
@@ -3658,9 +3284,7 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "CE1337",
-      "CS1337",
-      "CS2336"
+      "CE1337,CS1337"
     ]
   },
   "CE3161": {
@@ -3674,8 +3298,7 @@
     "subject": "CE",
     "credits": 2,
     "prereqs": [
-      "CE1202",
-      "EE1202",
+      "CE1202,EE1202",
       "RHET1302"
     ]
   },
@@ -3684,8 +3307,7 @@
     "subject": "CE",
     "credits": 2,
     "prereqs": [
-      "CE3201",
-      "EE3201"
+      "CE3201,EE3201"
     ]
   },
   "CE3300": {
@@ -3693,8 +3315,7 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "MATH2415",
-      "MATH2419",
+      "MATH2415,MATH2419",
       "ENGR2300"
     ]
   },
@@ -3712,8 +3333,7 @@
     "credits": 3,
     "prereqs": [
       "MATH2420",
-      "PHYS2326",
-      "EE3310"
+      "PHYS2326"
     ]
   },
   "CE3311": {
@@ -3721,9 +3341,7 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "CE2301",
-      "EE2301",
-      "EE3311"
+      "CE2301,EE2301"
     ]
   },
   "CE3320": {
@@ -3731,9 +3349,7 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "CE2310",
-      "EE2310",
-      "EE3320"
+      "CE2310,EE2310"
     ]
   },
   "CE3345": {
@@ -3741,14 +3357,8 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "CE2305",
-      "CS2305",
-      "MATH3315",
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "CS3345",
-      "SE3345"
+      "CE2305,CS2305,MATH3315",
+      "CE2336,CS2336,CS2337"
     ]
   },
   "CE3354": {
@@ -3756,15 +3366,9 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "CE2305",
-      "CS2305",
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "CS3333",
-      "ECS2390",
-      "CS3354",
-      "SE3354"
+      "CE2305,CS2305",
+      "CE2336,CS2336,CS2337,CS3333",
+      "ECS2390"
     ]
   },
   "CE4201": {
@@ -3772,9 +3376,7 @@
     "subject": "CE",
     "credits": 2,
     "prereqs": [
-      "CE3202",
-      "EE3202",
-      "EE4201"
+      "CE3202,EE3202"
     ]
   },
   "CE4202": {
@@ -3782,9 +3384,7 @@
     "subject": "CE",
     "credits": 2,
     "prereqs": [
-      "CE3202",
-      "EE3202",
-      "EE4202"
+      "CE3202,EE3202"
     ]
   },
   "CE4203": {
@@ -3792,8 +3392,7 @@
     "subject": "CE",
     "credits": 2,
     "prereqs": [
-      "CE3202",
-      "EE3202"
+      "CE3202,EE3202"
     ]
   },
   "CE4204": {
@@ -3801,9 +3400,7 @@
     "subject": "CE",
     "credits": 2,
     "prereqs": [
-      "CE3202",
-      "EE3202",
-      "EE4204"
+      "CE3202,EE3202"
     ]
   },
   "CE4205": {
@@ -3811,9 +3408,7 @@
     "subject": "CE",
     "credits": 2,
     "prereqs": [
-      "CE3202",
-      "EE3202",
-      "EE4205"
+      "CE3202,EE3202"
     ]
   },
   "CE4304": {
@@ -3821,9 +3416,7 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "CE3320",
-      "EE3320",
-      "EE4304"
+      "CE3320,EE3320"
     ]
   },
   "CE4331": {
@@ -3831,11 +3424,9 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2417",
+      "MATH2414,MATH2417",
       "ENGR2300",
-      "ENGR3341",
-      "EE4331"
+      "ENGR3341"
     ]
   },
   "CE4337": {
@@ -3843,17 +3434,9 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "CS3333",
-      "CE2305",
-      "CS2305",
-      "CS2340",
-      "SE2340",
-      "CE4304",
-      "EE4304",
-      "CS4337"
+      "CE2336,CS2336,CS2337,CS3333",
+      "CE2305,CS2305",
+      "CS2340,SE2340,CE4304,EE4304"
     ]
   },
   "CE4348": {
@@ -3861,11 +3444,8 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "CS2340",
-      "SE2340",
-      "CE3345",
-      "CS3345",
-      "SE3345"
+      "CS2340,SE2340",
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CE4370": {
@@ -3873,9 +3453,7 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "CE3320",
-      "EE3320",
-      "EE4370"
+      "CE3320,EE3320"
     ]
   },
   "CE4388": {
@@ -3888,8 +3466,7 @@
       "CE3202",
       "CE3303",
       "CE3311",
-      "CE3320",
-      "EE4388"
+      "CE3320"
     ]
   },
   "CE4389": {
@@ -3897,9 +3474,7 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "CE4388",
-      "EE4388",
-      "EE4389"
+      "CE4388,EE4388"
     ]
   },
   "CE4390": {
@@ -3907,10 +3482,7 @@
     "subject": "CE",
     "credits": 3,
     "prereqs": [
-      "CE3345",
-      "CS3345",
-      "SE3345",
-      "CS4390"
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CE4399": {
@@ -3930,9 +3502,7 @@
     "subject": "CGS",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "CGS2301",
-      "PSY3360"
+      "PSY2301,CGS2301"
     ]
   },
   "CGS3340": {
@@ -3940,9 +3510,7 @@
     "subject": "CGS",
     "credits": 3,
     "prereqs": [
-      "PSY3392",
-      "PSY3490",
-      "PSY3393"
+      "PSY3392,PSY3490"
     ]
   },
   "CGS3342": {
@@ -3962,9 +3530,7 @@
     "subject": "CGS",
     "credits": 3,
     "prereqs": [
-      "CGS2301",
-      "PSY2301",
-      "PSY3361"
+      "CGS2301,PSY2301"
     ]
   },
   "CGS4098": {
@@ -3984,12 +3550,9 @@
     "subject": "CGS",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2419",
-      "CS3341",
-      "SE3341",
-      "MATH2418",
-      "CS4314"
+      "MATH2414,MATH2419",
+      "CS3341,SE3341",
+      "MATH2418"
     ]
   },
   "CGS4315": {
@@ -3997,9 +3560,7 @@
     "subject": "CGS",
     "credits": 3,
     "prereqs": [
-      "CGS4314",
-      "CS4314",
-      "CS4315"
+      "CGS4314,CS4314"
     ]
   },
   "CGS4320": {
@@ -4007,8 +3568,7 @@
     "subject": "CGS",
     "credits": 3,
     "prereqs": [
-      "PSY3361",
-      "PSY4320"
+      "PSY3361"
     ]
   },
   "CGS4321": {
@@ -4034,9 +3594,7 @@
     "subject": "CGS",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "NSC4359",
-      "PSY4359"
+      "PSY2301"
     ]
   },
   "CGS4362": {
@@ -4044,9 +3602,7 @@
     "subject": "CGS",
     "credits": 3,
     "prereqs": [
-      "CGS2301",
-      "PSY2301",
-      "PSY4362"
+      "CGS2301,PSY2301"
     ]
   },
   "CGS4385": {
@@ -4054,9 +3610,7 @@
     "subject": "CGS",
     "credits": 3,
     "prereqs": [
-      "NSC3361",
-      "NSC4385",
-      "PSY4385"
+      "NSC3361"
     ]
   },
   "CGS4386": {
@@ -4064,9 +3618,7 @@
     "subject": "CGS",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "PSY4386",
-      "SPAU4386"
+      "PSY2301"
     ]
   },
   "CGS4389": {
@@ -4074,14 +3626,7 @@
     "subject": "CGS",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "CLDP4389",
-      "NSC4389",
-      "PSY4389"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "CGS4390": {
@@ -4125,8 +3670,7 @@
     "subject": "CHEM",
     "credits": 1,
     "prereqs": [
-      "CHEM1111",
-      "CHEM1115"
+      "CHEM1111,CHEM1115"
     ]
   },
   "CHEM1115": {
@@ -4160,8 +3704,7 @@
     "subject": "CHEM",
     "credits": 3,
     "prereqs": [
-      "CHEM1311",
-      "CHEM1315"
+      "CHEM1311,CHEM1315"
     ]
   },
   "CHEM1315": {
@@ -4234,8 +3777,7 @@
     "subject": "CHEM",
     "credits": 3,
     "prereqs": [
-      "CHEM1312",
-      "CHEM1316"
+      "CHEM1312,CHEM1316"
     ]
   },
   "CHEM2324": {
@@ -4243,9 +3785,7 @@
     "subject": "CHEM",
     "credits": 3,
     "prereqs": [
-      "CHEM1301",
-      "CHEM1312",
-      "CHEM1316"
+      "CHEM1301,CHEM1312,CHEM1316"
     ]
   },
   "CHEM2325": {
@@ -4261,8 +3801,7 @@
     "subject": "CHEM",
     "credits": 3,
     "prereqs": [
-      "CHEM1312",
-      "CHEM1316"
+      "CHEM1312,CHEM1316"
     ]
   },
   "CHEM2328": {
@@ -4278,8 +3817,7 @@
     "subject": "CHEM",
     "credits": 3,
     "prereqs": [
-      "CHEM1312",
-      "CHEM1316"
+      "CHEM1312,CHEM1316"
     ]
   },
   "CHEM2401": {
@@ -4297,9 +3835,7 @@
     "credits": 3,
     "prereqs": [
       "CHEM2325",
-      "MATH2415",
-      "MATH2451",
-      "MATH3351"
+      "MATH2415,MATH2451,MATH3351"
     ]
   },
   "CHEM3322": {
@@ -4308,9 +3844,7 @@
     "credits": 3,
     "prereqs": [
       "CHEM2325",
-      "MATH2415",
-      "MATH2451",
-      "MATH3351"
+      "MATH2415,MATH2451,MATH3351"
     ]
   },
   "CHEM3341": {
@@ -4318,8 +3852,7 @@
     "subject": "CHEM",
     "credits": 3,
     "prereqs": [
-      "CHEM2323",
-      "CHEM2325"
+      "CHEM2323,CHEM2325"
     ]
   },
   "CHEM3461": {
@@ -4328,8 +3861,7 @@
     "credits": 4,
     "prereqs": [
       "CHEM2323",
-      "CHEM2325",
-      "BIOL3461"
+      "CHEM2325"
     ]
   },
   "CHEM3462": {
@@ -4337,9 +3869,7 @@
     "subject": "CHEM",
     "credits": 4,
     "prereqs": [
-      "CHEM3461",
-      "BIOL3461",
-      "BIOL3462"
+      "CHEM3461,BIOL3461"
     ]
   },
   "CHEM3471": {
@@ -4347,9 +3877,7 @@
     "subject": "CHEM",
     "credits": 4,
     "prereqs": [
-      "CHEM2233",
-      "CHEM2237",
-      "CHEM2401"
+      "CHEM2233,CHEM2237,CHEM2401"
     ]
   },
   "CHEM3472": {
@@ -4365,8 +3893,7 @@
     "subject": "CHEM",
     "credits": 3,
     "prereqs": [
-      "CHEM3321",
-      "CHEM3322"
+      "CHEM3321,CHEM3322"
     ]
   },
   "CHEM4311": {
@@ -4374,8 +3901,7 @@
     "subject": "CHEM",
     "credits": 3,
     "prereqs": [
-      "CHEM3461",
-      "BIOL3461",
+      "CHEM3461,BIOL3461",
       "CHEM3321",
       "CHEM3322"
     ]
@@ -4393,8 +3919,7 @@
     "subject": "CHEM",
     "credits": 3,
     "prereqs": [
-      "CHEM2325",
-      "CHEM2328"
+      "CHEM2325,CHEM2328"
     ]
   },
   "CHEM4334": {
@@ -4408,8 +3933,7 @@
     "subject": "CHEM",
     "credits": 3,
     "prereqs": [
-      "CHEM3321",
-      "CHEM3322"
+      "CHEM3321,CHEM3322"
     ]
   },
   "CHEM4340": {
@@ -4425,8 +3949,7 @@
     "subject": "CHEM",
     "credits": 3,
     "prereqs": [
-      "CHEM2323",
-      "CHEM2327",
+      "CHEM2323,CHEM2327",
       "CHEM3472"
     ]
   },
@@ -4436,8 +3959,7 @@
     "credits": 3,
     "prereqs": [
       "CHEM3321",
-      "MATH2451",
-      "MATH3351"
+      "MATH2451,MATH3351"
     ]
   },
   "CHEM4361": {
@@ -4445,8 +3967,7 @@
     "subject": "CHEM",
     "credits": 3,
     "prereqs": [
-      "CHEM3461",
-      "BIOL3461"
+      "CHEM3461,BIOL3461"
     ]
   },
   "CHEM4369": {
@@ -4454,8 +3975,7 @@
     "subject": "CHEM",
     "credits": 3,
     "prereqs": [
-      "CHEM3461",
-      "BIOL3461",
+      "CHEM3461,BIOL3461",
       "CHEM3341"
     ]
   },
@@ -4498,9 +4018,7 @@
     "subject": "CHEM",
     "credits": 4,
     "prereqs": [
-      "CHEM3321",
-      "CHEM3322",
-      "CHEM3472"
+      "CHEM3321,CHEM3322,CHEM3472"
     ]
   },
   "CHIN1311": {
@@ -4618,8 +4136,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "PSY3310"
+      "PSY2301"
     ]
   },
   "CLDP3332": {
@@ -4627,12 +4144,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "PSY3332"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "CLDP3336": {
@@ -4640,12 +4152,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "PSY3336"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "CLDP3338": {
@@ -4653,12 +4160,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "PSY2314",
-      "CLDP2314",
-      "PSY2301",
-      "PSY3310",
-      "CLDP3310",
-      "PSY3338"
+      "PSY2314,CLDP2314,PSY2301,PSY3310,CLDP3310"
     ]
   },
   "CLDP3339": {
@@ -4666,8 +4168,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "PSY3339"
+      "PSY2301"
     ]
   },
   "CLDP3342": {
@@ -4675,13 +4176,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "PSY3342",
-      "SPAU3342"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "CLDP3343": {
@@ -4689,11 +4184,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "CLDP3362": {
@@ -4701,12 +4192,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "PSY3362"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "CLDP3365": {
@@ -4714,10 +4200,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "CLDP3310",
-      "PSY3310"
+      "CLDP2314,PSY2314,CLDP3310,PSY3310"
     ]
   },
   "CLDP3394": {
@@ -4725,8 +4208,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "PSY2317",
-      "STAT1342",
+      "PSY2317,STAT1342",
       "PSY3392"
     ]
   },
@@ -4747,9 +4229,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "CLDP3303",
-      "SPAU3303",
-      "SPAU4308"
+      "CLDP3303,SPAU3303"
     ]
   },
   "CLDP4322": {
@@ -4757,12 +4237,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "CLDP2301",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310"
+      "CLDP2314,PSY2314,CLDP2301,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "CLDP4344": {
@@ -4770,8 +4245,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "PSY4344"
+      "PSY2301"
     ]
   },
   "CLDP4345": {
@@ -4779,12 +4253,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "PSY3310",
-      "CLDP3310",
-      "PSY4345"
+      "CLDP2314,PSY2314,PSY2301,PSY3310,CLDP3310"
     ]
   },
   "CLDP4346": {
@@ -4792,11 +4261,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "CLDP4347": {
@@ -4804,8 +4269,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "PSY4347"
+      "PSY2301"
     ]
   },
   "CLDP4348": {
@@ -4813,11 +4277,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "CLDP4360": {
@@ -4825,13 +4285,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "PSY4360",
-      "SPAU4360"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "CLDP4389": {
@@ -4839,14 +4293,7 @@
     "subject": "CLDP",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "CGS4389",
-      "NSC4389",
-      "PSY4389"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "CLDP4390": {
@@ -4968,8 +4415,7 @@
     "subject": "COMM",
     "credits": 3,
     "prereqs": [
-      "COMM1311",
-      "COMM1315"
+      "COMM1311,COMM1315"
     ]
   },
   "COMM3322": {
@@ -5040,9 +4486,7 @@
     "title": "Advanced Editing",
     "subject": "COMM",
     "credits": 3,
-    "prereqs": [
-      "RHET4303"
-    ]
+    "prereqs": []
   },
   "COMM4305": {
     "title": "Communication and Media Law",
@@ -5319,8 +4763,7 @@
     "subject": "CRIM",
     "credits": 3,
     "prereqs": [
-      "CRIM1301",
-      "CRIM1307"
+      "CRIM1301,CRIM1307"
     ]
   },
   "CRIM3327": {
@@ -5328,8 +4771,7 @@
     "subject": "CRIM",
     "credits": 3,
     "prereqs": [
-      "CRIM1301",
-      "CRIM1307"
+      "CRIM1301,CRIM1307"
     ]
   },
   "CRIM4311": {
@@ -5337,8 +4779,7 @@
     "subject": "CRIM",
     "credits": 3,
     "prereqs": [
-      "CRIM3302",
-      "CRIM3303"
+      "CRIM3302,CRIM3303"
     ]
   },
   "CRIM4315": {
@@ -5346,8 +4787,7 @@
     "subject": "CRIM",
     "credits": 3,
     "prereqs": [
-      "CRIM3302",
-      "CRIM3303"
+      "CRIM3302,CRIM3303"
     ]
   },
   "CRIM4322": {
@@ -5486,13 +4926,7 @@
     "subject": "CRWT",
     "credits": 3,
     "prereqs": [
-      "CRWT2301",
-      "CRWT3306",
-      "CRWT3308",
-      "CRWT3330",
-      "CRWT3351",
-      "CRWT3354",
-      "CRWT3355"
+      "CRWT2301,CRWT3306,CRWT3308,CRWT3330,CRWT3351,CRWT3354,CRWT3355"
     ]
   },
   "CS1134": {
@@ -5540,8 +4974,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CS1436",
-      "CE1337"
+      "CS1436"
     ]
   },
   "CS1436": {
@@ -5555,9 +4988,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "MATH2413",
-      "MATH2417",
-      "CE2305"
+      "MATH2413,MATH2417"
     ]
   },
   "CS2335": {
@@ -5565,9 +4996,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CS1335",
-      "CE1337",
-      "CS1337"
+      "CS1335,CE1337,CS1337"
     ]
   },
   "CS2336": {
@@ -5575,9 +5004,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE1337",
-      "CS1337",
-      "CE2336"
+      "CE1337,CS1337"
     ]
   },
   "CS2337": {
@@ -5591,11 +5018,8 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE1337",
-      "CS1337",
-      "CE2305",
-      "CS2305",
-      "SE2340"
+      "CE1337,CS1337",
+      "CE2305,CS2305"
     ]
   },
   "CS3149": {
@@ -5603,9 +5027,7 @@
     "subject": "CS",
     "credits": 1,
     "prereqs": [
-      "CE2336",
-      "CS2336",
-      "CS2337",
+      "CE2336,CS2336,CS2337",
       "CS3305"
     ]
   },
@@ -5615,8 +5037,7 @@
     "credits": 1,
     "prereqs": [
       "ECS2390",
-      "GOVT2305",
-      "SE3162"
+      "GOVT2305"
     ]
   },
   "CS3305": {
@@ -5624,10 +5045,8 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE2305",
-      "CS2305",
-      "MATH2414",
-      "MATH2419"
+      "CE2305,CS2305",
+      "MATH2414,MATH2419"
     ]
   },
   "CS3333": {
@@ -5635,9 +5054,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CS1335",
-      "CE1337",
-      "CS1337"
+      "CS1335,CE1337,CS1337"
     ]
   },
   "CS3341": {
@@ -5645,14 +5062,9 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "MATH1326",
-      "MATH2414",
-      "MATH2419",
+      "MATH1326,MATH2414,MATH2419",
       "MATH2418",
-      "CE2305",
-      "CS2305",
-      "SE3341",
-      "STAT3341"
+      "CE2305,CS2305"
     ]
   },
   "CS3345": {
@@ -5660,14 +5072,8 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE2305",
-      "CS2305",
-      "MATH3315",
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "CE3345",
-      "SE3345"
+      "CE2305,CS2305,MATH3315",
+      "CE2336,CS2336,CS2337"
     ]
   },
   "CS3349": {
@@ -5675,14 +5081,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "CE2305",
-      "CS2305",
-      "CE3345",
-      "CS3345",
-      "SE3345"
+      "CE2336,CS2336,CS2337,CE2305,CS2305,CE3345,CS3345,SE3345"
     ]
   },
   "CS3354": {
@@ -5690,15 +5089,9 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE2305",
-      "CS2305",
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "CS3333",
-      "ECS2390",
-      "CE3354",
-      "SE3354"
+      "CE2305,CS2305",
+      "CE2336,CS2336,CS2337,CS3333",
+      "ECS2390"
     ]
   },
   "CS3360": {
@@ -5714,10 +5107,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "SE3377"
+      "CE2336,CS2336,CS2337"
     ]
   },
   "CS3385": {
@@ -5737,9 +5127,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE3345",
-      "CS3345",
-      "SE3345"
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CS4302": {
@@ -5747,12 +5135,9 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2419",
+      "MATH2414,MATH2419",
       "MATH2418",
-      "CE3345",
-      "CS3354",
-      "SE3345"
+      "CE3345,CS3354,SE3345"
     ]
   },
   "CS4314": {
@@ -5760,12 +5145,9 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2419",
-      "CS3341",
-      "SE3341",
-      "MATH2418",
-      "CGS4314"
+      "MATH2414,MATH2419",
+      "CS3341,SE3341",
+      "MATH2418"
     ]
   },
   "CS4315": {
@@ -5773,9 +5155,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CGS4314",
-      "CS4314",
-      "CGS4315"
+      "CGS4314,CS4314"
     ]
   },
   "CS4332": {
@@ -5783,9 +5163,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE3345",
-      "CS3345",
-      "SE3345"
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CS4334": {
@@ -5793,15 +5171,8 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "MATH2370",
-      "CS1324",
-      "CS1325",
-      "CE1337",
-      "CS1337",
-      "MATH2418",
-      "MATH2451",
-      "MATH3351",
-      "MATH4334"
+      "MATH2370,CS1324,CS1325,CE1337,CS1337",
+      "MATH2418,MATH2451,MATH3351"
     ]
   },
   "CS4336": {
@@ -5809,9 +5180,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE2336",
-      "CS2336",
-      "CS2337"
+      "CE2336,CS2336,CS2337"
     ]
   },
   "CS4337": {
@@ -5819,17 +5188,9 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "CS3333",
-      "CE2305",
-      "CS2305",
-      "CS2340",
-      "SE2340",
-      "CE4304",
-      "EE4304",
-      "CE4337"
+      "CE2336,CS2336,CS2337,CS3333",
+      "CE2305,CS2305",
+      "CS2340,SE2340,CE4304,EE4304"
     ]
   },
   "CS4339": {
@@ -5837,8 +5198,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CS4347",
-      "SE4347"
+      "CS4347,SE4347"
     ]
   },
   "CS4341": {
@@ -5846,10 +5206,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE2310",
-      "EE2310",
-      "CS2340",
-      "SE2340",
+      "CE2310,EE2310,CS2340,SE2340",
       "PHYS2326"
     ]
   },
@@ -5858,10 +5215,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE3345",
-      "CS3345",
-      "SE3345",
-      "SE4347"
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CS4348": {
@@ -5869,14 +5223,9 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CS2340",
-      "SE2340",
-      "CS3377",
-      "SE3377",
-      "CE3345",
-      "CS3345",
-      "SE3345",
-      "SE4348"
+      "CS2340,SE2340",
+      "CS3377,SE3377",
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CS4349": {
@@ -5884,11 +5233,8 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE2305",
-      "CS2305",
-      "CE3345",
-      "CS3345",
-      "SE3345"
+      "CE2305,CS2305",
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CS4352": {
@@ -5903,12 +5249,8 @@
     "credits": 3,
     "prereqs": [
       "MATH2418",
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "CE3345",
-      "CS3345",
-      "SE3345"
+      "CE2336,CS2336,CS2337",
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CS4365": {
@@ -5916,9 +5258,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE3345",
-      "CS3345",
-      "SE3345"
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CS4371": {
@@ -5926,8 +5266,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CS2336",
-      "CS2337",
+      "CS2336,CS2337",
       "CS4347"
     ]
   },
@@ -5942,12 +5281,8 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CS3341",
-      "SE3341",
-      "STAT3355",
-      "CE3345",
-      "CS3345",
-      "SE3345"
+      "CS3341,SE3341,STAT3355",
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CS4376": {
@@ -5955,13 +5290,8 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "CE3354",
-      "CS3354",
-      "SE3354",
-      "SE4376"
+      "CE2336,CS2336,CS2337",
+      "CE3354,CS3354,SE3354"
     ]
   },
   "CS4384": {
@@ -5969,8 +5299,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE2305",
-      "CS2305"
+      "CE2305,CS2305"
     ]
   },
   "CS4386": {
@@ -5978,9 +5307,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE3345",
-      "CS3345",
-      "SE3345"
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CS4389": {
@@ -5988,8 +5315,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CS4347",
-      "SE4347"
+      "CS4347,SE4347"
     ]
   },
   "CS4390": {
@@ -5997,10 +5323,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE3345",
-      "CS3345",
-      "SE3345",
-      "CE4390"
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CS4391": {
@@ -6008,9 +5331,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE3345",
-      "CS3345",
-      "SE3345"
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CS4392": {
@@ -6019,9 +5340,7 @@
     "credits": 3,
     "prereqs": [
       "MATH2418",
-      "CE3345",
-      "CS3345",
-      "SE3345"
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CS4393": {
@@ -6029,11 +5348,8 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE4348",
-      "CS4348",
-      "SE4348",
-      "CE4390",
-      "CS4390"
+      "CE4348,CS4348,SE4348",
+      "CE4390,CS4390"
     ]
   },
   "CS4394": {
@@ -6041,9 +5357,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE4348",
-      "CS4348",
-      "SE4348"
+      "CE4348,CS4348,SE4348"
     ]
   },
   "CS4395": {
@@ -6051,11 +5365,8 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CS3341",
-      "SE3341",
-      "CE3345",
-      "CS3345",
-      "SE3345"
+      "CS3341,SE3341",
+      "CE3345,CS3345,SE3345"
     ]
   },
   "CS4396": {
@@ -6071,9 +5382,7 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE4348",
-      "CS4348",
-      "SE4348"
+      "CE4348,CS4348,SE4348"
     ]
   },
   "CS4398": {
@@ -6081,11 +5390,8 @@
     "subject": "CS",
     "credits": 3,
     "prereqs": [
-      "CE4348",
-      "CS4348",
-      "SE4348",
-      "CE4390",
-      "CS4390"
+      "CE4348,CS4348,SE4348",
+      "CE4390,CS4390"
     ]
   },
   "CS4399": {
@@ -6099,12 +5405,9 @@
     "subject": "CS",
     "credits": 4,
     "prereqs": [
-      "CS2340",
-      "SE2340",
-      "CS3345",
-      "SE3345",
-      "CS3377",
-      "SE3377"
+      "CS2340,SE2340",
+      "CS3345,SE3345",
+      "CS3377,SE3377"
     ]
   },
   "CS4475": {
@@ -6113,9 +5416,7 @@
     "credits": 4,
     "prereqs": [
       "STAT4355",
-      "CS4375",
-      "MATH4475",
-      "STAT4475"
+      "CS4375"
     ]
   },
   "CS4485": {
@@ -6123,12 +5424,8 @@
     "subject": "CS",
     "credits": 4,
     "prereqs": [
-      "CE3345",
-      "CS3345",
-      "SE3345",
-      "CE3354",
-      "CS3354",
-      "SE3354"
+      "CE3345,CS3345,SE3345",
+      "CE3354,CS3354,SE3354"
     ]
   },
   "CYBR3320": {
@@ -6148,9 +5445,7 @@
     "subject": "CYBR",
     "credits": 3,
     "prereqs": [
-      "FIN3370",
-      "FIN4333",
-      "RMIS4333"
+      "FIN3370"
     ]
   },
   "CYBR4338": {
@@ -6176,8 +5471,7 @@
     "subject": "CYBR",
     "credits": 3,
     "prereqs": [
-      "ITSS3300",
-      "ITSS4356"
+      "ITSS3300"
     ]
   },
   "CYBR4357": {
@@ -6204,14 +5498,8 @@
     "credits": 3,
     "prereqs": [
       "ITSS3300",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333",
-      "ITSS4360"
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2418,MATH2333,OPRE3333"
     ]
   },
   "CYBR4361": {
@@ -6219,9 +5507,7 @@
     "subject": "CYBR",
     "credits": 3,
     "prereqs": [
-      "ITSS4360",
-      "CYBR4360",
-      "ITSS4361"
+      "ITSS4360,CYBR4360"
     ]
   },
   "CYBR4362": {
@@ -6229,9 +5515,7 @@
     "subject": "CYBR",
     "credits": 3,
     "prereqs": [
-      "ITSS4360",
-      "CYBR4360",
-      "ITSS4362"
+      "ITSS4360,CYBR4360"
     ]
   },
   "DANC1305": {
@@ -6293,10 +5577,7 @@
     "subject": "DANC",
     "credits": 3,
     "prereqs": [
-      "DANC2331",
-      "DANC2332",
-      "DANC2333",
-      "DANC2334"
+      "DANC2331,DANC2332,DANC2333,DANC2334"
     ]
   },
   "DANC3333": {
@@ -6304,8 +5585,7 @@
     "subject": "DANC",
     "credits": 3,
     "prereqs": [
-      "DANC2332",
-      "DANC2334"
+      "DANC2332,DANC2334"
     ]
   },
   "DANC3334": {
@@ -6313,9 +5593,7 @@
     "subject": "DANC",
     "credits": 3,
     "prereqs": [
-      "DANC2332",
-      "DANC2333",
-      "DANC2334"
+      "DANC2332,DANC2333,DANC2334"
     ]
   },
   "DANC3335": {
@@ -6373,10 +5651,7 @@
     "subject": "DANC",
     "credits": 3,
     "prereqs": [
-      "DANC3332",
-      "DANC3333",
-      "DANC3334",
-      "DANC3335"
+      "DANC3332,DANC3333,DANC3334,DANC3335"
     ]
   },
   "DANC4313": {
@@ -6392,8 +5667,7 @@
     "subject": "DANC",
     "credits": 3,
     "prereqs": [
-      "DANC3333",
-      "DANC3335"
+      "DANC3333,DANC3335"
     ]
   },
   "DANC4315": {
@@ -6409,9 +5683,7 @@
     "subject": "DANC",
     "credits": 3,
     "prereqs": [
-      "DANC3333",
-      "DANC3334",
-      "DANC3335"
+      "DANC3333,DANC3334,DANC3335"
     ]
   },
   "DANC4317": {
@@ -6425,10 +5697,7 @@
     "subject": "DANC",
     "credits": 3,
     "prereqs": [
-      "DANC4313",
-      "DANC4314",
-      "DANC4315",
-      "DANC4316"
+      "DANC4313,DANC4314,DANC4315,DANC4316"
     ]
   },
   "ECON2001": {
@@ -6461,19 +5730,8 @@
     "credits": 3,
     "prereqs": [
       "ECON2302",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "ENGR3310",
-      "EPPS2302",
-      "OPRE3360",
-      "STAT1342",
-      "STAT2332",
-      "STAT3341",
-      "STAT3355",
-      "STAT3360",
-      "STAT4351",
-      "CS3341"
+      "MATH1325,MATH2413,MATH2417",
+      "ENGR3310,EPPS2302,OPRE3360,STAT1342,STAT2332,STAT3341,STAT3355,STAT3360,STAT4351,CS3341"
     ]
   },
   "ECON3311": {
@@ -6483,19 +5741,8 @@
     "prereqs": [
       "ECON2301",
       "ECON2302",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "ENGR3314",
-      "EPPS2302",
-      "OPRE3360",
-      "STAT1342",
-      "STAT2332",
-      "STAT3341",
-      "STAT3355",
-      "STAT3360",
-      "STAT4351",
-      "CS3341"
+      "MATH1325,MATH2413,MATH2417",
+      "ENGR3314,EPPS2302,OPRE3360,STAT1342,STAT2332,STAT3341,STAT3355,STAT3360,STAT4351,CS3341"
     ]
   },
   "ECON3312": {
@@ -6527,8 +5774,7 @@
     "prereqs": [
       "ECON2301",
       "ECON2302",
-      "EPPS2302",
-      "STAT1342"
+      "EPPS2302,STAT1342"
     ]
   },
   "ECON3336": {
@@ -6601,9 +5847,7 @@
     "credits": 3,
     "prereqs": [
       "ECON2302",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417"
+      "MATH1325,MATH2413,MATH2417"
     ]
   },
   "ECON4320": {
@@ -6709,17 +5953,8 @@
     "subject": "ECON",
     "credits": 3,
     "prereqs": [
-      "EPPS2302",
-      "OPRE3360",
-      "STAT1342",
-      "STAT2332",
-      "STAT3341",
-      "STAT3355",
-      "STAT3360",
-      "STAT4351",
-      "MATH1326",
-      "MATH2414",
-      "MATH2419"
+      "EPPS2302,OPRE3360,STAT1342,STAT2332,STAT3341,STAT3355,STAT3360,STAT4351",
+      "MATH1326,MATH2414,MATH2419"
     ]
   },
   "ECON4355": {
@@ -6727,18 +5962,8 @@
     "subject": "ECON",
     "credits": 3,
     "prereqs": [
-      "EPPS2302",
-      "OPRE3360",
-      "STAT1342",
-      "STAT2332",
-      "STAT3341",
-      "STAT3355",
-      "STAT3360",
-      "STAT4351",
-      "CS3341",
-      "MATH1326",
-      "MATH2414",
-      "MATH2419"
+      "EPPS2302,OPRE3360,STAT1342,STAT2332,STAT3341,STAT3355,STAT3360,STAT4351,CS3341",
+      "MATH1326,MATH2414,MATH2419"
     ]
   },
   "ECON4360": {
@@ -6777,17 +6002,8 @@
     "subject": "ECON",
     "credits": 3,
     "prereqs": [
-      "MATH1326",
-      "MATH2414",
-      "MATH2419",
-      "EPPS2302",
-      "OPRE3360",
-      "STAT1342",
-      "STAT2332",
-      "STAT3341",
-      "STAT3355",
-      "STAT3360",
-      "STAT4351"
+      "MATH1326,MATH2414,MATH2419",
+      "EPPS2302,OPRE3360,STAT1342,STAT2332,STAT3341,STAT3355,STAT3360,STAT4351"
     ]
   },
   "ECON4386": {
@@ -6844,8 +6060,7 @@
     "subject": "ECS",
     "credits": 2,
     "prereqs": [
-      "ECS1192",
-      "ECS2192"
+      "ECS1192,ECS2192"
     ]
   },
   "ECS3301": {
@@ -6854,11 +6069,8 @@
     "credits": 3,
     "prereqs": [
       "CHEM1311",
-      "MATH2415",
-      "MATH2419",
-      "PHYS2326",
-      "PHYS2422",
-      "MSEN3301"
+      "MATH2415,MATH2419",
+      "PHYS2326,PHYS2422"
     ]
   },
   "ECS3310": {
@@ -6867,11 +6079,8 @@
     "credits": 3,
     "prereqs": [
       "CHEM1311",
-      "MATH2415",
-      "MATH2419",
-      "PHYS2326",
-      "PHYS2422",
-      "MSEN3310"
+      "MATH2415,MATH2419",
+      "PHYS2326,PHYS2422"
     ]
   },
   "ECS4392": {
@@ -6937,8 +6146,7 @@
     "subject": "ED",
     "credits": 3,
     "prereqs": [
-      "MATH1306",
-      "MATH1314"
+      "MATH1306,MATH1314"
     ]
   },
   "ED3342": {
@@ -7107,8 +6315,7 @@
     "subject": "EE",
     "credits": 2,
     "prereqs": [
-      "EE1100",
-      "CE1202"
+      "EE1100"
     ]
   },
   "EE2301": {
@@ -7117,8 +6324,7 @@
     "credits": 3,
     "prereqs": [
       "MATH2420",
-      "PHYS2326",
-      "CE2301"
+      "PHYS2326"
     ]
   },
   "EE2310": {
@@ -7138,8 +6344,7 @@
     "subject": "EE",
     "credits": 2,
     "prereqs": [
-      "CE1202",
-      "EE1202",
+      "CE1202,EE1202",
       "RHET1302"
     ]
   },
@@ -7148,8 +6353,7 @@
     "subject": "EE",
     "credits": 2,
     "prereqs": [
-      "CE3201",
-      "EE3201"
+      "CE3201,EE3201"
     ]
   },
   "EE3300": {
@@ -7157,8 +6361,7 @@
     "subject": "EE",
     "credits": 3,
     "prereqs": [
-      "MATH2415",
-      "MATH2419",
+      "MATH2415,MATH2419",
       "ENGR2300"
     ]
   },
@@ -7176,8 +6379,7 @@
     "credits": 3,
     "prereqs": [
       "MATH2420",
-      "PHYS2326",
-      "CE3310"
+      "PHYS2326"
     ]
   },
   "EE3311": {
@@ -7185,9 +6387,7 @@
     "subject": "EE",
     "credits": 3,
     "prereqs": [
-      "CE2301",
-      "EE2301",
-      "CE3311"
+      "CE2301,EE2301"
     ]
   },
   "EE3320": {
@@ -7195,9 +6395,7 @@
     "subject": "EE",
     "credits": 3,
     "prereqs": [
-      "CE2310",
-      "EE2310",
-      "CE3320"
+      "CE2310,EE2310"
     ]
   },
   "EE3350": {
@@ -7206,8 +6404,7 @@
     "credits": 3,
     "prereqs": [
       "ENGR3341",
-      "EE3302",
-      "CE3303"
+      "EE3302,CE3303"
     ]
   },
   "EE4168": {
@@ -7221,9 +6418,7 @@
     "subject": "EE",
     "credits": 2,
     "prereqs": [
-      "CE3202",
-      "EE3202",
-      "CE4201"
+      "CE3202,EE3202"
     ]
   },
   "EE4202": {
@@ -7231,9 +6426,7 @@
     "subject": "EE",
     "credits": 2,
     "prereqs": [
-      "CE3202",
-      "EE3202",
-      "CE4202"
+      "CE3202,EE3202"
     ]
   },
   "EE4203": {
@@ -7241,8 +6434,7 @@
     "subject": "EE",
     "credits": 2,
     "prereqs": [
-      "CE3202",
-      "EE3202"
+      "CE3202,EE3202"
     ]
   },
   "EE4204": {
@@ -7250,9 +6442,7 @@
     "subject": "EE",
     "credits": 2,
     "prereqs": [
-      "CE3202",
-      "EE3202",
-      "CE4204"
+      "CE3202,EE3202"
     ]
   },
   "EE4205": {
@@ -7260,9 +6450,7 @@
     "subject": "EE",
     "credits": 2,
     "prereqs": [
-      "CE3202",
-      "EE3202",
-      "CE4205"
+      "CE3202,EE3202"
     ]
   },
   "EE4301": {
@@ -7272,8 +6460,7 @@
     "prereqs": [
       "PHYS2326",
       "ENGR3300",
-      "CE2301",
-      "EE2301"
+      "CE2301,EE2301"
     ]
   },
   "EE4303": {
@@ -7289,9 +6476,7 @@
     "subject": "EE",
     "credits": 3,
     "prereqs": [
-      "CE3320",
-      "EE3320",
-      "CE4304"
+      "CE3320,EE3320"
     ]
   },
   "EE4310": {
@@ -7308,9 +6493,7 @@
     "subject": "EE",
     "credits": 3,
     "prereqs": [
-      "CE3320",
-      "EE3320",
-      "CS4341"
+      "CE3320,EE3320,CS4341"
     ]
   },
   "EE4330": {
@@ -7318,8 +6501,7 @@
     "subject": "EE",
     "credits": 3,
     "prereqs": [
-      "CE3310",
-      "EE3310"
+      "CE3310,EE3310"
     ]
   },
   "EE4331": {
@@ -7327,11 +6509,9 @@
     "subject": "EE",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2417",
+      "MATH2414,MATH2417",
       "ENGR2300",
-      "ENGR3341",
-      "CE4331"
+      "ENGR3341"
     ]
   },
   "EE4340": {
@@ -7339,8 +6519,7 @@
     "subject": "EE",
     "credits": 3,
     "prereqs": [
-      "CE3311",
-      "EE3311"
+      "CE3311,EE3311"
     ]
   },
   "EE4342": {
@@ -7355,8 +6534,7 @@
     "credits": 3,
     "prereqs": [
       "ENGR3341",
-      "EE3302",
-      "CE3303"
+      "EE3302,CE3303"
     ]
   },
   "EE4361": {
@@ -7411,9 +6589,7 @@
     "subject": "EE",
     "credits": 3,
     "prereqs": [
-      "CE3320",
-      "EE3320",
-      "CE4370"
+      "CE3320,EE3320"
     ]
   },
   "EE4371": {
@@ -7421,13 +6597,7 @@
     "subject": "EE",
     "credits": 3,
     "prereqs": [
-      "MECH3310",
-      "MECH3350",
-      "PHYS2126",
-      "PHYS2326",
-      "CE3310",
-      "EE3310",
-      "MECH4370"
+      "MECH3310,MECH3350,PHYS2126,PHYS2326,CE3310,EE3310"
     ]
   },
   "EE4388": {
@@ -7440,8 +6610,7 @@
       "EE3202",
       "EE3302",
       "EE3311",
-      "EE3320",
-      "CE4388"
+      "EE3320"
     ]
   },
   "EE4389": {
@@ -7449,9 +6618,7 @@
     "subject": "EE",
     "credits": 3,
     "prereqs": [
-      "CE4388",
-      "EE4388",
-      "CE4389"
+      "CE4388,EE4388"
     ]
   },
   "EE4391": {
@@ -7460,9 +6627,7 @@
     "credits": 3,
     "prereqs": [
       "ENGR3300",
-      "CE3310",
-      "EE3310",
-      "MSEN4391"
+      "CE3310,EE3310"
     ]
   },
   "EE4399": {
@@ -7482,8 +6647,7 @@
     "subject": "ENGR",
     "credits": 3,
     "prereqs": [
-      "MATH2415",
-      "MATH2419",
+      "MATH2415,MATH2419",
       "ENGR2300"
     ]
   },
@@ -7492,8 +6656,7 @@
     "subject": "ENGR",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2419"
+      "MATH2414,MATH2419"
     ]
   },
   "ENGY3300": {
@@ -7519,8 +6682,7 @@
     "subject": "ENGY",
     "credits": 3,
     "prereqs": [
-      "ECON2302",
-      "MECO3330"
+      "ECON2302"
     ]
   },
   "ENGY3340": {
@@ -7534,8 +6696,7 @@
     "subject": "ENGY",
     "credits": 3,
     "prereqs": [
-      "OPRE3310",
-      "MECO4300"
+      "OPRE3310"
     ]
   },
   "ENGY4313": {
@@ -7574,8 +6735,7 @@
     "credits": 3,
     "prereqs": [
       "MKT3300",
-      "STAT3360",
-      "OPRE3360"
+      "STAT3360,OPRE3360"
     ]
   },
   "ENTP3360": {
@@ -7583,8 +6743,7 @@
     "subject": "ENTP",
     "credits": 3,
     "prereqs": [
-      "FIN3320",
-      "FIN3360"
+      "FIN3320"
     ]
   },
   "ENTP4090": {
@@ -7624,8 +6783,7 @@
     "subject": "ENTP",
     "credits": 3,
     "prereqs": [
-      "MKT3300",
-      "MKT4330"
+      "MKT3300"
     ]
   },
   "ENTP4340": {
@@ -7633,8 +6791,7 @@
     "subject": "ENTP",
     "credits": 3,
     "prereqs": [
-      "BCOM3300",
-      "IMS4335"
+      "BCOM3300"
     ]
   },
   "ENTP4350": {
@@ -7731,8 +6888,7 @@
     "subject": "EPCS",
     "credits": 2,
     "prereqs": [
-      "EPCS2100",
-      "EPCS2200"
+      "EPCS2100,EPCS2200"
     ]
   },
   "EPPS1110": {
@@ -7808,13 +6964,7 @@
     "subject": "EPPS",
     "credits": 3,
     "prereqs": [
-      "EPPS2302",
-      "STAT1342",
-      "CS1325",
-      "CS1334",
-      "CS1336",
-      "CS1436",
-      "GISC3342"
+      "EPPS2302,STAT1342,CS1325,CS1334,CS1336,CS1436"
     ]
   },
   "EPPS4300": {
@@ -7880,8 +7030,7 @@
     "subject": "FILM",
     "credits": 3,
     "prereqs": [
-      "FILM1303",
-      "FILM2332"
+      "FILM1303,FILM2332"
     ]
   },
   "FILM3342": {
@@ -7936,8 +7085,7 @@
     "subject": "FIN",
     "credits": 3,
     "prereqs": [
-      "FIN3320",
-      "ENTP3360"
+      "FIN3320"
     ]
   },
   "FIN3365": {
@@ -7945,11 +7093,8 @@
     "subject": "FIN",
     "credits": 3,
     "prereqs": [
-      "REAL3305",
-      "FIN3305",
-      "REAL3358",
-      "FIN3358",
-      "REAL3365"
+      "REAL3305,FIN3305",
+      "REAL3358,FIN3358"
     ]
   },
   "FIN3370": {
@@ -8041,8 +7186,7 @@
     "subject": "FIN",
     "credits": 3,
     "prereqs": [
-      "FIN3320",
-      "MECO4315"
+      "FIN3320"
     ]
   },
   "FIN4320": {
@@ -8073,10 +7217,8 @@
     "subject": "FIN",
     "credits": 3,
     "prereqs": [
-      "REAL3305",
-      "FIN3305",
-      "REAL3358",
-      "FIN3358"
+      "REAL3305,FIN3305",
+      "REAL3358,FIN3358"
     ]
   },
   "FIN4330": {
@@ -8084,8 +7226,7 @@
     "subject": "FIN",
     "credits": 3,
     "prereqs": [
-      "FIN3320",
-      "FIN3300"
+      "FIN3320,FIN3300"
     ]
   },
   "FIN4331": {
@@ -8099,12 +7240,7 @@
     "subject": "FIN",
     "credits": 3,
     "prereqs": [
-      "FIN3305",
-      "REAL3305",
-      "FIN3370",
-      "RMIS3370",
-      "RMIS4332",
-      "REAL4332"
+      "FIN3305,REAL3305,FIN3370,RMIS3370"
     ]
   },
   "FIN4333": {
@@ -8112,9 +7248,7 @@
     "subject": "FIN",
     "credits": 3,
     "prereqs": [
-      "FIN3370",
-      "CYBR4333",
-      "RMIS4333"
+      "FIN3370"
     ]
   },
   "FIN4334": {
@@ -8143,8 +7277,7 @@
     "credits": 3,
     "prereqs": [
       "ACCT3331",
-      "FIN3320",
-      "ACCT4337"
+      "FIN3320"
     ]
   },
   "FIN4338": {
@@ -8175,9 +7308,7 @@
     "credits": 3,
     "prereqs": [
       "FIN4300",
-      "ITSS3312",
-      "BUAN4381",
-      "ITSS4381"
+      "ITSS3312,BUAN4381,ITSS4381"
     ]
   },
   "FIN4351": {
@@ -8476,10 +7607,8 @@
     "subject": "GEOS",
     "credits": 3,
     "prereqs": [
-      "MATH2413",
-      "MATH2417",
-      "MATH2414",
-      "MATH2419",
+      "MATH2413,MATH2417",
+      "MATH2414,MATH2419",
       "GEOS1303"
     ]
   },
@@ -8613,8 +7742,7 @@
     "subject": "GEOS",
     "credits": 3,
     "prereqs": [
-      "MATH2413",
-      "MATH2417",
+      "MATH2413,MATH2417",
       "PHYS2325"
     ]
   },
@@ -8760,13 +7888,7 @@
     "subject": "GISC",
     "credits": 3,
     "prereqs": [
-      "GEOS2305",
-      "GISC2305",
-      "GEOS2307",
-      "GISC2307",
-      "GEOG2309",
-      "GEOS2309",
-      "GISC2309"
+      "GEOS2305,GISC2305,GEOS2307,GISC2307,GEOG2309,GEOS2309,GISC2309"
     ]
   },
   "GISC3336": {
@@ -8780,13 +7902,7 @@
     "subject": "GISC",
     "credits": 3,
     "prereqs": [
-      "EPPS2302",
-      "STAT1342",
-      "CS1325",
-      "CS1334",
-      "CS1336",
-      "CS1436",
-      "EPPS3342"
+      "EPPS2302,STAT1342,CS1325,CS1334,CS1336,CS1436"
     ]
   },
   "GISC4310": {
@@ -8836,13 +7952,7 @@
     "subject": "GISC",
     "credits": 3,
     "prereqs": [
-      "GEOS2305",
-      "GISC2305",
-      "GEOS2307",
-      "GISC2307",
-      "GEOG2309",
-      "GEOS2309",
-      "GISC2309"
+      "GEOS2305,GISC2305,GEOS2307,GISC2307,GEOG2309,GEOS2309,GISC2309"
     ]
   },
   "GISC4384": {
@@ -8856,13 +7966,7 @@
     "subject": "GISC",
     "credits": 3,
     "prereqs": [
-      "GEOS2305",
-      "GISC2305",
-      "GEOS2307",
-      "GISC2307",
-      "GEOG2309",
-      "GEOS2309",
-      "GISC2309"
+      "GEOS2305,GISC2305,GEOS2307,GISC2307,GEOG2309,GEOS2309,GISC2309"
     ]
   },
   "GISC4386": {
@@ -8903,8 +8007,7 @@
     "subject": "GST",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "PSY3324"
+      "PSY2301"
     ]
   },
   "GST3302": {
@@ -9098,19 +8201,14 @@
     "subject": "HIST",
     "credits": 3,
     "prereqs": [
-      "HIST2340",
-      "HIST2341",
-      "HIST2350",
-      "HIST2360"
+      "HIST2340,HIST2341,HIST2350,HIST2360"
     ]
   },
   "HIST3328": {
     "title": "History and Philosophy of Science and Medicine",
     "subject": "HIST",
     "credits": 3,
-    "prereqs": [
-      "PHIL3328"
-    ]
+    "prereqs": []
   },
   "HIST3337": {
     "title": "Technology and Western Civilization",
@@ -9152,9 +8250,7 @@
     "title": "Jewish History",
     "subject": "HIST",
     "credits": 3,
-    "prereqs": [
-      "RELS3335"
-    ]
+    "prereqs": []
   },
   "HIST3350": {
     "title": "Topics in History",
@@ -9166,17 +8262,13 @@
     "title": "Religion and Politics in Early America",
     "subject": "HIST",
     "credits": 3,
-    "prereqs": [
-      "RELS3332"
-    ]
+    "prereqs": []
   },
   "HIST3364": {
     "title": "History of American Religion",
     "subject": "HIST",
     "credits": 3,
-    "prereqs": [
-      "RELS3331"
-    ]
+    "prereqs": []
   },
   "HIST3365": {
     "title": "The American West",
@@ -9386,9 +8478,7 @@
     "title": "Race in American Religion",
     "subject": "HIST",
     "credits": 3,
-    "prereqs": [
-      "RELS4332"
-    ]
+    "prereqs": []
   },
   "HIST4366": {
     "title": "Topics in Texas History",
@@ -9617,9 +8707,7 @@
     "prereqs": [
       "ACCT2301",
       "HMGT3301",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417"
+      "MATH1325,MATH2413,MATH2417"
     ]
   },
   "HMGT3320": {
@@ -9654,8 +8742,7 @@
     "credits": 3,
     "prereqs": [
       "HMGT3301",
-      "ITSS3300",
-      "ITSS4320"
+      "ITSS3300"
     ]
   },
   "HMGT4322": {
@@ -9912,9 +8999,7 @@
     "subject": "IMS",
     "credits": 3,
     "prereqs": [
-      "BA1310",
-      "BA1320",
-      "ECON2301"
+      "BA1310,BA1320,ECON2301"
     ]
   },
   "IMS3399": {
@@ -9970,8 +9055,7 @@
     "credits": 3,
     "prereqs": [
       "IMS3310",
-      "OBHR3310",
-      "OBHR3330"
+      "OBHR3310,OBHR3330"
     ]
   },
   "IMS4332": {
@@ -9995,8 +9079,7 @@
     "subject": "IMS",
     "credits": 3,
     "prereqs": [
-      "BCOM3300",
-      "ENTP4340"
+      "BCOM3300"
     ]
   },
   "IMS4340": {
@@ -10313,14 +9396,8 @@
     "credits": 3,
     "prereqs": [
       "ITSS3311",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2333",
-      "MATH2418",
-      "OPRE3333",
-      "OPRE3312"
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2333,MATH2418,OPRE3333"
     ]
   },
   "ITSS3320": {
@@ -10333,9 +9410,7 @@
     "title": "Managing Sustainable Operations",
     "subject": "ITSS",
     "credits": 3,
-    "prereqs": [
-      "OPRE3370"
-    ]
+    "prereqs": []
   },
   "ITSS3390": {
     "title": "Web Design and Development for Business Applications",
@@ -10356,13 +9431,8 @@
     "prereqs": [
       "ITSS3300",
       "ITSS3311",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333"
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2418,MATH2333,OPRE3333"
     ]
   },
   "ITSS4301": {
@@ -10373,10 +9443,7 @@
       "ACCT2301",
       "ACCT2302",
       "ITSS3300",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "ACCT4301"
+      "MATH1325,MATH2413,MATH2417"
     ]
   },
   "ITSS4312": {
@@ -10384,8 +9451,7 @@
     "subject": "ITSS",
     "credits": 3,
     "prereqs": [
-      "ITSS3312",
-      "ITSS4381"
+      "ITSS3312,ITSS4381"
     ]
   },
   "ITSS4320": {
@@ -10394,8 +9460,7 @@
     "credits": 3,
     "prereqs": [
       "HMGT3301",
-      "ITSS3300",
-      "HMGT4321"
+      "ITSS3300"
     ]
   },
   "ITSS4330": {
@@ -10403,16 +9468,9 @@
     "subject": "ITSS",
     "credits": 3,
     "prereqs": [
-      "ITSS3312",
-      "BUAN4381",
-      "ITSS4381",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2333",
-      "MATH2418",
-      "OPRE3333"
+      "ITSS3312,BUAN4381,ITSS4381",
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2333,MATH2418,OPRE3333"
     ]
   },
   "ITSS4340": {
@@ -10421,13 +9479,8 @@
     "credits": 3,
     "prereqs": [
       "ITSS3300",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333"
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2418,MATH2333,OPRE3333"
     ]
   },
   "ITSS4342": {
@@ -10444,8 +9497,7 @@
     "subject": "ITSS",
     "credits": 3,
     "prereqs": [
-      "ITSS3300",
-      "OPRE4320"
+      "ITSS3300"
     ]
   },
   "ITSS4344": {
@@ -10462,16 +9514,9 @@
     "credits": 3,
     "prereqs": [
       "ITSS3300",
-      "BUAN4320",
-      "ITSS4300",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333",
-      "BUAN4351"
+      "BUAN4320,ITSS4300",
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2418,MATH2333,OPRE3333"
     ]
   },
   "ITSS4352": {
@@ -10480,14 +9525,8 @@
     "credits": 3,
     "prereqs": [
       "ITSS3300",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333",
-      "BUAN4352"
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2418,MATH2333,OPRE3333"
     ]
   },
   "ITSS4353": {
@@ -10495,20 +9534,10 @@
     "subject": "ITSS",
     "credits": 3,
     "prereqs": [
-      "ITSS3312",
-      "OPRE3312",
-      "BUAN4381",
-      "ITSS4381",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333",
-      "OPRE3360",
-      "BUAN4353",
-      "OPRE4353"
+      "ITSS3312,OPRE3312,BUAN4381,ITSS4381",
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2418,MATH2333,OPRE3333",
+      "OPRE3360"
     ]
   },
   "ITSS4354": {
@@ -10516,14 +9545,9 @@
     "subject": "ITSS",
     "credits": 3,
     "prereqs": [
-      "ITSS3312",
-      "BUAN4381",
-      "ITSS4381",
-      "BUAN4320",
-      "ITSS4300",
-      "BUAN4351",
-      "ITSS4351",
-      "BUAN4354"
+      "ITSS3312,BUAN4381,ITSS4381",
+      "BUAN4320,ITSS4300",
+      "BUAN4351,ITSS4351"
     ]
   },
   "ITSS4355": {
@@ -10531,14 +9555,9 @@
     "subject": "ITSS",
     "credits": 3,
     "prereqs": [
-      "ITSS3312",
-      "BUAN4381",
-      "ITSS4381",
-      "BUAN4320",
-      "ITSS4300",
-      "BUAN4351",
-      "ITSS4351",
-      "BUAN4355"
+      "ITSS3312,BUAN4381,ITSS4381",
+      "BUAN4320,ITSS4300",
+      "BUAN4351,ITSS4351"
     ]
   },
   "ITSS4356": {
@@ -10546,8 +9565,7 @@
     "subject": "ITSS",
     "credits": 3,
     "prereqs": [
-      "ITSS3300",
-      "CYBR4356"
+      "ITSS3300"
     ]
   },
   "ITSS4357": {
@@ -10574,14 +9592,8 @@
     "credits": 3,
     "prereqs": [
       "ITSS3300",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333",
-      "CYBR4360"
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2418,MATH2333,OPRE3333"
     ]
   },
   "ITSS4361": {
@@ -10589,9 +9601,7 @@
     "subject": "ITSS",
     "credits": 3,
     "prereqs": [
-      "ITSS4360",
-      "CYBR4360",
-      "CYBR4361"
+      "ITSS4360,CYBR4360"
     ]
   },
   "ITSS4362": {
@@ -10599,9 +9609,7 @@
     "subject": "ITSS",
     "credits": 3,
     "prereqs": [
-      "ITSS4360",
-      "CYBR4360",
-      "CYBR4362"
+      "ITSS4360,CYBR4360"
     ]
   },
   "ITSS4370": {
@@ -10610,13 +9618,8 @@
     "credits": 3,
     "prereqs": [
       "ITSS3300",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333"
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2418,MATH2333,OPRE3333"
     ]
   },
   "ITSS4371": {
@@ -10641,14 +9644,8 @@
     "credits": 3,
     "prereqs": [
       "ITSS3311",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2333",
-      "MATH2418",
-      "OPRE3333",
-      "BUAN4381"
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2333,MATH2418,OPRE3333"
     ]
   },
   "ITSS4382": {
@@ -10656,10 +9653,7 @@
     "subject": "ITSS",
     "credits": 3,
     "prereqs": [
-      "ITSS3312",
-      "BUAN4381",
-      "ITSS4381",
-      "BUAN4382"
+      "ITSS3312,BUAN4381,ITSS4381"
     ]
   },
   "ITSS4383": {
@@ -10667,12 +9661,8 @@
     "subject": "ITSS",
     "credits": 3,
     "prereqs": [
-      "ITSS3312",
-      "BUAN4381",
-      "ITSS4381",
-      "BUAN4373",
-      "OPRE4373",
-      "BUAN4383"
+      "ITSS3312,BUAN4381,ITSS4381",
+      "BUAN4373,OPRE4373"
     ]
   },
   "ITSS4395": {
@@ -10941,11 +9931,7 @@
     "subject": "LIT",
     "credits": 3,
     "prereqs": [
-      "LIT2350",
-      "LIT2320",
-      "LIT2321",
-      "LIT2322",
-      "LIT2331"
+      "LIT2350,LIT2320,LIT2321,LIT2322,LIT2331"
     ]
   },
   "LIT3316": {
@@ -10965,11 +9951,7 @@
     "subject": "LIT",
     "credits": 3,
     "prereqs": [
-      "LIT2350",
-      "LIT2320",
-      "LIT2321",
-      "LIT2322",
-      "LIT2331"
+      "LIT2350,LIT2320,LIT2321,LIT2322,LIT2331"
     ]
   },
   "LIT3330": {
@@ -10989,11 +9971,7 @@
     "subject": "LIT",
     "credits": 3,
     "prereqs": [
-      "LIT2350",
-      "LIT2320",
-      "LIT2321",
-      "LIT2322",
-      "LIT2331"
+      "LIT2350,LIT2320,LIT2321,LIT2322,LIT2331"
     ]
   },
   "LIT3338": {
@@ -11001,8 +9979,7 @@
     "subject": "LIT",
     "credits": 3,
     "prereqs": [
-      "LIT2350",
-      "PHIL3338"
+      "LIT2350"
     ]
   },
   "LIT3339": {
@@ -11010,8 +9987,7 @@
     "subject": "LIT",
     "credits": 3,
     "prereqs": [
-      "RHET1302",
-      "LIT2350"
+      "RHET1302,LIT2350"
     ]
   },
   "LIT4329": {
@@ -11019,11 +9995,7 @@
     "subject": "LIT",
     "credits": 3,
     "prereqs": [
-      "LIT2350",
-      "LIT2320",
-      "LIT2321",
-      "LIT2322",
-      "LIT2331"
+      "LIT2350,LIT2320,LIT2321,LIT2322,LIT2331"
     ]
   },
   "LIT4348": {
@@ -11031,11 +10003,7 @@
     "subject": "LIT",
     "credits": 3,
     "prereqs": [
-      "LIT2350",
-      "LIT2320",
-      "LIT2321",
-      "LIT2322",
-      "LIT2331"
+      "LIT2350,LIT2320,LIT2321,LIT2322,LIT2331"
     ]
   },
   "LIT4390": {
@@ -11043,11 +10011,7 @@
     "subject": "LIT",
     "credits": 3,
     "prereqs": [
-      "LIT2350",
-      "LIT2320",
-      "LIT2321",
-      "LIT2322",
-      "LIT2331"
+      "LIT2350,LIT2320,LIT2321,LIT2322,LIT2331"
     ]
   },
   "LIT4398": {
@@ -11055,11 +10019,7 @@
     "subject": "LIT",
     "credits": 3,
     "prereqs": [
-      "LIT2350",
-      "LIT2320",
-      "LIT2321",
-      "LIT2322",
-      "LIT2331"
+      "LIT2350,LIT2320,LIT2321,LIT2322,LIT2331"
     ]
   },
   "LIT4399": {
@@ -11067,11 +10027,7 @@
     "subject": "LIT",
     "credits": 3,
     "prereqs": [
-      "LIT2350",
-      "LIT2320",
-      "LIT2321",
-      "LIT2322",
-      "LIT2331"
+      "LIT2350,LIT2320,LIT2321,LIT2322,LIT2331"
     ]
   },
   "MATH1306": {
@@ -11126,8 +10082,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH1314",
-      "MATH1316"
+      "MATH1314,MATH1316"
     ]
   },
   "MATH2333": {
@@ -11157,8 +10112,7 @@
     "subject": "MATH",
     "credits": 4,
     "prereqs": [
-      "MATH2306",
-      "MATH2312"
+      "MATH2306,MATH2312"
     ]
   },
   "MATH2414": {
@@ -11166,8 +10120,7 @@
     "subject": "MATH",
     "credits": 4,
     "prereqs": [
-      "MATH2417",
-      "MATH2413"
+      "MATH2417,MATH2413"
     ]
   },
   "MATH2415": {
@@ -11183,8 +10136,7 @@
     "subject": "MATH",
     "credits": 4,
     "prereqs": [
-      "MATH2306",
-      "MATH2312"
+      "MATH2306,MATH2312"
     ]
   },
   "MATH2418": {
@@ -11192,9 +10144,7 @@
     "subject": "MATH",
     "credits": 4,
     "prereqs": [
-      "MATH2306",
-      "MATH2413",
-      "MATH2417"
+      "MATH2306,MATH2413,MATH2417"
     ]
   },
   "MATH2419": {
@@ -11210,8 +10160,7 @@
     "subject": "MATH",
     "credits": 4,
     "prereqs": [
-      "MATH2415",
-      "MATH2419",
+      "MATH2415,MATH2419",
       "MATH2418"
     ]
   },
@@ -11220,8 +10169,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH1306",
-      "MATH1314"
+      "MATH1306,MATH1314"
     ]
   },
   "MATH3303": {
@@ -11230,8 +10178,7 @@
     "credits": 3,
     "prereqs": [
       "MATH2418",
-      "MATH2415",
-      "MATH2419"
+      "MATH2415,MATH2419"
     ]
   },
   "MATH3305": {
@@ -11239,8 +10186,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2312",
-      "MATH3301"
+      "MATH2312,MATH3301"
     ]
   },
   "MATH3307": {
@@ -11249,8 +10195,7 @@
     "credits": 3,
     "prereqs": [
       "MATH2312",
-      "MATH3305",
-      "MATH3321"
+      "MATH3305,MATH3321"
     ]
   },
   "MATH3310": {
@@ -11258,8 +10203,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2415",
-      "MATH2419"
+      "MATH2415,MATH2419"
     ]
   },
   "MATH3311": {
@@ -11267,8 +10211,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2415",
-      "MATH2419",
+      "MATH2415,MATH2419",
       "MATH2418"
     ]
   },
@@ -11293,9 +10236,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2306",
-      "MATH2415",
-      "MATH2419"
+      "MATH2306,MATH2415,MATH2419"
     ]
   },
   "MATH3323": {
@@ -11303,9 +10244,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2418",
-      "MATH2419"
+      "MATH2414,MATH2418,MATH2419"
     ]
   },
   "MATH3335": {
@@ -11313,13 +10252,8 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH1325",
-      "MATH2413",
-      "STAT1342",
-      "STAT2332",
-      "STAT3332",
-      "BIMS3335",
-      "STAT3335"
+      "MATH1325,MATH2413",
+      "STAT1342,STAT2332,STAT3332"
     ]
   },
   "MATH3336": {
@@ -11327,13 +10261,8 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2419",
-      "STAT2332",
-      "STAT3332",
-      "BIMS3336",
-      "STAT3336",
-      "BIOL3337"
+      "MATH2414,MATH2419",
+      "STAT2332,STAT3332"
     ]
   },
   "MATH3351": {
@@ -11341,8 +10270,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2415",
-      "MATH2419",
+      "MATH2415,MATH2419",
       "MATH2418"
     ]
   },
@@ -11351,8 +10279,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2451",
-      "MATH3351",
+      "MATH2451,MATH3351",
       "MATH3310"
     ]
   },
@@ -11361,8 +10288,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2451",
-      "MATH3351",
+      "MATH2451,MATH3351",
       "MATH2418",
       "MATH2420"
     ]
@@ -11372,9 +10298,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2413",
-      "MATH2417",
-      "MATH3321"
+      "MATH2413,MATH2417,MATH3321"
     ]
   },
   "MATH4301": {
@@ -11382,8 +10306,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2451",
-      "MATH3351",
+      "MATH2451,MATH3351",
       "MATH3310"
     ]
   },
@@ -11400,8 +10323,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2419"
+      "MATH2414,MATH2419"
     ]
   },
   "MATH4334": {
@@ -11409,15 +10331,8 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2370",
-      "CS1324",
-      "CS1325",
-      "CE1337",
-      "CS1337",
-      "MATH2418",
-      "MATH2451",
-      "MATH3351",
-      "CS4334"
+      "MATH2370,CS1324,CS1325,CE1337,CS1337",
+      "MATH2418,MATH2451,MATH3351"
     ]
   },
   "MATH4341": {
@@ -11425,8 +10340,7 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2451",
-      "MATH3351",
+      "MATH2451,MATH3351",
       "MATH3310"
     ]
   },
@@ -11435,10 +10349,8 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "MATH2333",
-      "MATH2418",
-      "MATH2414",
-      "MATH2419"
+      "MATH2333,MATH2418",
+      "MATH2414,MATH2419"
     ]
   },
   "MATH4362": {
@@ -11447,8 +10359,7 @@
     "credits": 3,
     "prereqs": [
       "MATH2420",
-      "MATH2451",
-      "MATH3351"
+      "MATH2451,MATH3351"
     ]
   },
   "MATH4365": {
@@ -11456,11 +10367,8 @@
     "subject": "MATH",
     "credits": 3,
     "prereqs": [
-      "STAT4355",
-      "STAT4360",
-      "MATH2418",
-      "MATH4355",
-      "STAT4365"
+      "STAT4355,STAT4360",
+      "MATH2418,MATH4355"
     ]
   },
   "MATH4381": {
@@ -11489,9 +10397,7 @@
     "credits": 4,
     "prereqs": [
       "STAT4355",
-      "CS4375",
-      "CS4475",
-      "STAT4475"
+      "CS4375"
     ]
   },
   "MECH1100": {
@@ -11520,8 +10426,7 @@
     "credits": 3,
     "prereqs": [
       "MECH1208",
-      "PHYS2325",
-      "PHYS2125"
+      "PHYS2325,PHYS2125"
     ]
   },
   "MECH2320": {
@@ -11529,8 +10434,7 @@
     "subject": "MECH",
     "credits": 3,
     "prereqs": [
-      "MATH2415",
-      "MATH2419",
+      "MATH2415,MATH2419",
       "MECH2310"
     ]
   },
@@ -11563,6 +10467,7 @@
     "subject": "MECH",
     "credits": 1,
     "prereqs": [
+      "MECH3315",
       "MECH3315"
     ]
   },
@@ -11571,6 +10476,7 @@
     "subject": "MECH",
     "credits": 1,
     "prereqs": [
+      "MECH3320",
       "MECH3320"
     ]
   },
@@ -11579,6 +10485,7 @@
     "subject": "MECH",
     "credits": 1,
     "prereqs": [
+      "MECH3350",
       "MECH3350"
     ]
   },
@@ -11587,8 +10494,7 @@
     "subject": "MECH",
     "credits": 3,
     "prereqs": [
-      "MATH2415",
-      "MATH2419",
+      "MATH2415,MATH2419",
       "ENGR2300"
     ]
   },
@@ -11661,8 +10567,7 @@
     "credits": 3,
     "prereqs": [
       "CHEM1311",
-      "MATH2415",
-      "MATH2419",
+      "MATH2415,MATH2419",
       "PHYS2326"
     ]
   },
@@ -11790,13 +10695,7 @@
     "subject": "MECH",
     "credits": 3,
     "prereqs": [
-      "MECH3310",
-      "MECH3350",
-      "PHYS2126",
-      "PHYS2326",
-      "CE3310",
-      "EE3310",
-      "EE4371"
+      "MECH3310,MECH3350,PHYS2126,PHYS2326,CE3310,EE3310"
     ]
   },
   "MECH4375": {
@@ -11850,8 +10749,7 @@
     "subject": "MECO",
     "credits": 3,
     "prereqs": [
-      "ECON2302",
-      "ENGY3330"
+      "ECON2302"
     ]
   },
   "MECO3340": {
@@ -11877,8 +10775,7 @@
     "subject": "MECO",
     "credits": 3,
     "prereqs": [
-      "OPRE3310",
-      "ENGY4300"
+      "OPRE3310"
     ]
   },
   "MECO4303": {
@@ -11886,8 +10783,7 @@
     "subject": "MECO",
     "credits": 3,
     "prereqs": [
-      "BA1310",
-      "ECON2302"
+      "BA1310,ECON2302"
     ]
   },
   "MECO4315": {
@@ -11895,8 +10791,7 @@
     "subject": "MECO",
     "credits": 3,
     "prereqs": [
-      "FIN3320",
-      "FIN4315"
+      "FIN3320"
     ]
   },
   "MECO4340": {
@@ -11904,8 +10799,7 @@
     "subject": "MECO",
     "credits": 3,
     "prereqs": [
-      "OPRE3360",
-      "STAT3360"
+      "OPRE3360,STAT3360"
     ]
   },
   "MECO4342": {
@@ -11919,8 +10813,7 @@
     "subject": "MECO",
     "credits": 3,
     "prereqs": [
-      "MECO4303",
-      "ECON3310"
+      "MECO4303,ECON3310"
     ]
   },
   "MECO4352": {
@@ -11928,8 +10821,7 @@
     "subject": "MECO",
     "credits": 3,
     "prereqs": [
-      "STAT3360",
-      "OPRE3360"
+      "STAT3360,OPRE3360"
     ]
   },
   "MECO4370": {
@@ -11937,8 +10829,7 @@
     "subject": "MECO",
     "credits": 3,
     "prereqs": [
-      "OPRE3360",
-      "STAT3360"
+      "OPRE3360,STAT3360"
     ]
   },
   "MILS1111": {
@@ -11976,10 +10867,7 @@
     "subject": "MILS",
     "credits": 3,
     "prereqs": [
-      "MILS1141",
-      "MILS1142",
-      "MILS2241",
-      "MILS2242"
+      "MILS1141,MILS1142,MILS2241,MILS2242"
     ]
   },
   "MILS3341": {
@@ -12059,8 +10947,7 @@
     "credits": 3,
     "prereqs": [
       "MKT3300",
-      "STAT3360",
-      "OPRE3360"
+      "STAT3360,OPRE3360"
     ]
   },
   "MKT3341": {
@@ -12106,8 +10993,7 @@
     "subject": "MKT",
     "credits": 3,
     "prereqs": [
-      "MKT3300",
-      "ENTP4335"
+      "MKT3300"
     ]
   },
   "MKT4331": {
@@ -12129,8 +11015,7 @@
     "subject": "MKT",
     "credits": 3,
     "prereqs": [
-      "MKT3300",
-      "OPRE4345"
+      "MKT3300"
     ]
   },
   "MKT4334": {
@@ -12163,9 +11048,7 @@
     "subject": "MKT",
     "credits": 3,
     "prereqs": [
-      "MKT3300",
-      "BUAN4337",
-      "OPRE4337"
+      "MKT3300"
     ]
   },
   "MKT4338": {
@@ -12198,8 +11081,7 @@
     "credits": 3,
     "prereqs": [
       "MKT3300",
-      "OPRE3360",
-      "STAT3360"
+      "OPRE3360,STAT3360"
     ]
   },
   "MKT4350": {
@@ -12233,8 +11115,7 @@
     "prereqs": [
       "MKT3300",
       "MKT4337",
-      "OPRE3360",
-      "STAT3360"
+      "OPRE3360,STAT3360"
     ]
   },
   "MKT4395": {
@@ -12252,11 +11133,8 @@
     "credits": 3,
     "prereqs": [
       "CHEM1311",
-      "MATH2415",
-      "MATH2419",
-      "PHYS2326",
-      "PHYS2422",
-      "ECS3301"
+      "MATH2415,MATH2419",
+      "PHYS2326,PHYS2422"
     ]
   },
   "MSEN3302": {
@@ -12265,10 +11143,8 @@
     "credits": 3,
     "prereqs": [
       "CHEM1311",
-      "MATH2415",
-      "MATH2419",
-      "PHYS2326",
-      "PHYS2422"
+      "MATH2415,MATH2419",
+      "PHYS2326,PHYS2422"
     ]
   },
   "MSEN3303": {
@@ -12276,10 +11152,8 @@
     "subject": "MSEN",
     "credits": 3,
     "prereqs": [
-      "MATH2415",
-      "MATH2419",
-      "PHYS2326",
-      "PHYS2422",
+      "MATH2415,MATH2419",
+      "PHYS2326,PHYS2422",
       "CHEM1311"
     ]
   },
@@ -12289,10 +11163,8 @@
     "credits": 3,
     "prereqs": [
       "CHEM1311",
-      "MATH2415",
-      "MATH2419",
-      "PHYS2326",
-      "PHYS2422"
+      "MATH2415,MATH2419",
+      "PHYS2326,PHYS2422"
     ]
   },
   "MSEN3310": {
@@ -12301,11 +11173,8 @@
     "credits": 3,
     "prereqs": [
       "CHEM1311",
-      "MATH2415",
-      "MATH2419",
-      "PHYS2326",
-      "PHYS2422",
-      "ECS3310"
+      "MATH2415,MATH2419",
+      "PHYS2326,PHYS2422"
     ]
   },
   "MSEN3320": {
@@ -12313,13 +11182,9 @@
     "subject": "MSEN",
     "credits": 3,
     "prereqs": [
-      "MSEN3310",
-      "MECH3360",
-      "EE3310",
-      "MATH2415",
-      "MATH2419",
-      "PHYS2326",
-      "PHYS2422",
+      "MSEN3310,MECH3360,EE3310",
+      "MATH2415,MATH2419",
+      "PHYS2326,PHYS2422",
       "CHEM1311"
     ]
   },
@@ -12329,10 +11194,8 @@
     "credits": 3,
     "prereqs": [
       "CHEM1311",
-      "MATH2415",
-      "MATH2419",
-      "PHYS2326",
-      "PHYS2422"
+      "MATH2415,MATH2419",
+      "PHYS2326,PHYS2422"
     ]
   },
   "MSEN3340": {
@@ -12341,10 +11204,8 @@
     "credits": 3,
     "prereqs": [
       "CHEM1311",
-      "MATH2415",
-      "MATH2419",
-      "PHYS2326",
-      "PHYS2422"
+      "MATH2415,MATH2419",
+      "PHYS2326,PHYS2422"
     ]
   },
   "MSEN4305": {
@@ -12369,9 +11230,7 @@
     "credits": 3,
     "prereqs": [
       "ENGR3300",
-      "CE3310",
-      "EE3310",
-      "EE4391"
+      "CE3310,EE3310"
     ]
   },
   "MUSI1306": {
@@ -12605,8 +11464,7 @@
     "subject": "MUSI",
     "credits": 3,
     "prereqs": [
-      "MUSI2322",
-      "MUSI2330"
+      "MUSI2322,MUSI2330"
     ]
   },
   "MUSI3330": {
@@ -12816,8 +11674,7 @@
     "prereqs": [
       "NATS3343",
       "NATS4341",
-      "NATS4390",
-      "MATH3303"
+      "NATS4390,MATH3303"
     ]
   },
   "NATS4310": {
@@ -12848,8 +11705,7 @@
     "credits": 6,
     "prereqs": [
       "NATS4341",
-      "NATS4390",
-      "MATH3303"
+      "NATS4390,MATH3303"
     ]
   },
   "NATS4696": {
@@ -12858,8 +11714,7 @@
     "credits": 6,
     "prereqs": [
       "NATS4341",
-      "NATS4390",
-      "MATH3303"
+      "NATS4390,MATH3303"
     ]
   },
   "NSC3344": {
@@ -12951,9 +11806,7 @@
     "prereqs": [
       "NSC3361",
       "NSC4352",
-      "PSY2317",
-      "STAT1342",
-      "STAT2332"
+      "PSY2317,STAT1342,STAT2332"
     ]
   },
   "NSC4354": {
@@ -12979,9 +11832,7 @@
     "prereqs": [
       "NSC3361",
       "NSC4352",
-      "MATH2413",
-      "MATH2414",
-      "MATH2417"
+      "MATH2413,MATH2414,MATH2417"
     ]
   },
   "NSC4357": {
@@ -13006,9 +11857,7 @@
     "subject": "NSC",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "CGS4359",
-      "PSY4359"
+      "PSY2301"
     ]
   },
   "NSC4360": {
@@ -13059,8 +11908,7 @@
     "credits": 3,
     "prereqs": [
       "NSC3361",
-      "NSC4352",
-      "NSC4356"
+      "NSC4352,NSC4356"
     ]
   },
   "NSC4366": {
@@ -13142,8 +11990,7 @@
     "subject": "NSC",
     "credits": 3,
     "prereqs": [
-      "NSC4352",
-      "NSC4363"
+      "NSC4352,NSC4363"
     ]
   },
   "NSC4380": {
@@ -13184,9 +12031,7 @@
     "subject": "NSC",
     "credits": 3,
     "prereqs": [
-      "NSC3361",
-      "CGS4385",
-      "PSY4385"
+      "NSC3361"
     ]
   },
   "NSC4387": {
@@ -13212,14 +12057,7 @@
     "subject": "NSC",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "CLDP4389",
-      "CGS4389",
-      "PSY4389"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "NSC4390": {
@@ -13297,8 +12135,7 @@
     "subject": "OBHR",
     "credits": 3,
     "prereqs": [
-      "OBHR3310",
-      "OBHR3330"
+      "OBHR3310,OBHR3330"
     ]
   },
   "OBHR4331": {
@@ -13347,8 +12184,7 @@
     "credits": 3,
     "prereqs": [
       "OBHR3330",
-      "OPRE3360",
-      "STAT3360"
+      "OPRE3360,STAT3360"
     ]
   },
   "OBHR4338": {
@@ -13356,8 +12192,7 @@
     "subject": "OBHR",
     "credits": 3,
     "prereqs": [
-      "OBHR3310",
-      "OBHR3330"
+      "OBHR3310,OBHR3330"
     ]
   },
   "OBHR4339": {
@@ -13381,8 +12216,7 @@
     "subject": "OBHR",
     "credits": 3,
     "prereqs": [
-      "OBHR3310",
-      "OBHR3330"
+      "OBHR3310,OBHR3330"
     ]
   },
   "OBHR4352": {
@@ -13390,8 +12224,7 @@
     "subject": "OBHR",
     "credits": 3,
     "prereqs": [
-      "OBHR3310",
-      "OBHR3330"
+      "OBHR3310,OBHR3330"
     ]
   },
   "OBHR4354": {
@@ -13399,8 +12232,7 @@
     "subject": "OBHR",
     "credits": 3,
     "prereqs": [
-      "OBHR3310",
-      "OBHR3330"
+      "OBHR3310,OBHR3330"
     ]
   },
   "OBHR4356": {
@@ -13408,8 +12240,7 @@
     "subject": "OBHR",
     "credits": 3,
     "prereqs": [
-      "OBHR3310",
-      "OBHR3330"
+      "OBHR3310,OBHR3330"
     ]
   },
   "OBHR4358": {
@@ -13417,8 +12248,7 @@
     "subject": "OBHR",
     "credits": 3,
     "prereqs": [
-      "OBHR3310",
-      "OBHR3330",
+      "OBHR3310,OBHR3330",
       "OBHR4300",
       "OBHR4350"
     ]
@@ -13436,14 +12266,7 @@
     "subject": "OBHR",
     "credits": 3,
     "prereqs": [
-      "BLAW3301",
-      "OBHR4331",
-      "OBHR4334",
-      "OBHR4335",
-      "OBHR4337",
-      "OBHR4339",
-      "OBHR4342",
-      "OBHR4354"
+      "BLAW3301,OBHR4331,OBHR4334,OBHR4335,OBHR4337,OBHR4339,OBHR4342,OBHR4354"
     ]
   },
   "OPRE3310": {
@@ -13451,9 +12274,7 @@
     "subject": "OPRE",
     "credits": 3,
     "prereqs": [
-      "MATH1325",
-      "MATH2413",
-      "MATH2417"
+      "MATH1325,MATH2413,MATH2417"
     ]
   },
   "OPRE3311": {
@@ -13468,14 +12289,8 @@
     "credits": 3,
     "prereqs": [
       "OPRE3311",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2333",
-      "MATH2418",
-      "OPRE3333",
-      "ITSS3312"
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2333,MATH2418,OPRE3333"
     ]
   },
   "OPRE3320": {
@@ -13495,9 +12310,7 @@
     "subject": "OPRE",
     "credits": 3,
     "prereqs": [
-      "MATH1325",
-      "MATH2413",
-      "MATH2417"
+      "MATH1325,MATH2413,MATH2417"
     ]
   },
   "OPRE3340": {
@@ -13505,9 +12318,7 @@
     "subject": "OPRE",
     "credits": 3,
     "prereqs": [
-      "MATH1325",
-      "MATH2413",
-      "MATH2417"
+      "MATH1325,MATH2413,MATH2417"
     ]
   },
   "OPRE3360": {
@@ -13520,9 +12331,7 @@
     "title": "Managing Sustainable Operations",
     "subject": "OPRE",
     "credits": 3,
-    "prereqs": [
-      "ITSS3370"
-    ]
+    "prereqs": []
   },
   "OPRE4090": {
     "title": "Supply Chain Management Internship",
@@ -13543,8 +12352,7 @@
     "subject": "OPRE",
     "credits": 3,
     "prereqs": [
-      "ITSS3300",
-      "ITSS4343"
+      "ITSS3300"
     ]
   },
   "OPRE4330": {
@@ -13553,14 +12361,7 @@
     "credits": 3,
     "prereqs": [
       "OPRE3310",
-      "MATH1326",
-      "MATH2414",
-      "MATH2419",
-      "OPRE3340",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333"
+      "MATH1326,MATH2414,MATH2419,OPRE3340,CS2305,MATH2418,MATH2333,OPRE3333"
     ]
   },
   "OPRE4337": {
@@ -13568,9 +12369,7 @@
     "subject": "OPRE",
     "credits": 3,
     "prereqs": [
-      "MKT3300",
-      "BUAN4337",
-      "MKT4337"
+      "MKT3300"
     ]
   },
   "OPRE4340": {
@@ -13586,8 +12385,7 @@
     "subject": "OPRE",
     "credits": 3,
     "prereqs": [
-      "MKT3300",
-      "MKT4333"
+      "MKT3300"
     ]
   },
   "OPRE4350": {
@@ -13595,8 +12393,7 @@
     "subject": "OPRE",
     "credits": 3,
     "prereqs": [
-      "OPRE3310",
-      "BUAN4350"
+      "OPRE3310"
     ]
   },
   "OPRE4353": {
@@ -13604,20 +12401,10 @@
     "subject": "OPRE",
     "credits": 3,
     "prereqs": [
-      "ITSS3312",
-      "OPRE3312",
-      "BUAN4381",
-      "ITSS4381",
-      "MATH1325",
-      "MATH2413",
-      "MATH2417",
-      "CS2305",
-      "MATH2418",
-      "MATH2333",
-      "OPRE3333",
-      "OPRE3360",
-      "BUAN4353",
-      "ITSS4353"
+      "ITSS3312,OPRE3312,BUAN4381,ITSS4381",
+      "MATH1325,MATH2413,MATH2417",
+      "CS2305,MATH2418,MATH2333,OPRE3333",
+      "OPRE3360"
     ]
   },
   "OPRE4355": {
@@ -13633,9 +12420,7 @@
     "subject": "OPRE",
     "credits": 3,
     "prereqs": [
-      "OPRE3360",
-      "STAT3360",
-      "BUAN4357"
+      "OPRE3360,STAT3360"
     ]
   },
   "OPRE4362": {
@@ -13643,8 +12428,7 @@
     "subject": "OPRE",
     "credits": 3,
     "prereqs": [
-      "OPRE3310",
-      "OPRE3320"
+      "OPRE3310,OPRE3320"
     ]
   },
   "OPRE4373": {
@@ -13652,8 +12436,7 @@
     "subject": "OPRE",
     "credits": 3,
     "prereqs": [
-      "OPRE3360",
-      "BUAN4373"
+      "OPRE3360"
     ]
   },
   "OPRE4391": {
@@ -13673,8 +12456,7 @@
     "subject": "OPRE",
     "credits": 3,
     "prereqs": [
-      "OPRE4330",
-      "OPRE4340"
+      "OPRE4330,OPRE4340"
     ]
   },
   "PA2325": {
@@ -13764,9 +12546,7 @@
     "subject": "PA",
     "credits": 3,
     "prereqs": [
-      "PA3381",
-      "SOC3381",
-      "SOC4317"
+      "PA3381,SOC3381"
     ]
   },
   "PA4335": {
@@ -13912,9 +12692,7 @@
     "subject": "PHIL",
     "credits": 3,
     "prereqs": [
-      "PHIL1301",
-      "PHIL1305",
-      "PHIL1306"
+      "PHIL1301,PHIL1305,PHIL1306"
     ]
   },
   "PHIL3322": {
@@ -13939,17 +12717,14 @@
     "title": "History and Philosophy of Science and Medicine",
     "subject": "PHIL",
     "credits": 3,
-    "prereqs": [
-      "HIST3328"
-    ]
+    "prereqs": []
   },
   "PHIL3338": {
     "title": "Literary Theory and Aesthetic Philosophy",
     "subject": "PHIL",
     "credits": 3,
     "prereqs": [
-      "LIT2350",
-      "LIT3338"
+      "LIT2350"
     ]
   },
   "PHIL3353": {
@@ -14275,8 +13050,7 @@
     "subject": "PHYS",
     "credits": 3,
     "prereqs": [
-      "MATH2413",
-      "MATH2417"
+      "MATH2413,MATH2417"
     ]
   },
   "PHYS2326": {
@@ -14285,8 +13059,7 @@
     "credits": 3,
     "prereqs": [
       "PHYS2325",
-      "MATH2414",
-      "MATH2419"
+      "MATH2414,MATH2419"
     ]
   },
   "PHYS2421": {
@@ -14294,8 +13067,7 @@
     "subject": "PHYS",
     "credits": 4,
     "prereqs": [
-      "MATH2413",
-      "MATH2417"
+      "MATH2413,MATH2417"
     ]
   },
   "PHYS2422": {
@@ -14303,10 +13075,8 @@
     "subject": "PHYS",
     "credits": 4,
     "prereqs": [
-      "PHYS2325",
-      "PHYS2421",
-      "MATH2414",
-      "MATH2419"
+      "PHYS2325,PHYS2421",
+      "MATH2414,MATH2419"
     ]
   },
   "PHYS3312": {
@@ -14314,8 +13084,7 @@
     "subject": "PHYS",
     "credits": 3,
     "prereqs": [
-      "PHYS3311",
-      "PHYS3411"
+      "PHYS3311,PHYS3411"
     ]
   },
   "PHYS3330": {
@@ -14323,8 +13092,7 @@
     "subject": "PHYS",
     "credits": 3,
     "prereqs": [
-      "MATH2415",
-      "MATH2419",
+      "MATH2415,MATH2419",
       "MATH2418"
     ]
   },
@@ -14333,8 +13101,7 @@
     "subject": "PHYS",
     "credits": 3,
     "prereqs": [
-      "PHYS2326",
-      "PHYS2422"
+      "PHYS2326,PHYS2422"
     ]
   },
   "PHYS3411": {
@@ -14343,11 +13110,8 @@
     "credits": 4,
     "prereqs": [
       "MATH2418",
-      "MATH2415",
-      "MATH2451",
-      "MATH3351",
-      "PHYS2326",
-      "PHYS2422"
+      "MATH2415,MATH2451,MATH3351",
+      "PHYS2326,PHYS2422"
     ]
   },
   "PHYS3416": {
@@ -14355,8 +13119,7 @@
     "subject": "PHYS",
     "credits": 4,
     "prereqs": [
-      "PHYS3311",
-      "PHYS3411"
+      "PHYS3311,PHYS3411"
     ]
   },
   "PHYS3427": {
@@ -14364,8 +13127,7 @@
     "subject": "PHYS",
     "credits": 4,
     "prereqs": [
-      "PHYS2326",
-      "PHYS2422"
+      "PHYS2326,PHYS2422"
     ]
   },
   "PHYS4301": {
@@ -14373,8 +13135,7 @@
     "subject": "PHYS",
     "credits": 3,
     "prereqs": [
-      "PHYS3311",
-      "PHYS3411",
+      "PHYS3311,PHYS3411",
       "MATH2418"
     ]
   },
@@ -14391,8 +13152,7 @@
     "subject": "PHYS",
     "credits": 3,
     "prereqs": [
-      "PHYS2325",
-      "PHYS2421"
+      "PHYS2325,PHYS2421"
     ]
   },
   "PHYS4319": {
@@ -14416,10 +13176,7 @@
     "subject": "PHYS",
     "credits": 3,
     "prereqs": [
-      "MATH2413",
-      "MATH2417",
-      "MATH2414",
-      "MATH2419",
+      "MATH2413,MATH2417,MATH2414,MATH2419",
       "MATH2418"
     ]
   },
@@ -14428,10 +13185,8 @@
     "subject": "PHYS",
     "credits": 3,
     "prereqs": [
-      "MATH2413",
-      "MATH2417",
-      "MATH2414",
-      "MATH2419",
+      "MATH2413,MATH2417",
+      "MATH2414,MATH2419",
       "MATH2418"
     ]
   },
@@ -14440,8 +13195,7 @@
     "subject": "PHYS",
     "credits": 3,
     "prereqs": [
-      "PHYS4346",
-      "PHYS4301"
+      "PHYS4346,PHYS4301"
     ]
   },
   "PHYS4350": {
@@ -14449,10 +13203,8 @@
     "subject": "PHYS",
     "credits": 3,
     "prereqs": [
-      "MATH2413",
-      "MATH2417",
-      "MATH2414",
-      "MATH2419",
+      "MATH2413,MATH2417",
+      "MATH2414,MATH2419",
       "MATH2418"
     ]
   },
@@ -14501,8 +13253,7 @@
     "subject": "PHYS",
     "credits": 3,
     "prereqs": [
-      "PHYS2326",
-      "PHYS2422"
+      "PHYS2326,PHYS2422"
     ]
   },
   "PHYS4398": {
@@ -14951,8 +13702,7 @@
     "subject": "PSCI",
     "credits": 3,
     "prereqs": [
-      "PSCI3328",
-      "PSCI4329"
+      "PSCI3328,PSCI4329"
     ]
   },
   "PSCI4357": {
@@ -15056,8 +13806,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "MATH1306",
-      "MATH1314"
+      "MATH1306,MATH1314"
     ]
   },
   "PSY2364": {
@@ -15079,8 +13828,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "CLDP3310"
+      "PSY2301"
     ]
   },
   "PSY3322": {
@@ -15096,8 +13844,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "GST3301"
+      "PSY2301"
     ]
   },
   "PSY3326": {
@@ -15121,12 +13868,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "CLDP3332"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "PSY3333": {
@@ -15142,12 +13884,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "CLDP3336"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "PSY3338": {
@@ -15155,12 +13892,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "PSY2314",
-      "CLDP2314",
-      "PSY2301",
-      "PSY3310",
-      "CLDP3310",
-      "CLDP3338"
+      "PSY2314,CLDP2314,PSY2301,PSY3310,CLDP3310"
     ]
   },
   "PSY3339": {
@@ -15168,8 +13900,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "CLDP3339"
+      "PSY2301"
     ]
   },
   "PSY3342": {
@@ -15177,13 +13908,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "CLDP3342",
-      "SPAU3342"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "PSY3350": {
@@ -15223,9 +13948,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "CGS2301",
-      "CGS3325"
+      "PSY2301,CGS2301"
     ]
   },
   "PSY3361": {
@@ -15233,9 +13956,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "CGS2301",
-      "CGS3361"
+      "PSY2301,CGS2301"
     ]
   },
   "PSY3362": {
@@ -15243,12 +13964,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "CLDP3362"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "PSY3370": {
@@ -15280,9 +13996,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "PSY3392",
-      "PSY3490",
-      "CGS3340"
+      "PSY3392,PSY3490"
     ]
   },
   "PSY4098": {
@@ -15308,8 +14022,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "PSY3361",
-      "CGS4320"
+      "PSY3361"
     ]
   },
   "PSY4323": {
@@ -15372,8 +14085,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "CLDP4344"
+      "PSY2301"
     ]
   },
   "PSY4345": {
@@ -15381,12 +14093,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "PSY3310",
-      "CLDP3310",
-      "CLDP4345"
+      "CLDP2314,PSY2314,PSY2301,PSY3310,CLDP3310"
     ]
   },
   "PSY4346": {
@@ -15402,8 +14109,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "CLDP4347"
+      "PSY2301"
     ]
   },
   "PSY4348": {
@@ -15412,8 +14118,7 @@
     "credits": 3,
     "prereqs": [
       "PSY2301",
-      "PSY3352",
-      "NSC3361"
+      "PSY3352,NSC3361"
     ]
   },
   "PSY4352": {
@@ -15429,9 +14134,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "CGS4359",
-      "NSC4359"
+      "PSY2301"
     ]
   },
   "PSY4360": {
@@ -15439,13 +14142,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "CLDP4360",
-      "SPAU4360"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "PSY4362": {
@@ -15453,9 +14150,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "CGS2301",
-      "PSY2301",
-      "CGS4362"
+      "CGS2301,PSY2301"
     ]
   },
   "PSY4365": {
@@ -15503,9 +14198,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "NSC3361",
-      "CGS4385",
-      "NSC4385"
+      "NSC3361"
     ]
   },
   "PSY4386": {
@@ -15513,9 +14206,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "CGS4386",
-      "SPAU4386"
+      "PSY2301"
     ]
   },
   "PSY4389": {
@@ -15523,14 +14214,7 @@
     "subject": "PSY",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "CLDP4389",
-      "CGS4389",
-      "NSC4389"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "PSY4390": {
@@ -15592,11 +14276,8 @@
     "subject": "REAL",
     "credits": 3,
     "prereqs": [
-      "REAL3305",
-      "FIN3305",
-      "REAL3358",
-      "FIN3358",
-      "FIN3365"
+      "REAL3305,FIN3305",
+      "REAL3358,FIN3358"
     ]
   },
   "REAL4090": {
@@ -15616,10 +14297,8 @@
     "subject": "REAL",
     "credits": 3,
     "prereqs": [
-      "REAL3305",
-      "FIN3305",
-      "REAL3358",
-      "FIN3358"
+      "REAL3305,FIN3305",
+      "REAL3358,FIN3358"
     ]
   },
   "REAL4332": {
@@ -15627,12 +14306,7 @@
     "subject": "REAL",
     "credits": 3,
     "prereqs": [
-      "FIN3305",
-      "REAL3305",
-      "FIN3370",
-      "RMIS3370",
-      "FIN4332",
-      "RMIS4332"
+      "FIN3305,REAL3305,FIN3370,RMIS3370"
     ]
   },
   "RELS1302": {
@@ -15687,25 +14361,19 @@
     "title": "History of American Religion",
     "subject": "RELS",
     "credits": 3,
-    "prereqs": [
-      "HIST3364"
-    ]
+    "prereqs": []
   },
   "RELS3332": {
     "title": "Religion and Politics in Early America",
     "subject": "RELS",
     "credits": 3,
-    "prereqs": [
-      "HIST3363"
-    ]
+    "prereqs": []
   },
   "RELS3335": {
     "title": "Jewish History",
     "subject": "RELS",
     "credits": 3,
-    "prereqs": [
-      "HIST3349"
-    ]
+    "prereqs": []
   },
   "RELS3351": {
     "title": "Introduction to Islamic Culture",
@@ -15723,25 +14391,19 @@
     "title": "Medieval Art and Architecture",
     "subject": "RELS",
     "credits": 3,
-    "prereqs": [
-      "AHST3313"
-    ]
+    "prereqs": []
   },
   "RELS3365": {
     "title": "Renaissance Art and Architecture",
     "subject": "RELS",
     "credits": 3,
-    "prereqs": [
-      "AHST3315"
-    ]
+    "prereqs": []
   },
   "RELS3366": {
     "title": "Baroque Art and Architecture",
     "subject": "RELS",
     "credits": 3,
-    "prereqs": [
-      "AHST3316"
-    ]
+    "prereqs": []
   },
   "RELS3373": {
     "title": "Religion in Society",
@@ -15753,9 +14415,7 @@
     "title": "Race in American Religion",
     "subject": "RELS",
     "credits": 3,
-    "prereqs": [
-      "HIST4363"
-    ]
+    "prereqs": []
   },
   "RELS4333": {
     "title": "Islamic Law and Society",
@@ -15806,17 +14466,14 @@
     "subject": "RHET",
     "credits": 3,
     "prereqs": [
-      "RHET1302",
-      "RHET2302"
+      "RHET1302,RHET2302"
     ]
   },
   "RHET4303": {
     "title": "Advanced Editing",
     "subject": "RHET",
     "credits": 3,
-    "prereqs": [
-      "COMM4303"
-    ]
+    "prereqs": []
   },
   "RHET4310": {
     "title": "Topics in Editing and Publishing",
@@ -15865,12 +14522,7 @@
     "subject": "RMIS",
     "credits": 3,
     "prereqs": [
-      "FIN3305",
-      "REAL3305",
-      "FIN3370",
-      "RMIS3370",
-      "FIN4332",
-      "REAL4332"
+      "FIN3305,REAL3305,FIN3370,RMIS3370"
     ]
   },
   "RMIS4333": {
@@ -15878,9 +14530,7 @@
     "subject": "RMIS",
     "credits": 3,
     "prereqs": [
-      "FIN3370",
-      "CYBR4333",
-      "FIN4333"
+      "FIN3370"
     ]
   },
   "RMIS4334": {
@@ -15930,11 +14580,8 @@
     "subject": "SE",
     "credits": 3,
     "prereqs": [
-      "CE1337",
-      "CS1337",
-      "CE2305",
-      "CS2305",
-      "CS2340"
+      "CE1337,CS1337",
+      "CE2305,CS2305"
     ]
   },
   "SE3162": {
@@ -15943,8 +14590,7 @@
     "credits": 1,
     "prereqs": [
       "ECS2390",
-      "GOVT2305",
-      "CS3162"
+      "GOVT2305"
     ]
   },
   "SE3306": {
@@ -15952,8 +14598,7 @@
     "subject": "SE",
     "credits": 3,
     "prereqs": [
-      "CE2305",
-      "CS2305"
+      "CE2305,CS2305"
     ]
   },
   "SE3341": {
@@ -15961,14 +14606,9 @@
     "subject": "SE",
     "credits": 3,
     "prereqs": [
-      "MATH1326",
-      "MATH2414",
-      "MATH2419",
+      "MATH1326,MATH2414,MATH2419",
       "MATH2418",
-      "CE2305",
-      "CS2305",
-      "CS3341",
-      "STAT3341"
+      "CE2305,CS2305"
     ]
   },
   "SE3345": {
@@ -15976,14 +14616,8 @@
     "subject": "SE",
     "credits": 3,
     "prereqs": [
-      "CE2305",
-      "CS2305",
-      "MATH3315",
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "CE3345",
-      "CS3345"
+      "CE2305,CS2305,MATH3315",
+      "CE2336,CS2336,CS2337"
     ]
   },
   "SE3354": {
@@ -15991,15 +14625,9 @@
     "subject": "SE",
     "credits": 3,
     "prereqs": [
-      "CE2305",
-      "CS2305",
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "CS3333",
-      "ECS2390",
-      "CE3354",
-      "CS3354"
+      "CE2305,CS2305",
+      "CE2336,CS2336,CS2337,CS3333",
+      "ECS2390"
     ]
   },
   "SE3377": {
@@ -16007,10 +14635,7 @@
     "subject": "SE",
     "credits": 3,
     "prereqs": [
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "CS3377"
+      "CE2336,CS2336,CS2337"
     ]
   },
   "SE4347": {
@@ -16018,10 +14643,7 @@
     "subject": "SE",
     "credits": 3,
     "prereqs": [
-      "CE3345",
-      "CS3345",
-      "SE3345",
-      "CS4347"
+      "CE3345,CS3345,SE3345"
     ]
   },
   "SE4348": {
@@ -16029,14 +14651,9 @@
     "subject": "SE",
     "credits": 3,
     "prereqs": [
-      "CS2340",
-      "SE2340",
-      "CS3377",
-      "SE3377",
-      "CE3345",
-      "CS3345",
-      "SE3345",
-      "CS4348"
+      "CS2340,SE2340",
+      "CS3377,SE3377",
+      "CE3345,CS3345,SE3345"
     ]
   },
   "SE4351": {
@@ -16045,9 +14662,7 @@
     "credits": 3,
     "prereqs": [
       "SE3306",
-      "CE3354",
-      "CS3354",
-      "SE3354"
+      "CE3354,CS3354,SE3354"
     ]
   },
   "SE4352": {
@@ -16056,9 +14671,7 @@
     "credits": 3,
     "prereqs": [
       "SE3306",
-      "CE3354",
-      "CS3354",
-      "SE3354"
+      "CE3354,CS3354,SE3354"
     ]
   },
   "SE4367": {
@@ -16067,9 +14680,7 @@
     "credits": 3,
     "prereqs": [
       "SE3306",
-      "CE3354",
-      "CS3354",
-      "SE3354"
+      "CE3354,CS3354,SE3354"
     ]
   },
   "SE4376": {
@@ -16077,13 +14688,8 @@
     "subject": "SE",
     "credits": 3,
     "prereqs": [
-      "CE2336",
-      "CS2336",
-      "CS2337",
-      "CE3354",
-      "CS3354",
-      "SE3354",
-      "CS4376"
+      "CE2336,CS2336,CS2337",
+      "CE3354,CS3354,SE3354"
     ]
   },
   "SE4381": {
@@ -16091,9 +14697,7 @@
     "subject": "SE",
     "credits": 3,
     "prereqs": [
-      "CE3354",
-      "CS3354",
-      "SE3354"
+      "CE3354,CS3354,SE3354"
     ]
   },
   "SE4399": {
@@ -16107,10 +14711,7 @@
     "subject": "SE",
     "credits": 4,
     "prereqs": [
-      "SE4351",
-      "SE4352",
-      "SE4367",
-      "SE4381"
+      "SE4351,SE4352,SE4367,SE4381"
     ]
   },
   "SGNL1301": {
@@ -16300,8 +14901,7 @@
     "subject": "SOC",
     "credits": 3,
     "prereqs": [
-      "SOC1301",
-      "SOC3303"
+      "SOC1301,SOC3303"
     ]
   },
   "SOC4305": {
@@ -16333,9 +14933,7 @@
     "subject": "SOC",
     "credits": 3,
     "prereqs": [
-      "PA3381",
-      "SOC3381",
-      "PA4317"
+      "PA3381,SOC3381"
     ]
   },
   "SOC4357": {
@@ -16585,13 +15183,7 @@
     "subject": "SPAU",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "CLDP3342",
-      "PSY3342"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "SPAU3343": {
@@ -16648,9 +15240,7 @@
     "subject": "SPAU",
     "credits": 3,
     "prereqs": [
-      "CLDP3303",
-      "SPAU3303",
-      "CLDP4308"
+      "CLDP3303,SPAU3303"
     ]
   },
   "SPAU4310": {
@@ -16672,13 +15262,7 @@
     "subject": "SPAU",
     "credits": 3,
     "prereqs": [
-      "CLDP2314",
-      "PSY2314",
-      "PSY2301",
-      "CLDP3310",
-      "PSY3310",
-      "CLDP4360",
-      "PSY4360"
+      "CLDP2314,PSY2314,PSY2301,CLDP3310,PSY3310"
     ]
   },
   "SPAU4377": {
@@ -16686,8 +15270,7 @@
     "subject": "SPAU",
     "credits": 3,
     "prereqs": [
-      "SPAU3303",
-      "SPAU4308"
+      "SPAU3303,SPAU4308"
     ]
   },
   "SPAU4386": {
@@ -16695,9 +15278,7 @@
     "subject": "SPAU",
     "credits": 3,
     "prereqs": [
-      "PSY2301",
-      "CGS4386",
-      "PSY4386"
+      "PSY2301"
     ]
   },
   "SPAU4388": {
@@ -16743,8 +15324,7 @@
     "subject": "STAT",
     "credits": 3,
     "prereqs": [
-      "MATH1306",
-      "MATH1314"
+      "MATH1306,MATH1314"
     ]
   },
   "STAT2332": {
@@ -16752,8 +15332,7 @@
     "subject": "STAT",
     "credits": 3,
     "prereqs": [
-      "MATH1325",
-      "MATH2413"
+      "MATH1325,MATH2413"
     ]
   },
   "STAT3335": {
@@ -16761,13 +15340,8 @@
     "subject": "STAT",
     "credits": 3,
     "prereqs": [
-      "MATH1325",
-      "MATH2413",
-      "STAT1342",
-      "STAT2332",
-      "STAT3332",
-      "BIMS3335",
-      "MATH3335"
+      "MATH1325,MATH2413",
+      "STAT1342,STAT2332,STAT3332"
     ]
   },
   "STAT3336": {
@@ -16775,13 +15349,8 @@
     "subject": "STAT",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2419",
-      "STAT2332",
-      "STAT3332",
-      "MATH3336",
-      "BIMS3336",
-      "BIOL3337"
+      "MATH2414,MATH2419",
+      "STAT2332,STAT3332"
     ]
   },
   "STAT3337": {
@@ -16789,14 +15358,8 @@
     "subject": "STAT",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2419",
-      "STAT3355",
-      "STAT2332",
-      "STAT3332",
-      "MATH3335",
-      "STAT3335",
-      "BIMS3337"
+      "MATH2414,MATH2419",
+      "STAT3355,STAT2332,STAT3332,MATH3335,STAT3335"
     ]
   },
   "STAT3341": {
@@ -16804,14 +15367,9 @@
     "subject": "STAT",
     "credits": 3,
     "prereqs": [
-      "MATH1326",
-      "MATH2414",
-      "MATH2419",
+      "MATH1326,MATH2414,MATH2419",
       "MATH2418",
-      "CE2305",
-      "CS2305",
-      "CS3341",
-      "SE3341"
+      "CE2305,CS2305"
     ]
   },
   "STAT3355": {
@@ -16819,8 +15377,7 @@
     "subject": "STAT",
     "credits": 3,
     "prereqs": [
-      "MATH2414",
-      "MATH2419"
+      "MATH2414,MATH2419"
     ]
   },
   "STAT3360": {
@@ -16836,9 +15393,7 @@
     "subject": "STAT",
     "credits": 3,
     "prereqs": [
-      "STAT3337",
-      "BIMS3337",
-      "BIMS4338"
+      "STAT3337,BIMS3337"
     ]
   },
   "STAT4351": {
@@ -16862,8 +15417,7 @@
     "subject": "STAT",
     "credits": 3,
     "prereqs": [
-      "MATH2451",
-      "MATH3351",
+      "MATH2451,MATH3351",
       "STAT4351"
     ]
   },
@@ -16888,11 +15442,8 @@
     "subject": "STAT",
     "credits": 3,
     "prereqs": [
-      "STAT4355",
-      "STAT4360",
-      "MATH2418",
-      "MATH4355",
-      "MATH4365"
+      "STAT4355,STAT4360",
+      "MATH2418,MATH4355"
     ]
   },
   "STAT4382": {
@@ -16909,9 +15460,7 @@
     "credits": 4,
     "prereqs": [
       "STAT4355",
-      "CS4375",
-      "CS4475",
-      "MATH4475"
+      "CS4375"
     ]
   },
   "SYSE1202": {
@@ -17125,8 +15674,7 @@
     "subject": "THEA",
     "credits": 3,
     "prereqs": [
-      "THEA1310",
-      "THEA3324"
+      "THEA1310,THEA3324"
     ]
   },
   "THEA3352": {
@@ -17184,12 +15732,7 @@
     "subject": "THEA",
     "credits": 3,
     "prereqs": [
-      "THEA1351",
-      "THEA1352",
-      "THEA3356",
-      "THEA2371",
-      "THEA3324",
-      "THEA3351"
+      "THEA1351,THEA1352,THEA3356,THEA2371,THEA3324,THEA3351"
     ]
   },
   "THEA4342": {
@@ -17197,9 +15740,7 @@
     "subject": "THEA",
     "credits": 3,
     "prereqs": [
-      "THEA2371",
-      "THEA3324",
-      "THEA3351"
+      "THEA2371,THEA3324,THEA3351"
     ]
   },
   "THEA4372": {
@@ -17367,8 +15908,7 @@
     "subject": "VIET",
     "credits": 3,
     "prereqs": [
-      "VIET1312",
-      "VIET2310"
+      "VIET1312,VIET2310"
     ]
   },
   "VPAS3300": {
@@ -17390,8 +15930,7 @@
     "subject": "VPAS",
     "credits": 3,
     "prereqs": [
-      "RHET1302",
-      "COMM1311"
+      "RHET1302,COMM1311"
     ]
   },
   "VPAS4320": {

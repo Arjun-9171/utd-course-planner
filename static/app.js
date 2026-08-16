@@ -1,4 +1,4 @@
-﻿const GRADE_OPTIONS = ['', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F', 'T'];
+const GRADE_OPTIONS = ['', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F', 'T'];
 const PASSING_GRADES = new Set(['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'T']);
 const GRADE_POINTS = {
     'A+': 4.0,
@@ -15,7 +15,10 @@ const GRADE_POINTS = {
 
 const mapSelect = document.getElementById('mapSelect');
 const completedInput = document.getElementById('completedInput');
+const transferInput = document.getElementById('transferInput');
 const creditInput = document.getElementById('creditInput');
+const semCreditLimits = document.querySelectorAll('.sem-credit-limit');
+const finishEarlySwitch = document.getElementById('finishEarlySwitch');
 const outputContainer = document.getElementById('outputContainer');
 const builderContainer = document.getElementById('builderContainer');
 const previewContainer = document.getElementById('previewContainer');
@@ -44,6 +47,7 @@ function displayAuthMessage(type, message) {
 let catalogData = {};
 let currentMap = mapSelect ? mapSelect.value : '25-26';
 let completedSet = new Set();
+let transferSet = new Set();
 let builderState = { semesters: [] };
 
 function parseCourseCredits(courseId) {
@@ -59,6 +63,15 @@ function parseCourseCredits(courseId) {
         return Number(digits[1]) || 0;
     }
     return Number(digits[0]) || 0;
+}
+
+function formatPrereqs(prereqs) {
+    if (!prereqs || prereqs.length === 0) return 'None';
+    return prereqs.map(clause => {
+        const cList = Array.isArray(clause) ? clause : [clause];
+        if (cList.length === 1) return cList[0];
+        return `(${cList.join(' or ')})`;
+    }).join(' and ');
 }
 
 function calculateGPA() {
@@ -101,6 +114,34 @@ function calculateGPA() {
 if (mapSelect && previewContainer) {
     renderMapPreview(currentMap);
     mapSelect.addEventListener('change', () => renderMapPreview(mapSelect.value));
+}
+
+// Synchronize custom credit inputs with the default credit limit
+if (creditInput && semCreditLimits) {
+    creditInput.addEventListener('input', () => {
+        const val = creditInput.value;
+        semCreditLimits.forEach(input => {
+            if (!input.disabled) {
+                input.value = val;
+            }
+        });
+    });
+}
+
+// Handle finish early switch toggling
+if (finishEarlySwitch) {
+    finishEarlySwitch.addEventListener('change', () => {
+        const sem8Input = document.querySelector('.sem-credit-limit[data-sem="8"]');
+        if (sem8Input) {
+            if (finishEarlySwitch.checked) {
+                sem8Input.value = 0;
+                sem8Input.disabled = true;
+            } else {
+                sem8Input.value = creditInput.value || 15;
+                sem8Input.disabled = false;
+            }
+        }
+    });
 }
 
 // Auth Event Listeners
@@ -167,11 +208,17 @@ document.getElementById('plannerForm').addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const rawInput = completedInput.value;
-    const maxCredits = creditInput.value;
+    const rawTransfer = transferInput ? transferInput.value : '';
     currentMap = mapSelect.value;
 
     const completed = rawInput.split(',').map(item => item.trim().toUpperCase()).filter(item => item.length > 0);
     completedSet = new Set(completed);
+
+    const transfer = rawTransfer.split(',').map(item => item.trim().toUpperCase()).filter(item => item.length > 0);
+    transferSet = new Set(transfer);
+
+    const semester_limits = Array.from(semCreditLimits).map(input => Number(input.value) || 15);
+    const finish_early = finishEarlySwitch ? finishEarlySwitch.checked : false;
 
     outputContainer.innerHTML = `
         <div class="text-center py-5">
@@ -187,7 +234,9 @@ document.getElementById('plannerForm').addEventListener('submit', async (e) => {
             body: JSON.stringify({
                 selected_map: currentMap,
                 completed,
-                max_credits: maxCredits
+                transfer,
+                semester_limits,
+                finish_early
             })
         });
 
@@ -198,8 +247,10 @@ document.getElementById('plannerForm').addEventListener('submit', async (e) => {
         currentMap = data.selected_map || currentMap;
 
         renderRoadmap(data.roadmap, currentMap);
-        initializeBuilder(data.roadmap);
-        if (previewCard) previewCard.style.display = 'none';
+        if (data.roadmap && data.roadmap.length > 0 && !data.roadmap[0].error) {
+            initializeBuilder(data.roadmap);
+            if (previewCard) previewCard.style.display = 'none';
+        }
         
         if (emailInput && passwordInput) {
             emailInput.value = '';
@@ -224,6 +275,41 @@ function renderRoadmap(roadmap, selectedMap) {
         return;
     }
 
+    // Render completed and transfer courses at the top if they exist
+    if (completedSet.size > 0 || transferSet.size > 0) {
+        const completedCard = document.createElement('div');
+        completedCard.className = 'card mb-4 border-0 shadow-sm bg-light';
+        
+        let completedListHtml = '';
+        completedSet.forEach(cid => {
+            const title = catalogData[cid] ? catalogData[cid].title : 'Completed Course';
+            const credits = catalogData[cid] ? catalogData[cid].credits : 3;
+            completedListHtml += `
+                <span class="badge bg-success p-2 me-2 mb-2" style="font-size:0.85rem;" title="${title}">
+                    ✅ ${cid} (${credits} cr) - UTD
+                </span>
+            `;
+        });
+        
+        transferSet.forEach(cid => {
+            const title = catalogData[cid] ? catalogData[cid].title : 'Transfer Course';
+            const credits = catalogData[cid] ? catalogData[cid].credits : 3;
+            completedListHtml += `
+                <span class="badge bg-info text-dark p-2 me-2 mb-2" style="font-size:0.85rem;" title="${title}">
+                    ✈️ ${cid} (${credits} cr) - Transfer
+                </span>
+            `;
+        });
+        
+        completedCard.innerHTML = `
+            <div class="card-body p-3">
+                <h6 class="fw-bold mb-2 text-secondary">Prior Credits (UTD & Transfer)</h6>
+                <div class="d-flex flex-wrap">${completedListHtml}</div>
+            </div>
+        `;
+        outputContainer.appendChild(completedCard);
+    }
+
     const header = document.createElement('div');
     header.className = 'mb-4';
     header.innerHTML = `
@@ -242,28 +328,38 @@ function renderRoadmap(roadmap, selectedMap) {
 
     roadmap.forEach((semester, index) => {
         let coursesHtml = '';
-        semester.courses.forEach(course => {
-            const completedBadge = course.completed ? '<span class="badge bg-success ms-2">Completed</span>' : '';
-            const prereqText = course.prereqs.length ? course.prereqs.join(', ') : 'None';
-            coursesHtml += `
-                <div class="map-node shadow-sm rounded bg-white p-3 mb-3">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <div>
-                            <span class="badge course-badge me-2 p-2">${course.id}</span>
-                            <span class="fw-semibold text-dark">${course.title}</span>
-                        </div>
-                        <span class="text-muted small fw-bold">${course.credits} cr</span>
-                    </div>
-                    <div class="small text-secondary mb-2">Prereqs: ${prereqText}</div>
-                    ${completedBadge}
+        if (semester.courses.length === 0 || semester.credits === 0) {
+            coursesHtml = `
+                <div class="text-center py-4 bg-white border rounded shadow-sm">
+                    <span class="fs-4">🎓</span>
+                    <div class="fw-semibold text-success mt-2">Term Completed / Graduated!</div>
+                    <div class="small text-muted">No courses remaining.</div>
                 </div>
             `;
-        });
+        } else {
+            semester.courses.forEach(course => {
+                const completedBadge = course.completed ? '<span class="badge bg-success ms-2">Completed</span>' : '';
+                const prereqText = formatPrereqs(course.prereqs);
+                coursesHtml += `
+                    <div class="map-node shadow-sm rounded bg-white p-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <span class="badge course-badge me-2 p-2">${course.id}</span>
+                                <span class="fw-semibold text-dark">${course.title}</span>
+                            </div>
+                            <span class="text-muted small fw-bold">${course.credits} cr</span>
+                        </div>
+                        <div class="small text-secondary mb-2">Prereqs: ${prereqText}</div>
+                        ${completedBadge}
+                    </div>
+                `;
+            });
+        }
 
         const semCard = document.createElement('div');
         semCard.className = 'map-column';
         semCard.innerHTML = `
-            <div class="map-term-card rounded-3 shadow-sm p-3 bg-light">
+            <div class="map-term-card rounded-3 shadow-sm p-3 bg-light mb-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div>
                         <h5 class="mb-1 fw-bold text-success">Semester ${index + 1}</h5>
@@ -294,7 +390,7 @@ function renderMapPreview(selectedMap) {
         let termCredits = 0;
         const coursesHtml = term.map(course => {
             termCredits += course.credits;
-            const prereqText = course.prereqs && course.prereqs.length ? course.prereqs.join(', ') : 'None';
+            const prereqText = formatPrereqs(course.prereqs);
             return `
                 <div class="map-node shadow-sm rounded bg-white p-3 mb-3">
                     <div class="d-flex justify-content-between align-items-start mb-2">
@@ -502,8 +598,19 @@ function updateBuilderValidation() {
     const summary = document.getElementById('builderSummary');
     const warnings = [];
 
+    // Collect all courses that are in the active roadmap map to ignore out-of-plan prerequisites
+    const mapCourses = new Set();
+    const mapData = window.courseMaps && window.courseMaps[currentMap];
+    if (mapData && mapData.terms) {
+        mapData.terms.forEach(term => {
+            term.forEach(course => {
+                mapCourses.add(course.id);
+            });
+        });
+    }
+
     function buildPassedSet(semesterIndex) {
-        const passed = new Set(Array.from(completedSet));
+        const passed = new Set([...completedSet, ...transferSet]);
         for (let i = 0; i < semesterIndex; i += 1) {
             builderState.semesters[i].rows.forEach(row => {
                 if (row.courseId && PASSING_GRADES.has(row.grade)) {
@@ -527,14 +634,27 @@ function updateBuilderValidation() {
             const courseData = catalogData[row.courseId] || { prereqs: [] };
             const prereqs = courseData.prereqs || [];
             const passedBefore = buildPassedSet(semIndex);
-            const missing = prereqs.filter(pr => !passedBefore.has(pr));
+            const missingClauses = [];
+            prereqs.forEach(clause => {
+                const cList = Array.isArray(clause) ? clause : [clause];
+                // 1. Is the clause already satisfied?
+                if (cList.some(pr => passedBefore.has(pr))) {
+                    return;
+                }
+                // 2. If not, only enforce if at least one option is in the degree plan map
+                const activePrereqs = cList.filter(pr => mapCourses.has(pr));
+                if (activePrereqs.length > 0) {
+                    missingClauses.push(activePrereqs);
+                }
+            });
             const overrideActive = row.overridePrereqs === true;
 
-            let infoHtml = `<div><strong>Prereqs:</strong> ${prereqs.length ? prereqs.join(', ') : 'None'}</div>`;
-            if (missing.length && !overrideActive) {
-                warnings.push(`Semester ${semIndex + 1}, ${row.courseId}: missing ${missing.join(', ')} before this term.`);
-                infoHtml += `<div class="text-danger">Missing prerequisite(s): ${missing.join(', ')}</div>`;
-            } else if (missing.length && overrideActive) {
+            let infoHtml = `<div><strong>Prereqs:</strong> ${formatPrereqs(prereqs)}</div>`;
+            if (missingClauses.length && !overrideActive) {
+                const missingText = missingClauses.map(c => c.length === 1 ? c[0] : c.join(' or ')).join(', and ');
+                warnings.push(`Semester ${semIndex + 1}, ${row.courseId}: missing ${missingText} before this term.`);
+                infoHtml += `<div class="text-danger">Missing prerequisite(s): ${missingText}</div>`;
+            } else if (missingClauses.length && overrideActive) {
                 infoHtml += `<div class="text-warning">Missing prerequisite(s) are overridden by the user.</div>`;
             } else {
                 infoHtml += `<div class="text-success">Prerequisites satisfied with prior courses.</div>`;
@@ -603,7 +723,12 @@ async function sendToCometHelp(message, includeSchedule=true) {
     appendCometMessage('user', message || '[Analyze schedule]');
     appendCometMessage('assistant', 'CometHelp is thinking...');
     try {
-        const payload = { message: message || 'Please analyze my schedule and suggest improvements.', schedule: includeSchedule ? builderState : null };
+        const semLimits = Array.from(semCreditLimits).map(input => Number(input.value) || 15);
+        const payload = { 
+            message: message || 'Please analyze my schedule and suggest improvements.', 
+            schedule: includeSchedule ? builderState : null,
+            semester_limits: semLimits
+        };
         const resp = await fetch('/api/comethelp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         const data = await resp.json();
         // remove the 'thinking' placeholder

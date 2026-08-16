@@ -36,6 +36,7 @@
                 </svg>
                 Sign in with Google
             </button>
+            <button id="bypassBtn" class="btn btn-link text-decoration-none text-muted small w-100 mt-3">Bypass authentication for local testing</button>
         </div>
     </div>
 
@@ -67,12 +68,63 @@
                                 </select>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label fw-semibold text-secondary">Completed Courses</label>
-                                <input type="text" class="form-control form-control-lg" id="completedInput" placeholder="e.g., CS1436, CS2305">
+                                <label class="form-label fw-semibold text-secondary">Completed UTD Courses</label>
+                                <input type="text" class="form-control form-control-lg" id="completedInput" placeholder="e.g., CS2305, CS1200">
                             </div>
-                            <div class="mb-4">
-                                <label class="form-label fw-semibold text-secondary">Max Credits / Semester</label>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-secondary">Transfer / AP Credits</label>
+                                <input type="text" class="form-control form-control-lg" id="transferInput" placeholder="e.g., MATH2413, PHYS2325">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-secondary">Max Credits / Semester (Default)</label>
                                 <input type="number" class="form-control form-control-lg" id="creditInput" value="15" min="3" max="19">
+                            </div>
+                            <div class="mb-3">
+                                <button class="btn btn-sm btn-outline-success w-100 mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#customCreditsCollapse" aria-expanded="false" aria-controls="customCreditsCollapse">
+                                    ⚙️ Customize Credits per Semester
+                                </button>
+                                <div class="collapse" id="customCreditsCollapse">
+                                    <div class="card card-body bg-light p-3 border-0 shadow-none">
+                                        <div class="row g-2">
+                                            <div class="col-6">
+                                                <label class="form-label small text-secondary fw-semibold mb-1">Semester 1</label>
+                                                <input type="number" class="form-control form-control-sm sem-credit-limit text-center" data-sem="1" value="15" min="0" max="21">
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label small text-secondary fw-semibold mb-1">Semester 2</label>
+                                                <input type="number" class="form-control form-control-sm sem-credit-limit text-center" data-sem="2" value="15" min="0" max="21">
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label small text-secondary fw-semibold mb-1">Semester 3</label>
+                                                <input type="number" class="form-control form-control-sm sem-credit-limit text-center" data-sem="3" value="15" min="0" max="21">
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label small text-secondary fw-semibold mb-1">Semester 4</label>
+                                                <input type="number" class="form-control form-control-sm sem-credit-limit text-center" data-sem="4" value="15" min="0" max="21">
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label small text-secondary fw-semibold mb-1">Semester 5</label>
+                                                <input type="number" class="form-control form-control-sm sem-credit-limit text-center" data-sem="5" value="15" min="0" max="21">
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label small text-secondary fw-semibold mb-1">Semester 6</label>
+                                                <input type="number" class="form-control form-control-sm sem-credit-limit text-center" data-sem="6" value="15" min="0" max="21">
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label small text-secondary fw-semibold mb-1">Semester 7</label>
+                                                <input type="number" class="form-control form-control-sm sem-credit-limit text-center" data-sem="7" value="15" min="0" max="21">
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label small text-secondary fw-semibold mb-1">Semester 8</label>
+                                                <input type="number" class="form-control form-control-sm sem-credit-limit text-center" data-sem="8" value="15" min="0" max="21">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3 form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="finishEarlySwitch">
+                                <label class="form-check-label fw-semibold text-secondary" for="finishEarlySwitch">⚡ Finish a semester early (7 terms)</label>
                             </div>
                             <div class="mb-4">
                                 <div class="alert alert-info small mb-0">
@@ -187,6 +239,12 @@
                 appContainer.classList.add('d-none');
                 userDisplay.textContent = '';
             }
+        });
+
+        document.getElementById('bypassBtn').addEventListener('click', () => {
+            authGate.classList.add('d-none');
+            appContainer.classList.remove('d-none');
+            userDisplay.textContent = 'Hello, Developer (Local Dev Mode Bypass)';
         });
     </script>
     <script>

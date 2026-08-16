@@ -118,35 +118,35 @@ except Exception as e:
 
 UTD_CS_CATALOG = {
     "RHET1302": {"title": "Rhetoric", "credits": 3, "prereqs": []},
-    "ECS2390": {"title": "Professional and Technical Communication", "credits": 3, "prereqs": ["RHET1302"]},
+    "ECS2390": {"title": "Professional and Technical Communication", "credits": 3, "prereqs": [["RHET1302"]]},
     "GOVT2305": {"title": "American National Government", "credits": 3, "prereqs": []},
     "GOVT2306": {"title": "State and Local Government", "credits": 3, "prereqs": []},
     "ECS1100": {"title": "Introduction to Engineering and Computer Science", "credits": 1, "prereqs": []},
     "CS1200": {"title": "Introduction to Computer Science and Software Engineering", "credits": 3, "prereqs": []},
     "ECS1210": {"title": "Foundations in Engineering and Computer Science", "credits": 2, "prereqs": []},
     "MATH2413": {"title": "Differential Calculus", "credits": 4, "prereqs": []},
-    "MATH2414": {"title": "Integral Calculus", "credits": 4, "prereqs": ["MATH2413"]},
-    "MATH2418": {"title": "Linear Algebra", "credits": 4, "prereqs": ["MATH2413"]},
-    "PHYS2325": {"title": "Mechanics", "credits": 3, "prereqs": ["MATH2414"]},
-    "PHYS2125": {"title": "Physics Laboratory I", "credits": 1, "prereqs": ["PHYS2325"]},
-    "PHYS2326": {"title": "Electromagnetism and Waves", "credits": 3, "prereqs": ["PHYS2325", "MATH2414"]},
-    "PHYS2126": {"title": "Physics Laboratory II", "credits": 1, "prereqs": ["PHYS2326"]},
+    "MATH2414": {"title": "Integral Calculus", "credits": 4, "prereqs": [["MATH2413", "MATH2417"]]},
+    "MATH2418": {"title": "Linear Algebra", "credits": 4, "prereqs": [["MATH2413", "MATH2417"]]},
+    "PHYS2325": {"title": "Mechanics", "credits": 3, "prereqs": [["MATH2414", "MATH2419"]]},
+    "PHYS2125": {"title": "Physics Laboratory I", "credits": 1, "prereqs": [["PHYS2325"]]},
+    "PHYS2326": {"title": "Electromagnetism and Waves", "credits": 3, "prereqs": [["PHYS2325"], ["MATH2414", "MATH2419"]]},
+    "PHYS2126": {"title": "Physics Laboratory II", "credits": 1, "prereqs": [["PHYS2326"]]},
     "CS1436": {"title": "Programming Fundamentals", "credits": 4, "prereqs": []},
-    "CS1337": {"title": "Computer Science I", "credits": 3, "prereqs": ["CS1436"]},
-    "CS2336": {"title": "Computer Science II", "credits": 3, "prereqs": ["CS1337"]},
+    "CS1337": {"title": "Computer Science I", "credits": 3, "prereqs": [["CS1436", "CS1336"]]},
+    "CS2336": {"title": "Computer Science II", "credits": 3, "prereqs": [["CS1337", "SE1337", "CE1337"]]},
     "CS2305": {"title": "Discrete Mathematics I", "credits": 3, "prereqs": []},
-    "CS2340": {"title": "Computer Architecture", "credits": 3, "prereqs": ["CS1337", "CS2305"]},
-    "CS3341": {"title": "Probability & Statistics in Computer Science", "credits": 3, "prereqs": ["CS2305"]},
-    "CS3345": {"title": "Data Structures & Algorithms", "credits": 3, "prereqs": ["CS2336", "CS2305"]},
-    "CS3354": {"title": "Software Engineering", "credits": 3, "prereqs": ["CS2336", "CS2305"]},
-    "CS3377": {"title": "Systems Programming", "credits": 3, "prereqs": ["CS2336"]},
-    "CS4337": {"title": "Programming Language Paradigms", "credits": 3, "prereqs": ["CS3345"]},
-    "CS4341": {"title": "Digital Logic and Computer Design", "credits": 3, "prereqs": ["CS2340"]},
-    "CS4347": {"title": "Database Systems", "credits": 3, "prereqs": ["CS3345"]},
-    "CS4348": {"title": "Operating Systems Concepts", "credits": 3, "prereqs": ["CS2340", "CS3377"]},
-    "CS4349": {"title": "Advanced Algorithm Design", "credits": 3, "prereqs": ["CS3345"]},
-    "CS4384": {"title": "Automata Theory", "credits": 3, "prereqs": ["CS2305"]},
-    "CS4485": {"title": "Computer Science Project", "credits": 4, "prereqs": ["CS3345", "CS3354"]},
+    "CS2340": {"title": "Computer Architecture", "credits": 3, "prereqs": [["CS1337", "SE1337", "CE1337"], ["CS2305", "CE2305"]]},
+    "CS3341": {"title": "Probability & Statistics in Computer Science", "credits": 3, "prereqs": [["MATH1326", "MATH2414", "MATH2419"], ["MATH2418"], ["CS2305", "CE2305"]]},
+    "CS3345": {"title": "Data Structures & Algorithms", "credits": 3, "prereqs": [["CS2336", "SE2336"], ["CS2305", "CE2305"]]},
+    "CS3354": {"title": "Software Engineering", "credits": 3, "prereqs": [["CS2336", "SE2336"], ["CS2305", "CE2305"]]},
+    "CS3377": {"title": "Systems Programming", "credits": 3, "prereqs": [["CS2336", "SE2336"]]},
+    "CS4337": {"title": "Programming Language Paradigms", "credits": 3, "prereqs": [["CS3345", "SE3345"]]},
+    "CS4341": {"title": "Digital Logic and Computer Design", "credits": 3, "prereqs": [["CS2340", "SE2340"]]},
+    "CS4347": {"title": "Database Systems", "credits": 3, "prereqs": [["CS3345", "SE3345"]]},
+    "CS4348": {"title": "Operating Systems Concepts", "credits": 3, "prereqs": [["CS2340", "SE2340"], ["CS3377", "SE3377"]]},
+    "CS4349": {"title": "Advanced Algorithm Design", "credits": 3, "prereqs": [["CS3345", "SE3345"]]},
+    "CS4384": {"title": "Automata Theory", "credits": 3, "prereqs": [["CS2305", "CE2305"]]},
+    "CS4485": {"title": "Computer Science Project", "credits": 4, "prereqs": [["CS3345", "SE3345"], ["CS3354", "SE3354"]]},
     "COMP_AREA": {"title": "Component Area Option", "credits": 3, "prereqs": []},
     "LPC": {"title": "Language, Philosophy and Culture", "credits": 3, "prereqs": []},
     "CREATIVE_ARTS": {"title": "Creative Arts", "credits": 3, "prereqs": []},
@@ -191,26 +191,46 @@ COURSE_MAPS = {
 
 
 def load_courses():
+    import copy
+
+    def deserialize_prereqs(courses_dict):
+        for cid, data in courses_dict.items():
+            raw_prereqs = data.get("prereqs", [])
+            data["prereqs"] = [
+                clause.split(",") if isinstance(clause, str) else (clause if isinstance(clause, list) else [clause])
+                for clause in raw_prereqs
+            ]
+        return courses_dict
 
     if not db:
-
-        return UTD_CS_CATALOG
+        try:
+            import json
+            json_path = Path("courses_export.json")
+            if json_path.is_file():
+                with json_path.open(encoding="utf-8") as f:
+                    return deserialize_prereqs(json.load(f))
+        except Exception as e:
+            print("Error loading local courses_export.json:", e)
+        return deserialize_prereqs(copy.deepcopy(UTD_CS_CATALOG))
 
     try:
-
         courses = {}
-
         docs = db.collection("courses").stream()
-
         for doc in docs:
-
             courses[doc.id] = doc.to_dict()
-
-        return courses if courses else UTD_CS_CATALOG
-
+        if courses:
+            return deserialize_prereqs(courses)
+        return deserialize_prereqs(copy.deepcopy(UTD_CS_CATALOG))
     except Exception:
-
-        return UTD_CS_CATALOG
+        try:
+            import json
+            json_path = Path("courses_export.json")
+            if json_path.is_file():
+                with json_path.open(encoding="utf-8") as f:
+                    return deserialize_prereqs(json.load(f))
+        except Exception:
+            pass
+        return deserialize_prereqs(copy.deepcopy(UTD_CS_CATALOG))
 
 
 
@@ -264,6 +284,7 @@ def comet_help():
     message = payload.get("message", "")
     schedule = payload.get("schedule") or {}
     catalog = load_courses()
+    semester_limits = payload.get("semester_limits", [15]*8)
 
     # Basic analysis
     suggestions = []
@@ -288,9 +309,9 @@ def comet_help():
                     passed.add(cid)
 
             # Credit load suggestion
-            max_credits = int(os.getenv("DEFAULT_MAX_CREDITS", 15))
-            if sem_credits > max_credits:
-                suggestions.append(f"Semester {i+1} looks heavy ({sem_credits} credits). Consider moving one course to another term.")
+            limit = semester_limits[i] if i < len(semester_limits) else 15
+            if sem_credits > limit:
+                suggestions.append(f"Semester {i+1} exceeds your target limit of {limit} credits ({sem_credits} credits). Consider moving one course to another term.")
 
             # Prereq checks
             for row in rows:
@@ -299,9 +320,14 @@ def comet_help():
                     continue
                 override = bool(row.get("overridePrereqs"))
                 prereqs = catalog.get(cid, {}).get("prereqs", [])
-                missing = [p for p in prereqs if p not in passed]
-                if missing and not override:
-                    suggestions.append(f"{cid} missing prereq(s) {', '.join(missing)} before the term where it appears.")
+                missing_clauses = []
+                for clause in prereqs:
+                    c_list = clause if isinstance(clause, list) else [clause]
+                    if not any(p in passed for p in c_list):
+                        missing_clauses.append(c_list)
+                if missing_clauses and not override:
+                    missing_strs = [" or ".join(clause) for clause in missing_clauses]
+                    suggestions.append(f"{cid} missing prereq(s): {', and '.join(missing_strs)} before the term where it appears.")
 
         if not semesters:
             suggestions.append("No schedule found to analyze — try building a schedule first, then click Analyze.")
@@ -330,61 +356,121 @@ def comet_help():
 
 
 
-def build_course_map_roadmap(selected_map, completed_courses, max_credits=15):
-
+def build_course_map_roadmap(selected_map, completed_courses, transfer_courses=None, semester_limits=None, finish_early=False):
     selected_map = selected_map if selected_map in COURSE_MAPS else "25-26"
-
     catalog = load_courses()
 
-    roadmap = []
+    if transfer_courses is None:
+        transfer_courses = []
+    if semester_limits is None:
+        semester_limits = [15] * 8
 
+    # Normalize inputs
+    completed_set = {c.strip().upper() for c in completed_courses if c.strip()}
+    transfer_set = {t.strip().upper() for t in transfer_courses if t.strip()}
+    all_completed = completed_set.union(transfer_set)
 
+    # Force Semester 8 to 0 credits if finishing early
+    limits = list(semester_limits)
+    if finish_early:
+        if len(limits) >= 8:
+            limits[7] = 0
 
+    # Collect all courses in the map in order
+    map_courses = []
     for term in COURSE_MAPS[selected_map]["terms"]:
-
-        term_courses = []
-
-        term_credits = 0
-
-
-
         for course_id in term:
+            if course_id not in map_courses:
+                map_courses.append(course_id)
 
+    # Priority dictionary based on catalog order
+    course_priority = {c: idx for idx, c in enumerate(map_courses)}
+
+    # Remaining courses to be scheduled
+    remaining = [c for c in map_courses if c not in all_completed]
+
+    # Let's keep track of scheduled semesters (0-indexed 0 to 7)
+    scheduled = [[] for _ in range(8)]
+    sem_credits = [0 for _ in range(8)]
+
+    # Course to semester mapping
+    course_sem = {c: -1 for c in all_completed}
+
+    # Loop over semesters 1 to 8 (idx 0 to 7)
+    for sem_idx in range(8):
+        limit = limits[sem_idx] if sem_idx < len(limits) else 15
+        if limit <= 0:
+            continue
+
+        while True:
+            # Find all unscheduled remaining courses that have prereqs satisfied
+            available = []
+            for c in remaining:
+                c_data = catalog.get(c, {})
+                prereqs = c_data.get("prereqs", [])
+                
+                # Check prereqs
+                met = True
+                for clause in prereqs:
+                    c_list = clause if isinstance(clause, list) else [clause]
+                    # 1. Is the clause already satisfied?
+                    if any(p in course_sem and course_sem[p] < sem_idx for p in c_list):
+                        continue
+                    # 2. If not, only enforce if at least one option is in the degree plan
+                    active_prereqs = [p for p in c_list if p in map_courses]
+                    if active_prereqs:
+                        met = False
+                        break
+                if met:
+                    available.append(c)
+
+            if not available:
+                break
+
+            # Sort available by priority (original catalog map index)
+            available.sort(key=lambda x: course_priority[x])
+
+            # Try to schedule the highest priority course that fits in the remaining credits of this semester
+            scheduled_any = False
+            for c in available:
+                c_credits = catalog.get(c, {}).get("credits", 3)
+                if sem_credits[sem_idx] + c_credits <= limit:
+                    scheduled[sem_idx].append(c)
+                    sem_credits[sem_idx] += c_credits
+                    course_sem[c] = sem_idx
+                    remaining.remove(c)
+                    scheduled_any = True
+                    break
+
+            if not scheduled_any:
+                break
+
+    if remaining:
+        missing_str = ", ".join(remaining)
+        err_msg = f"Could not schedule all required courses. Unscheduled: {missing_str}."
+        if finish_early:
+            err_msg += " (Try unchecking 'Finish a semester early' or increasing credit limits.)"
+        else:
+            err_msg += " (Try increasing credit limits or adding transfer credits.)"
+        return [{"error": err_msg}]
+
+    # Format the roadmap to match the frontend expected structure
+    roadmap = []
+    for sem_idx in range(8):
+        term_courses = []
+        for course_id in scheduled[sem_idx]:
             data = catalog.get(course_id, {"title": "Unknown Course", "credits": 3, "prereqs": []})
-
-            completed = course_id in completed_courses
-
-            if not completed:
-
-                term_credits += data.get("credits", 3)
-
-
-
             term_courses.append({
-
                 "id": course_id,
-
                 "title": data.get("title", "Unknown Course"),
-
                 "credits": data.get("credits", 3),
-
                 "prereqs": data.get("prereqs", []),
-
-                "completed": completed
-
+                "completed": False
             })
-
-
-
         roadmap.append({
-
             "courses": term_courses,
-
-            "credits": term_credits
-
+            "credits": sem_credits[sem_idx]
         })
-
-
 
     return roadmap
 
@@ -411,21 +497,15 @@ def kahn_topological_sort(completed_courses, max_credits):
 
 
     for course_id in in_degree:
-
         prereqs = catalog[course_id].get("prereqs", [])
-
-        for prereq in prereqs:
-
-            if prereq not in completed_courses:
-
+        for clause in prereqs:
+            c_list = clause if isinstance(clause, list) else [clause]
+            if not any(p in completed_courses for p in c_list):
+                prereq = c_list[0]
                 if prereq in adjacency_list:
-
                     adjacency_list[prereq].append(course_id)
-
                     in_degree[course_id] += 1
-
                 else:
-
                     return [{"error": f"Missing prerequisite data for: {prereq}"}]
 
 
@@ -515,29 +595,19 @@ def get_catalog():
 
 
 @app.route("/api/plan", methods=["POST"])
-
 def get_plan():
-
     data = request.get_json() or {}
-
     selected_map = data.get("selected_map", "25-26")
-
     completed = [c.strip().upper() for c in data.get("completed", []) if c.strip()]
+    transfer = [t.strip().upper() for t in data.get("transfer", []) if t.strip()]
+    semester_limits = data.get("semester_limits", [15]*8)
+    finish_early = bool(data.get("finish_early", False))
 
-    max_credits = int(data.get("max_credits", 15))
-
-
-
-    roadmap = build_course_map_roadmap(selected_map, completed, max_credits)
-
+    roadmap = build_course_map_roadmap(selected_map, completed, transfer, semester_limits, finish_early)
     return jsonify({
-
         "roadmap": roadmap,
-
         "catalog": load_courses(),
-
         "selected_map": selected_map
-
     })
 
 

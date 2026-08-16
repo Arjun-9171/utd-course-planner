@@ -89,18 +89,82 @@ def find_subject_urls(session: requests.Session) -> List[str]:
     return sorted(subject_urls)
 
 
-def extract_prereqs(text: str) -> List[str]:
+def extract_prereqs(text: str) -> List[List[str]]:
     match = re.search(r"Prerequisite[s]?:\s*(.*?)(?=(?:Corequisite|Co-requisite|Prerequisite[s]?:|Note:|$))", text, re.IGNORECASE | re.DOTALL)
     prereq_text = match.group(1) if match else ""
-    codes = COURSE_CODE_RE.findall(prereq_text)
-    normalized = []
-    seen = set()
-    for subject, number in codes:
-        course_id = f"{subject.upper()}{number}"
-        if course_id not in seen:
-            normalized.append(course_id)
-            seen.add(course_id)
-    return normalized
+    if not prereq_text.strip():
+        return []
+
+    # Normalize whitespace and strip cross-listing notices
+    prereq_text = re.sub(r"\s+", " ", prereq_text)
+    prereq_text = re.sub(r"\(\s*Same\s+as\s+[^)]+\)", "", prereq_text, flags=re.IGNORECASE)
+    prereq_text = re.sub(r"\(\s*Cross-listed\s+with\s+[^)]+\)", "", prereq_text, flags=re.IGNORECASE)
+
+    # Helper to split by conjunctions outside of parentheses
+    depth = 0
+    parts = []
+    current = []
+    i = 0
+    n = len(prereq_text)
+    while i < n:
+        char = prereq_text[i]
+        if char == '(':
+            depth += 1
+            current.append(char)
+            i += 1
+        elif char == ')':
+            depth -= 1
+            current.append(char)
+            i += 1
+        elif depth == 0:
+            if prereq_text[i:i+5].lower() == ' and ':
+                parts.append("".join(current))
+                current = []
+                i += 5
+            elif prereq_text[i:i+6].lower() == ', and ':
+                parts.append("".join(current))
+                current = []
+                i += 6
+            elif char == ';':
+                parts.append("".join(current))
+                current = []
+                i += 1
+            elif char == '&':
+                parts.append("".join(current))
+                current = []
+                i += 1
+            else:
+                current.append(char)
+                i += 1
+        else:
+            current.append(char)
+            i += 1
+    if current:
+        parts.append("".join(current))
+
+    clauses = [p.strip() for p in parts if p.strip()]
+    result = []
+    
+    for clause in clauses:
+        # If clause doesn't contain 'or' (case-insensitive, word boundary), split it by commas
+        if not re.search(r"\bor\b", clause, re.IGNORECASE):
+            subparts = [sp.strip() for sp in clause.split(",") if sp.strip()]
+        else:
+            subparts = [clause]
+
+        for subpart in subparts:
+            codes = COURSE_CODE_RE.findall(subpart)
+            clause_courses = []
+            seen = set()
+            for s, num in codes:
+                cid = f"{s.upper()}{num}"
+                if cid not in seen:
+                    clause_courses.append(cid)
+                    seen.add(cid)
+            if clause_courses:
+                result.append(clause_courses)
+
+    return result
 
 
 def extract_course_data(record_text: str) -> Optional[Dict[str, object]]:
@@ -127,13 +191,18 @@ def extract_course_data(record_text: str) -> Optional[Dict[str, object]]:
             credits = 0
 
     prereqs = extract_prereqs(record_text)
+    # Filter out course self-reference to avoid circular dependency
+    prereqs = [[c for c in clause if c != course_id] for clause in prereqs]
+    prereqs = [clause for clause in prereqs if clause]
+    # Serialize as flat list of comma-joined strings for Firestore compatibility (nested arrays are not allowed)
+    serialized_prereqs = [",".join(clause) for clause in prereqs]
 
     return {
         "id": course_id,
         "subject": subject.upper(),
         "title": title,
         "credits": credits,
-        "prereqs": prereqs,
+        "prereqs": serialized_prereqs,
     }
 
 
