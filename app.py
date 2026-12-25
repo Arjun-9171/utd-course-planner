@@ -8,6 +8,11 @@ from pathlib import Path
 
 app = Flask(__name__)
 
+try:
+    from requirements_engine import load_program, generate_pathway, validate_program
+except Exception:  # requirements engine optional; legacy map remains fallback
+    load_program = generate_pathway = validate_program = None
+
 
 
 # Load environment variables from a local .env file if present.
@@ -653,7 +658,13 @@ def kahn_topological_sort(completed_courses, max_credits):
 
 def index():
 
-    return render_template("index.html", firebase_config=get_firebase_config(), maps=get_course_maps())
+    verified = {}
+    if load_program is not None:
+        for _year in (2025, 2026):
+            _prog = load_program(str(Path(__file__).parent), "bs-computer-science", _year)
+            if _prog:
+                verified[str(_year)] = bool(_prog.get("verified"))
+    return render_template("index.html", firebase_config=get_firebase_config(), maps=get_course_maps(), requirements_verified=verified)
 
 
 
@@ -675,15 +686,86 @@ def get_catalog():
 def get_plan():
     data = request.get_json() or {}
     selected_map = data.get("selected_map", "25-26")
-    completed = [c.strip().upper() for c in data.get("completed", []) if c.strip()]
-    transfer = [t.strip().upper() for t in data.get("transfer", []) if t.strip()]
+    completed = [c.strip().upper() for c in data.get("completed", []) if isinstance(c, str) and c.strip()]
+    transfer = [t.strip().upper() for t in data.get("transfer", []) if isinstance(t, str) and t.strip()]
     semester_limits = data.get("semester_limits", [15]*8)
     finish_early = bool(data.get("finish_early", False))
+    major_id = data.get("major_id") or "bs-computer-science"
+    catalog_year = data.get("catalog_year")
+    start_term = data.get("start_term") or "2026FA"
+    include_summers = bool(data.get("include_summers", False))
+    try:
+        default_limit = int(data.get("default_limit") or 15)
+    except (TypeError, ValueError):
+        default_limit = 15
+    clean_limits = []
+    for value in semester_limits if isinstance(semester_limits, list) else []:
+        try:
+            clean_limits.append(int(value))
+        except (TypeError, ValueError):
+            clean_limits.append(default_limit)
 
-    roadmap = build_course_map_roadmap(selected_map, completed, transfer, semester_limits, finish_early)
+    catalog = load_courses()
+    # Requirements-driven generation for verified programs (Phase 3).
+    if load_program is not None and generate_pathway is not None and catalog_year:
+        program = load_program(str(Path(__file__).parent), major_id, catalog_year)
+        if program:
+            # Augment catalog: requirement courses get title/credits/major flag
+            # so GPA major calculation and dropdowns work even if the scrape
+            # is missing an entry. Existing catalog values win for prereqs.
+            for group in program.get("groups", []):
+                for item in group.get("items", []):
+                    codes = []
+                    if item.get("kind") == "course":
+                        codes = [(item["course"], item.get("title"), item.get("credits"))]
+                    elif item.get("kind") == "choiceSequence":
+                        codes = [(c, (item.get("optionTitles") or {}).get(c),
+                                  (item.get("optionCredits") or {}).get(c))
+                                 for seq in item.get("options", []) for c in seq]
+                    elif item.get("kind") == "bucket":
+                        codes = [(c, None, 3) for c in item.get("options", [])]
+                    for code, title, credits in codes:
+                        entry = catalog.setdefault(code, {"title": title or code,
+                                                          "credits": credits or 3,
+                                                          "prereqs": []})
+                        if group.get("kind") == "major":
+                            entry["major"] = True
+                        if title and not entry.get("title"):
+                            entry["title"] = title
+                        if credits and not entry.get("credits"):
+                            entry["credits"] = credits
+            result = generate_pathway(
+                program, catalog, completed=completed, transfer=transfer,
+                semester_limits=clean_limits, default_limit=default_limit,
+                finish_early=finish_early, start_term=start_term,
+                include_summers=include_summers)
+            roadmap = result["roadmap"]
+            if result["unscheduled"]:
+                roadmap = [{"error": "Could not schedule all required courses within the term/credit limits. Unscheduled: "
+                            + ", ".join(result["unscheduled"])
+                            + ". Try increasing credit limits, including summers, or adding transfer credits."}]
+            return jsonify({
+                "roadmap": roadmap,
+                "catalog": catalog,
+                "selected_map": selected_map,
+                "requirements": {
+                    "programId": program.get("programId"),
+                    "major": program.get("major"),
+                    "degree": program.get("degree"),
+                    "catalogYear": program.get("catalogYear"),
+                    "totalCredits": program.get("totalCredits"),
+                    "verified": bool(program.get("verified")),
+                    "verifiedDate": program.get("verifiedDate"),
+                    "sourceUrl": program.get("sourceUrl"),
+                },
+                "progress": result["progress"],
+                "unscheduled": result["unscheduled"],
+            })
+
+    roadmap = build_course_map_roadmap(selected_map, completed, transfer, clean_limits, finish_early)
     return jsonify({
         "roadmap": roadmap,
-        "catalog": load_courses(),
+        "catalog": catalog,
         "selected_map": selected_map
     })
 
