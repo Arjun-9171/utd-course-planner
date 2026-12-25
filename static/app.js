@@ -1,17 +1,6 @@
-const GRADE_OPTIONS = ['', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F', 'T'];
-const PASSING_GRADES = new Set(['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'T']);
-const GRADE_POINTS = {
-    'A+': 4.0,
-    'A': 4.0,
-    'B+': 3.330,
-    'B': 3.0,
-    'B-': 2.670,
-    'C+': 2.330,
-    'C': 2.0,
-    'C-': 1.670,
-    'D': 1.0,
-    'F': 0.0
-};
+// GPA rules live in static/gpa.js (exact UTD catalog rules, integer arithmetic).
+const GRADE_OPTIONS = window.UTDGPA.GRADE_OPTIONS;
+const PASSING_GRADES = new Set(GRADE_OPTIONS.filter(g => window.UTDGPA.isPassingGrade(g)));
 
 const mapSelect = document.getElementById('mapSelect');
 const completedInput = document.getElementById('completedInput');
@@ -51,18 +40,12 @@ let transferSet = new Set();
 let builderState = { semesters: [] };
 
 function parseCourseCredits(courseId) {
-    if (!courseId) return 0;
+    if (!courseId) return null;
     const courseData = catalogData[courseId];
-    if (courseData && typeof courseData.credits === 'number') {
+    if (courseData && typeof courseData.credits === 'number' && courseData.credits > 0) {
         return Number(courseData.credits);
     }
-    const match = courseId.match(/(\d+)/);
-    if (!match) return 0;
-    const digits = match[1];
-    if (digits.length >= 2) {
-        return Number(digits[1]) || 0;
-    }
-    return Number(digits[0]) || 0;
+    return null; // unknown credits: never guess from the course number
 }
 
 function formatPrereqs(prereqs) {
@@ -74,40 +57,44 @@ function formatPrereqs(prereqs) {
     }).join(' and ');
 }
 
-function calculateGPA() {
-    const semesterGPAs = [];
-    let totalQuality = 0;
-    let totalCredits = 0;
-
-    builderState.semesters.forEach(semester => {
-        let semQuality = 0;
-        let semCredits = 0;
-
+function builderAttempts() {
+    const attempts = [];
+    const unknownCredits = [];
+    builderState.semesters.forEach((semester, semIndex) => {
         semester.rows.forEach(row => {
-            const grade = row.grade;
-            const courseId = row.courseId;
-            if (!courseId || !grade || grade === 'T') return;
-            const points = GRADE_POINTS[grade];
-            if (points === undefined) return;
-            const credits = parseCourseCredits(courseId);
-            if (credits <= 0) return;
-            semQuality += points * credits;
-            semCredits += credits;
+            if (!row.courseId || !row.grade) return;
+            const credits = parseCourseCredits(row.courseId);
+            if (credits === null) { unknownCredits.push(row.courseId); return; }
+            const data = catalogData[row.courseId] || {};
+            attempts.push({
+                courseId: row.courseId,
+                canonicalId: data.canonicalId || row.courseId,
+                credits,
+                grade: row.grade,
+                termIndex: semIndex,
+                source: row.grade === 'T' ? 'transfer' : 'utd',
+                repeatable: data.repeatable === true,
+                major: data.major === true
+            });
         });
-
-        if (semCredits > 0) {
-            semesterGPAs.push(Number((semQuality / semCredits).toFixed(3)));
-            totalQuality += semQuality;
-            totalCredits += semCredits;
-        } else {
-            semesterGPAs.push(null);
-        }
     });
+    return { attempts, unknownCredits };
+}
 
+function calculateGPA() {
+    const { attempts, unknownCredits } = builderAttempts();
+    const semesterGPAs = builderState.semesters.map((_, idx) => {
+        const r = window.UTDGPA.termGPA(attempts, idx);
+        return r.display; // string with exactly 3 decimals, or null
+    });
+    const total = window.UTDGPA.cumulativeGPA(attempts);
+    const major = window.UTDGPA.majorGPA(attempts);
     return {
         semesterGPAs,
-        totalGPA: totalCredits > 0 ? Number((totalQuality / totalCredits).toFixed(3)) : null,
-        totalCredits
+        totalGPA: total.display,
+        majorGPA: major.display,
+        totalCredits: total.credits,
+        unknownCredits
     };
 }
 
@@ -664,9 +651,11 @@ function updateBuilderValidation() {
                 infoHtml += `<div class="text-info">Already marked complete in completed courses.</div>`;
             }
 
-            if (row.grade && !PASSING_GRADES.has(row.grade)) {
+            if (row.grade && ['C-','D+','D','D-','F','NC'].includes(row.grade)) {
                 warnings.push(`Semester ${semIndex + 1}, ${row.courseId}: grade ${row.grade} is below C.`);
                 infoHtml += `<div class="text-warning">UTD requires C or better for this course.</div>`;
+            } else if (row.grade === 'I') {
+                infoHtml += `<div class="text-warning">Incomplete: excluded from GPA; converts to F if not completed in time.</div>`;
             }
 
             info.innerHTML = infoHtml;
@@ -677,7 +666,7 @@ function updateBuilderValidation() {
 
     const gpa = calculateGPA();
     const semesterGpaHtml = gpa.semesterGPAs.map((value, idx) => {
-        const label = value === null ? 'N/A' : value.toFixed(3);
+        const label = value === null ? 'N/A' : value;
         return `<div class="me-3"><strong>Sem ${idx + 1}:</strong> ${label}</div>`;
     }).join('');
 
@@ -686,8 +675,10 @@ function updateBuilderValidation() {
             <div class="d-flex flex-wrap align-items-center gap-3">
                 <div><strong>Semester GPA</strong></div>
                 ${semesterGpaHtml}
-                <div><strong>Total GPA:</strong> ${gpa.totalGPA === null ? 'N/A' : gpa.totalGPA.toFixed(3)}</div>
+                <div><strong>Total GPA:</strong> ${gpa.totalGPA === null ? 'N/A' : gpa.totalGPA}</div>
+                <div><strong>Major GPA:</strong> ${gpa.majorGPA === null ? 'N/A' : gpa.majorGPA}</div>
                 <div><strong>Graded Credits:</strong> ${gpa.totalCredits}</div>
+                ${gpa.unknownCredits.length ? `<div class="text-warning"><strong>Credits unknown (excluded from GPA):</strong> ${[...new Set(gpa.unknownCredits)].join(', ')}</div>` : ''}
             </div>
         </div>
     `;
