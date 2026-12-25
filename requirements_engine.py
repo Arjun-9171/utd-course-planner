@@ -31,8 +31,14 @@ SUGGESTED_ORDER = {
     "CS4337": 70, "CS4347": 71, "CS4348": 72, "CS4349": 73,
     "CS4384": 80, "CS4485": 90,
 }
-GROUP_ORDER = {"core": 35, "major-preparatory": 15, "major-core": 55,
-               "major-technical-electives": 85, "free-electives": 95}
+GROUP_ORDER = {"core": 35, "major-preparatory": 15, "major-engineering": 45,
+               "major-core": 55, "major-related": 75,
+               "major-concentration": 80, "depth-field": 80,
+               "guided-electives": 85, "technical-electives": 85,
+               "major-electives": 85, "major-technical-electives": 85,
+               "secondary-field": 85, "breadth-field": 90,
+               "free-electives": 95}
+GROUP_KIND_ORDER = {"core": 35, "major": 65, "elective": 95}
 
 
 def load_program(base_dir, program_id, catalog_year):
@@ -43,6 +49,42 @@ def load_program(base_dir, program_id, catalog_year):
         return None
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def list_programs(base_dir):
+    """Metadata for every requirements data file, sorted for UI display.
+
+    Returns [{programId, degree, major, school, catalogYear,
+    totalCredits, verified, sourceUrl}] — one entry per program-year.
+    Unreadable files are skipped rather than breaking the planner page.
+    """
+    folder = os.path.join(base_dir, "static", "data", "requirements")
+    programs = []
+    if not os.path.isdir(folder):
+        return programs
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".json"):
+            continue
+        try:
+            with open(os.path.join(folder, name), encoding="utf-8") as f:
+                prog = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if not prog.get("programId") or not prog.get("catalogYear"):
+            continue
+        programs.append({
+            "programId": prog["programId"],
+            "degree": prog.get("degree"),
+            "major": prog.get("major"),
+            "school": prog.get("school"),
+            "catalogYear": prog["catalogYear"],
+            "totalCredits": prog.get("totalCredits"),
+            "verified": bool(prog.get("verified")),
+            "sourceUrl": prog.get("sourceUrl"),
+        })
+    programs.sort(key=lambda p: (p["major"] or "", p["degree"] or "",
+                                 p["catalogYear"]))
+    return programs
 
 
 def validate_program(program, catalog_ids=None):
@@ -112,7 +154,8 @@ def validate_program(program, catalog_ids=None):
 def _unit_priority(unit):
     if unit.get("courseId") in SUGGESTED_ORDER:
         return SUGGESTED_ORDER[unit["courseId"]]
-    return GROUP_ORDER.get(unit.get("groupId"), 65)
+    return GROUP_ORDER.get(unit.get("groupId"),
+                           GROUP_KIND_ORDER.get(unit.get("groupKind"), 65))
 
 
 def expand_units(program):
@@ -124,7 +167,7 @@ def expand_units(program):
             kind = item.get("kind")
             if kind == "course":
                 units.append({
-                    "unitId": item["course"], "groupId": gid, "kind": "course",
+                    "unitId": item["course"], "groupId": gid, "groupKind": group.get("kind"), "kind": "course",
                     "courseId": item["course"], "title": item.get("title", item["course"]),
                     "credits": item["credits"], "choice": False, "options": [],
                     "corequisiteOf": item.get("corequisiteOf"),
@@ -133,10 +176,23 @@ def expand_units(program):
             elif kind == "choiceSequence":
                 # Default to the first sequence; alternatives satisfy it too.
                 default = item["options"][0]
+                _credits = [(item.get("optionCredits") or {}).get(c, 3)
+                            for c in default]
+                _overlap_total = item.get("coreOverlapCredits", 0)
+                _alloc, _remainders = [], []
+                for _cr in _credits:
+                    _exact = _overlap_total * _cr / max(1, item.get("credits", 1))
+                    _alloc.append(int(_exact))
+                    _remainders.append(_exact - int(_exact))
+                for _i in sorted(range(len(default)),
+                                 key=lambda i: -_remainders[i]):
+                    if sum(_alloc) >= _overlap_total:
+                        break
+                    _alloc[_i] += 1
                 for idx, code in enumerate(default):
                     units.append({
                         "unitId": "%s-%d" % (item["id"], idx + 1),
-                        "groupId": gid, "kind": "choiceSequence",
+                        "groupId": gid, "groupKind": group.get("kind"), "kind": "choiceSequence",
                         "courseId": code,
                         "title": (item.get("optionTitles") or {}).get(code, code),
                         "credits": (item.get("optionCredits") or {}).get(code, 3),
@@ -144,11 +200,11 @@ def expand_units(program):
                         "options": [seq[idx] for seq in item["options"]
                                     if idx < len(seq)],
                         "sequenceId": item["id"],
-                        "coreOverlapCredits": (item.get("coreOverlapCredits", 0) * (item.get("optionCredits") or {}).get(code, 3) // max(1, item.get("credits", 1))),
+                        "coreOverlapCredits": _alloc[idx],
                     })
             elif kind == "bucket":
                 units.append({
-                    "unitId": item["id"], "groupId": gid, "kind": "bucket",
+                    "unitId": item["id"], "groupId": gid, "groupKind": group.get("kind"), "kind": "bucket",
                     "courseId": item.get("defaultCourse") or "",
                     "title": item.get("title", item["id"]),
                     "credits": item["credits"], "choice": True,
@@ -220,6 +276,11 @@ def generate_pathway(program, catalog, completed=None, transfer=None,
             options = clause if isinstance(clause, list) else [clause]
             if any(p in course_sem and course_sem[p] < sem_idx for p in options):
                 continue
+            # A prerequisite that is merely the alternative choice for this
+            # same slot (e.g. MATH 2417 for a MATH 2414 calculus slot) does
+            # not block scheduling the default choice.
+            if any(p in unit["options"] and p != course_id for p in options):
+                continue
             # Corequisite lecture scheduled this same term satisfies the lab.
             if unit.get("corequisiteOf") in options and \
                     course_sem.get(unit["corequisiteOf"]) == sem_idx:
@@ -280,24 +341,18 @@ def generate_pathway(program, catalog, completed=None, transfer=None,
         done_cr = sum(u["credits"] - u.get("coreOverlapCredits", 0) for u in satisfied if u["groupId"] == gid)
         planned_cr = sum(u["credits"] - u.get("coreOverlapCredits", 0) for t in scheduled for u in t
                          if u["groupId"] == gid)
-        # Core group: major-course overlap credits count toward core too.
+        # Core group: core bucket units plus the core-overlap portion of
+        # satisfied/planned major units (counted once toward the degree).
         if gid == "core":
-            overlap = {s.get("course"): s.get("credits", 0)
-                       for s in group.get("satisfiedByMajorCourses") or []
-                       if s.get("course")}
-            seq_cr = sum(s.get("credits", 0)
-                         for s in group.get("satisfiedByMajorCourses") or []
-                         if s.get("choiceSequence"))
-            planned_ids = {u["courseId"] for t in scheduled for u in t}
-            done_cr += sum(cr for code, cr in overlap.items() if code in done)
-            planned_cr += sum(cr for code, cr in overlap.items()
-                              if code in planned_ids)
-            seq_done = any(u.get("sequenceId") for u in satisfied)
-            seq_planned = any(u.get("sequenceId") for t in scheduled for u in t)
-            if seq_done:
-                done_cr += seq_cr
-            elif seq_planned:
-                planned_cr += seq_cr
+            done_cr = sum(u["credits"] for u in satisfied
+                          if u["groupId"] == "core")
+            planned_cr = sum(u["credits"] for t in scheduled for u in t
+                             if u["groupId"] == "core")
+            done_cr += sum(u.get("coreOverlapCredits", 0) for u in satisfied
+                           if u["groupId"] != "core")
+            planned_cr += sum(u.get("coreOverlapCredits", 0)
+                              for t in scheduled for u in t
+                              if u["groupId"] != "core")
         progress.append({
             "groupId": gid, "name": group.get("name", gid),
             "creditsRequired": group.get("creditsRequired", 0),
