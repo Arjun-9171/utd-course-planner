@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "programId": "bs-biomedical-engineering",
+  "degree": "BS",
+  "major": "Biomedical Engineering",
+  "school": "Erik Jonsson School of Engineering and Computer Science",
+  "catalogYear": 2025,
+  "totalCredits": 128,
+  "verified": true,
+  "verifiedDate": "2026-12-25",
+  "sourceUrl": "https://catalog.utdallas.edu/2025/undergraduate/programs/ecs/biomedical-engineering",
+  "verification": {
+    "method": "Human-verified against the official catalog program page; group credits reconciled arithmetically to the 128 SCH degree total on that page.",
+    "notes": [
+      "Core components may be fulfilled by other approved courses; named courses are the catalog-recommended efficient path and also appear in Major Requirements (counted once toward 128).",
+      "Calculus split: 3 SCH counts as Mathematics Core and 5 SCH as Component Area Option (catalog footnote 2); allocation is at sequence level. Six SCH of Physics count under Life and Physical Sciences Core and PHYS 2125 (1 SCH) as Component Area Option (footnote 3).",
+      "MATH sequence choice changes group sizes, not the total: Sequence I (encoded default) = preparatory 21 SCH beyond Core + 12 SCH Technical Electives; Sequence II = preparatory 25 SCH + 8 SCH Technical Electives. Major Requirements total 86 SCH either way.",
+      "Catalog inconsistency flagged: the undergraduate programs list page states 122 SCH for Biomedical Engineering, but this program page states Degree Requirements (128 semester credit hours) and its sections reconcile exactly to 128 (42 Core + 86 Major); 128 is encoded.",
+      "No free-electives section is listed; no free-electives group is encoded.",
+      "Course term availability is assumed, not guaranteed; confirm requirements with your advisor."
+    ]
+  },
+  "rules": {
+    "upperDivisionMinCredits": 45,
+    "majorMinGrade": "C-",
+    "majorMinGradeNote": "2025 catalog Academic Progress: C- or better in each Major Requirements course and in each prerequisite before taking it (footnote 4 restates the rule).",
+    "residencyNote": "Not stated on the program page; university policy applies."
+  },
+  "groups": [
+    {
+      "id": "core",
+      "name": "Core Curriculum",
+      "kind": "core",
+      "creditsRequired": 42,
+      "components": [
+        {
+          "id": "core-communication",
+          "name": "Communication",
+          "creditsRequired": 6,
+          "recommended": [
+            "RHET1302",
+            "ECS2390"
+          ],
+          "alternative": "Any 6 SCH from Communication Core courses (see advisor)"
+        },
+        {
+          "id": "core-mathematics",
+          "name": "Mathematics",
+          "creditsRequired": 3,
+          "recommended": [
+            "MATH2417"
+          ],
+          "alternative": "Any 3 SCH from Mathematics Core courses (see advisor)"
+        },
+        {
+          "id": "core-life-physical",
+          "name": "Life and Physical Sciences",
+          "creditsRequired": 6,
+          "recommended": [
+            "PHYS2325",
+            "PHYS2326"
+          ],
+          "alternative": "Any 6 SCH from Life and Physical Sciences Core courses (see advisor)"
+        },
+        {
+          "id": "core-lpc",
+          "name": "Language, Philosophy and Culture",
+          "creditsRequired": 3,
+          "alternative": "Any 3 SCH from Language, Philosophy and Culture Core courses (see advisor)"
+        },
+        {
+          "id": "core-creative-arts",
+          "name": "Creative Arts",
+          "creditsRequired": 3,
+          "alternative": "Any 3 SCH from Creative Arts Core courses (see advisor)"
+        },
+        {
+          "id": "core-american-history",
+          "name": "American History",
+          "creditsRequired": 6,
+          "alternative": "Any 6 SCH from American History Core courses (see advisor)"
+        },
+        {
+          "id": "core-government",
+          "name": "Government/Political Science",
+          "creditsRequired": 6,
+          "alternative": "Any 6 SCH from Government/Political Science Core courses (see advisor)"
+        },
+        {
+          "id": "core-social-behavioral",
+          "name": "Social and Behavioral Sciences",
+          "creditsRequired": 3,
+          "alternative": "Any 3 SCH from Social and Behavioral Sciences Core courses (see advisor)"
+        },
+        {
+          "id": "core-component-area",
+          "name": "Component Area Option",
+          "creditsRequired": 6,
+          "alternative": "Any 6 SCH from Component Area Option Core courses (see advisor)",
+          "allocationNote": "5 SCH of calculus + PHYS2125 (1 SCH) fill this component on the recommended path."
+        }
+      ],
+      "items": [
+        {
+          "kind": "bucket",
+          "id": "core-lpc-slot",
+          "title": "Language, Philosophy and Culture Core",
+          "credits": 3,
+          "componentId": "core-lpc",
+          "choiceLabel": "Choose any Language, Philosophy and Culture Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-creative-arts-slot",
+          "title": "Creative Arts Core",
+          "credits": 3,
+          "componentId": "core-creative-arts",
+          "choiceLabel": "Choose any Creative Arts Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-american-history-slot-1",
+          "title": "American History Core",
+          "credits": 3,
+          "componentId": "core-american-history",
+          "choiceLabel": "Choose any American History Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-american-history-slot-2",
+          "title": "American History Core",
+          "credits": 3,
+          "componentId": "core-american-history",
+          "choiceLabel": "Choose any American History Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-government-slot-1",
+          "title": "Government/Political Science Core",
+          "credits": 3,
+          "componentId": "core-government",
+          "choiceLabel": "Choose any Government/Political Science Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-government-slot-2",
+          "title": "Government/Political Science Core",
+          "credits": 3,
+          "componentId": "core-government",
+          "choiceLabel": "Choose any Government/Political Science Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-social-behavioral-slot",
+          "title": "Social and Behavioral Sciences Core",
+          "credits": 3,
+          "componentId": "core-social-behavioral",
+          "choiceLabel": "Choose any Social and Behavioral Sciences Core course"
+        }
+      ],
+      "satisfiedByMajorCourses": [
+        {
+          "course": "RHET1302",
+          "componentId": "core-communication",
+          "credits": 3
+        },
+        {
+          "course": "ECS2390",
+          "componentId": "core-communication",
+          "credits": 3
+        },
+        {
+          "course": "PHYS2325",
+          "componentId": "core-life-physical",
+          "credits": 3
+        },
+        {
+          "course": "PHYS2326",
+          "componentId": "core-life-physical",
+          "credits": 3
+        },
+        {
+          "course": "PHYS2125",
+          "componentId": "core-component-area",
+          "credits": 1
+        },
+        {
+          "choiceSequence": true,
+          "componentId": "core-mathematics",
+          "credits": 3
+        },
+        {
+          "choiceSequence": true,
+          "componentId": "core-component-area",
+          "credits": 5
+        }
+      ]
+    },
+    {
+      "id": "major-preparatory",
+      "name": "Major Preparatory Courses",
+      "kind": "major",
+      "creditsRequired": 21,
+      "creditsBasis": "beyondCore",
+      "items": [
+        {
+          "kind": "course",
+          "course": "CHEM1311",
+          "title": "General Chemistry I",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CHEM1111",
+          "title": "General Chemistry Laboratory I",
+          "credits": 1
+        },
+        {
+          "kind": "course",
+          "course": "CHEM1312",
+          "title": "General Chemistry II",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CHEM2324",
+          "title": "Introductory Organic Chemistry for Engineers",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BIOL2311",
+          "title": "Introduction to Modern Biology I",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BIOL2111",
+          "title": "Introduction to Modern Biology Workshop I",
+          "credits": 1
+        },
+        {
+          "kind": "course",
+          "course": "BIOL2281",
+          "title": "Introductory Biology Laboratory",
+          "credits": 2
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2125",
+          "title": "Physics Laboratory I",
+          "credits": 1,
+          "coreOverlapCredits": 1,
+          "coreComponentId": "core-component-area",
+          "corequisiteOf": "PHYS2325"
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2126",
+          "title": "Physics Laboratory II",
+          "credits": 1,
+          "corequisiteOf": "PHYS2326"
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2325",
+          "title": "Mechanics",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-life-physical"
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2326",
+          "title": "Electromagnetism and Waves",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-life-physical"
+        },
+        {
+          "kind": "course",
+          "course": "RHET1302",
+          "title": "Rhetoric",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-communication"
+        },
+        {
+          "kind": "choiceSequence",
+          "id": "calculus-sequence",
+          "title": "MATH sequence",
+          "credits": 8,
+          "coreOverlapCredits": 8,
+          "options": [
+            [
+              "MATH2417",
+              "MATH2419"
+            ],
+            [
+              "MATH2413",
+              "MATH2414",
+              "MATH2415"
+            ]
+          ],
+          "optionTitles": {
+            "MATH2413": "Differential Calculus",
+            "MATH2414": "Integral Calculus",
+            "MATH2415": "Calculus of Several Variables",
+            "MATH2417": "Calculus I",
+            "MATH2419": "Calculus II"
+          },
+          "optionCredits": {
+            "MATH2413": 4,
+            "MATH2414": 4,
+            "MATH2415": 4,
+            "MATH2417": 4,
+            "MATH2419": 4
+          },
+          "note": "Catalog MATH Sequence I (MATH 2417, MATH 2419, MATH 2420) is the encoded default: 3 SCH counts as Mathematics Core, 5 SCH as Component Area Option (catalog footnote 2). Sequence II (MATH 2413, MATH 2414, MATH 2415, MATH 2420) adds 4 SCH here (preparatory 25 SCH beyond Core) and reduces Technical Electives from 12 to 8 SCH; degree total unchanged. MATH 2420, common to both sequences, is a separate preparatory item."
+        },
+        {
+          "kind": "course",
+          "course": "MATH2420",
+          "title": "Differential Equations with Applications",
+          "credits": 4
+        }
+      ]
+    },
+    {
+      "id": "major-engineering",
+      "name": "Major Engineering Courses",
+      "kind": "major",
+      "creditsRequired": 10,
+      "creditsBasis": "beyondCore",
+      "items": [
+        {
+          "kind": "course",
+          "course": "ECS1100",
+          "title": "Introduction to Engineering and Computer Science",
+          "credits": 1
+        },
+        {
+          "kind": "course",
+          "course": "ECS2390",
+          "title": "Professional and Technical Communication",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-communication"
+        },
+        {
+          "kind": "course",
+          "course": "ENGR2300",
+          "title": "Linear Algebra for Engineers",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BMEN3300",
+          "title": "Advanced Engineering Mathematics for Bioengineers",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BMEN3341",
+          "title": "Probability Theory and Statistics for Biomedical Engineers",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "major-core",
+      "name": "Major Core Courses",
+      "kind": "major",
+      "creditsRequired": 43,
+      "creditsBasis": "beyondCore",
+      "items": [
+        {
+          "kind": "course",
+          "course": "BMEN1100",
+          "title": "Introduction to Bioengineering I",
+          "credits": 1,
+          "note": "Transfer students with sufficient background may petition to substitute upper-division major SCH."
+        },
+        {
+          "kind": "course",
+          "course": "BMEN1208",
+          "title": "Introduction to Bioengineering II",
+          "credits": 2,
+          "note": "Transfer students with sufficient background may petition to substitute upper-division major SCH."
+        },
+        {
+          "kind": "course",
+          "course": "BMEN1300",
+          "title": "Introduction to Biomedical Engineering Computing",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BMEN2320",
+          "title": "Statics",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BMEN3200",
+          "title": "Biomedical Engineering Fundamentals and Design",
+          "credits": 2
+        },
+        {
+          "kind": "course",
+          "course": "BMEN3220",
+          "title": "Electrical and Electronic Circuits in Biomedical Engineering Lab",
+          "credits": 2
+        },
+        {
+          "kind": "course",
+          "course": "BMEN3302",
+          "title": "Bioengineering Signals and Systems",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BMEN3320",
+          "title": "Electrical and Electronic Circuits in Biomedical Engineering",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BMEN3331",
+          "title": "Cell and Molecular Engineering",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BMEN3332",
+          "title": "Quantitative Physiology for Engineers",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BMEN3315",
+          "title": "Thermodynamics and Physical Chemistry in Biomedical Engineering",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BMEN3399",
+          "title": "Introductory Biomechanics",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BMEN4310",
+          "title": "Feedback Systems in Biomedical Engineering",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BMEN4360",
+          "title": "Biomaterials and Medical Devices",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BMEN4388",
+          "title": "Senior Design Project I",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "BMEN4389",
+          "title": "Senior Design Project II",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "technical-electives",
+      "name": "Technical Electives",
+      "kind": "major",
+      "creditsRequired": 12,
+      "items": [
+        {
+          "kind": "bucket",
+          "id": "tech-elective-slot-1",
+          "title": "Technical Elective",
+          "credits": 3,
+          "choiceLabel": "Choose any other BMEN 3000-level or higher class or any other upper-division engineering course with approval from the department"
+        },
+        {
+          "kind": "bucket",
+          "id": "tech-elective-slot-2",
+          "title": "Technical Elective",
+          "credits": 3,
+          "choiceLabel": "Choose any other BMEN 3000-level or higher class or any other upper-division engineering course with approval from the department"
+        },
+        {
+          "kind": "bucket",
+          "id": "tech-elective-slot-3",
+          "title": "Technical Elective",
+          "credits": 3,
+          "choiceLabel": "Choose any other BMEN 3000-level or higher class or any other upper-division engineering course with approval from the department"
+        },
+        {
+          "kind": "bucket",
+          "id": "tech-elective-slot-4",
+          "title": "Technical Elective",
+          "credits": 3,
+          "choiceLabel": "Choose any other BMEN 3000-level or higher class or any other upper-division engineering course with approval from the department"
+        }
+      ],
+      "rule": "8-12 SCH depending on MATH sequence (12 SCH with Sequence I, the encoded default; 8 SCH with Sequence II): any other BMEN 3000-level or higher class or any other upper-division engineering course with approval from the department. Students must document 8-12 SCH of engineering content; limited to 2 SCH of internship credit toward prescribed electives."
+    }
+  ]
+}
