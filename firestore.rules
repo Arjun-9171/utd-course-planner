@@ -1,0 +1,19 @@
+rules_version = '2';
+// UTD Course Planner — apply in Firebase console (Firestore -> Rules)
+// or deploy with the Firebase CLI. Student data is own-account only;
+// catalog reference data is public-read, admin-write only.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /catalogs/{year}/{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /courses/{courseId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
