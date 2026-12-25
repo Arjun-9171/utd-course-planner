@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 1,
+  "programId": "ba-engineering",
+  "degree": "BA",
+  "major": "Engineering",
+  "school": "Erik Jonsson School of Engineering and Computer Science",
+  "catalogYear": 2026,
+  "totalCredits": 120,
+  "verified": true,
+  "verifiedDate": "2026-12-25",
+  "sourceUrl": "https://catalog.utdallas.edu/2026/undergraduate/programs/ecs/engineering",
+  "verification": {
+    "method": "Human-verified against the official 2026 catalog program page; group credits reconciled arithmetically to the 120 SCH degree total. Program is new in the 2026 catalog: absent from the 2025 undergraduate programs list (ECS and, where relevant, EPPS sections checked 2026-12-25), so no 2025 file was created.",
+    "notes": [
+      "New in 2026: the 2025 ECS list has no Bachelor of Arts at all (BS programs only); BA in Engineering (120 SCH) first appears in the 2026 ECS list.",
+      "Structure: Core 42 + Major 78 (Preparatory 14 beyond Core + Major Core 27 + Depth Field 18 + Breadth Field 19) = 120. There is no separate free-elective group; Breadth includes 10 SCH of electives.",
+      "Flexible/concentration structure encoded as choice buckets with the catalog option lists; constraints the schema cannot enforce are in group rules/notes: Depth thematic 9 SCH must share a common theme (e.g. certificate, minor, foreign language); Breadth 9 SCH must come from at least three different schools outside ECS; Major Core 16 SCH must be ECS courses at 2000 level or higher; project courses have repeatability limits (RIDE ECS 1192/2192/3292/4392 repeatable twice).",
+      "Depth Field: the page lists only a Business Focus (Business Breadth 9 SCH from the named list + Thematic Focus 9 SCH). No alternative depth fields are shown on the page; confirm with advisor whether other depth fields exist.",
+      "Credit-value variance flagged: Design/Experimental Methods is headed 2 SCH but listed options carry 1-3 SCH (BMEN 3200 = 2, MECH 3105 = 1, CS 3354/EE 2310/MECH 3305 = 3); CS Programming is headed 3 SCH but CS 1436 is 4 SCH; Additional Math/Science is a 9 SCH minimum (ENGR 3341 + Math 3 + Science 3) but MATH 2420 is 4 SCH and the listed science pairs include 1 SCH labs (CHEM 1111, BIOL 2111). Encoded at the headed SCH so groups reconcile to 120; extra SCH from 4-credit choices presumably displaces elective SCH - advisor confirmation needed.",
+      "Preparatory 'Choose 4 SCH' intro list mixes 1 and 2 SCH courses; encoded as two 2 SCH buckets - students may need a different combination (e.g. 1+1+2) totalling 4 SCH.",
+      "Calculus split: 3 SCH Mathematics Core + 5 SCH Component Area Option (footnote 2); PHYS 2125 (1 SCH) also Component Area Option (footnote 3). No Government course is recommended, so both Government slots are open buckets.",
+      "The page states no minimum-grade rule and no upper-division minimum; rules fields are null rather than assumed. Some major core courses may require additional prerequisites (catalog note).",
+      "Course term availability is assumed, not guaranteed; confirm requirements with your advisor."
+    ]
+  },
+  "rules": {
+    "upperDivisionMinCredits": null,
+    "majorMinGrade": null,
+    "majorMinGradeNote": "Not stated on the program page; university policy applies.",
+    "residencyNote": "Not stated on the program page; university policy applies."
+  },
+  "groups": [
+    {
+      "id": "core",
+      "name": "Core Curriculum",
+      "kind": "core",
+      "creditsRequired": 42,
+      "components": [
+        {
+          "id": "core-communication",
+          "name": "Communication",
+          "creditsRequired": 6,
+          "recommended": [
+            "RHET1302",
+            "ECS2390"
+          ],
+          "alternative": "Any 6 SCH from Communication Core courses (see advisor)"
+        },
+        {
+          "id": "core-mathematics",
+          "name": "Mathematics",
+          "creditsRequired": 3,
+          "recommendedChoice": [
+            [
+              "MATH2413"
+            ],
+            [
+              "MATH2417"
+            ]
+          ],
+          "alternative": "Any 3 SCH from Mathematics Core courses (see advisor)"
+        },
+        {
+          "id": "core-life-physical",
+          "name": "Life and Physical Sciences",
+          "creditsRequired": 6,
+          "recommended": [
+            "PHYS2325",
+            "PHYS2326"
+          ],
+          "alternative": "Any 6 SCH from Life and Physical Sciences Core courses (see advisor)"
+        },
+        {
+          "id": "core-lpc",
+          "name": "Language, Philosophy and Culture",
+          "creditsRequired": 3,
+          "alternative": "Any 3 SCH from Language, Philosophy and Culture Core courses (see advisor)"
+        },
+        {
+          "id": "core-creative-arts",
+          "name": "Creative Arts",
+          "creditsRequired": 3,
+          "alternative": "Any 3 SCH from Creative Arts Core courses (see advisor)"
+        },
+        {
+          "id": "core-american-history",
+          "name": "American History",
+          "creditsRequired": 6,
+          "alternative": "Any 6 SCH from American History Core courses (see advisor)"
+        },
+        {
+          "id": "core-government",
+          "name": "Government/Political Science",
+          "creditsRequired": 6,
+          "alternative": "Any 6 SCH from Government/Political Science Core courses (see advisor)"
+        },
+        {
+          "id": "core-social-behavioral",
+          "name": "Social and Behavioral Sciences",
+          "creditsRequired": 3,
+          "alternative": "Any 3 SCH from Social and Behavioral Sciences Core courses (see advisor)"
+        },
+        {
+          "id": "core-component-area",
+          "name": "Component Area Option",
+          "creditsRequired": 6,
+          "alternative": "Any 6 SCH from Component Area Option Core courses (see advisor)",
+          "allocationNote": "5 SCH of calculus + PHYS2125 (1 SCH) fill this component on the recommended path."
+        }
+      ],
+      "items": [
+        {
+          "kind": "bucket",
+          "id": "core-lpc-slot",
+          "title": "Language, Philosophy and Culture Core",
+          "credits": 3,
+          "choiceLabel": "Choose any Language, Philosophy and Culture Core course",
+          "componentId": "core-lpc"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-creative-arts-slot",
+          "title": "Creative Arts Core",
+          "credits": 3,
+          "choiceLabel": "Choose any Creative Arts Core course",
+          "componentId": "core-creative-arts"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-american-history-slot-1",
+          "title": "American History Core",
+          "credits": 3,
+          "choiceLabel": "Choose any American History Core course",
+          "componentId": "core-american-history"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-american-history-slot-2",
+          "title": "American History Core",
+          "credits": 3,
+          "choiceLabel": "Choose any American History Core course",
+          "componentId": "core-american-history"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-government-slot-1",
+          "title": "Government/Political Science Core",
+          "credits": 3,
+          "choiceLabel": "Choose any Government/Political Science Core course",
+          "componentId": "core-government"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-government-slot-2",
+          "title": "Government/Political Science Core",
+          "credits": 3,
+          "choiceLabel": "Choose any Government/Political Science Core course",
+          "componentId": "core-government"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-social-behavioral-slot",
+          "title": "Social and Behavioral Sciences Core",
+          "credits": 3,
+          "choiceLabel": "Choose any Social and Behavioral Sciences Core course",
+          "componentId": "core-social-behavioral"
+        }
+      ],
+      "satisfiedByMajorCourses": [
+        {
+          "course": "RHET1302",
+          "componentId": "core-communication",
+          "credits": 3
+        },
+        {
+          "course": "ECS2390",
+          "componentId": "core-communication",
+          "credits": 3
+        },
+        {
+          "course": "PHYS2325",
+          "componentId": "core-life-physical",
+          "credits": 3
+        },
+        {
+          "course": "PHYS2326",
+          "componentId": "core-life-physical",
+          "credits": 3
+        },
+        {
+          "course": "PHYS2125",
+          "componentId": "core-component-area",
+          "credits": 1
+        },
+        {
+          "choiceSequence": true,
+          "componentId": "core-mathematics",
+          "credits": 3
+        },
+        {
+          "choiceSequence": true,
+          "componentId": "core-component-area",
+          "credits": 5
+        }
+      ]
+    },
+    {
+      "id": "major-preparatory",
+      "name": "Major Preparatory Courses",
+      "kind": "major",
+      "creditsRequired": 14,
+      "creditsBasis": "beyondCore",
+      "items": [
+        {
+          "kind": "course",
+          "course": "ECS2390",
+          "title": "Professional and Technical Communication",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-communication"
+        },
+        {
+          "kind": "choiceSequence",
+          "id": "calculus-sequence",
+          "title": "Calculus sequence",
+          "credits": 8,
+          "coreOverlapCredits": 8,
+          "options": [
+            [
+              "MATH2413",
+              "MATH2414"
+            ],
+            [
+              "MATH2417",
+              "MATH2419"
+            ]
+          ],
+          "optionTitles": {
+            "MATH2413": "Differential Calculus",
+            "MATH2414": "Integral Calculus",
+            "MATH2417": "Calculus I",
+            "MATH2419": "Calculus II"
+          },
+          "optionCredits": {
+            "MATH2413": 4,
+            "MATH2414": 4,
+            "MATH2417": 4,
+            "MATH2419": 4
+          },
+          "note": "3 SCH counts as Mathematics Core, 5 SCH as Component Area Option."
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2325",
+          "title": "Mechanics",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-life-physical"
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2125",
+          "title": "Physics Laboratory I",
+          "credits": 1,
+          "coreOverlapCredits": 1,
+          "coreComponentId": "core-component-area",
+          "corequisiteOf": "PHYS2325"
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2326",
+          "title": "Electromagnetism and Waves",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-life-physical"
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2126",
+          "title": "Physics Laboratory II",
+          "credits": 1,
+          "corequisiteOf": "PHYS2326"
+        },
+        {
+          "kind": "course",
+          "course": "RHET1302",
+          "title": "College Writing II",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-communication"
+        },
+        {
+          "kind": "bucket",
+          "id": "intro-choice-slot-1",
+          "title": "Introductory Engineering/CS Course",
+          "credits": 2,
+          "choiceLabel": "Choose 4 SCH total from the introductory list (1-2 SCH courses; combine to total 4 SCH)",
+          "options": [
+            "ECS1100",
+            "ECS1210",
+            "BMEN1100",
+            "CS1200",
+            "EE1100",
+            "MECH1100",
+            "ECS1220",
+            "BMEN1208",
+            "EE1202",
+            "MECH1208"
+          ]
+        },
+        {
+          "kind": "bucket",
+          "id": "intro-choice-slot-2",
+          "title": "Introductory Engineering/CS Course",
+          "credits": 2,
+          "choiceLabel": "Choose 4 SCH total from the introductory list (1-2 SCH courses; combine to total 4 SCH)",
+          "options": [
+            "ECS1100",
+            "ECS1210",
+            "BMEN1100",
+            "CS1200",
+            "EE1100",
+            "MECH1100",
+            "ECS1220",
+            "BMEN1208",
+            "EE1202",
+            "MECH1208"
+          ]
+        },
+        {
+          "kind": "course",
+          "course": "ENGR3341",
+          "title": "Probability Theory and Statistics",
+          "credits": 3
+        },
+        {
+          "kind": "bucket",
+          "id": "additional-math-slot",
+          "title": "Additional Math",
+          "credits": 3,
+          "choiceLabel": "Choose 3 SCH: ENGR 2300, MATH 2420 (4 SCH), or ENGR 3300",
+          "options": [
+            "ENGR2300",
+            "MATH2420",
+            "ENGR3300"
+          ]
+        },
+        {
+          "kind": "bucket",
+          "id": "additional-science-slot",
+          "title": "Additional Science",
+          "credits": 3,
+          "choiceLabel": "Choose 3 SCH: CHEM 1311 (+ CHEM 1111 lab) or BIOL 2311 (+ BIOL 2111 workshop)",
+          "options": [
+            "CHEM1311",
+            "BIOL2311"
+          ]
+        }
+      ],
+      "rule": "Additional Math/Science is a 9 SCH minimum: ENGR 3341 (3) + Math (3) + Science (3); listed labs/4-credit variants may add SCH beyond the minimum."
+    },
+    {
+      "id": "major-core",
+      "name": "Major Core Courses",
+      "kind": "major",
+      "creditsRequired": 27,
+      "items": [
+        {
+          "kind": "bucket",
+          "id": "design-methods-slot",
+          "title": "Design/Experimental Methods",
+          "credits": 2,
+          "choiceLabel": "Choose Design/Experimental Methods course(s) totalling 2 SCH (options carry 1-3 SCH)",
+          "options": [
+            "BMEN3200",
+            "CS3354",
+            "EE2310",
+            "MECH3305",
+            "MECH3105"
+          ]
+        },
+        {
+          "kind": "bucket",
+          "id": "cs-programming-slot",
+          "title": "CS Programming",
+          "credits": 3,
+          "choiceLabel": "Choose a CS Programming course (CS 1436 is 4 SCH)",
+          "options": [
+            "BMEN1300",
+            "CS1436",
+            "CS1325"
+          ]
+        },
+        {
+          "kind": "bucket",
+          "id": "project-experience-slot-1",
+          "title": "Project Experience (RIDE/EPICS/ENTP)",
+          "credits": 3,
+          "choiceLabel": "Select Project Experience courses totalling 6 SCH (RIDE courses repeatable twice)",
+          "options": [
+            "ECS1192",
+            "ECS2192",
+            "ECS3292",
+            "ECS4392",
+            "EPCS2200",
+            "EPCS3200",
+            "ENTP3301",
+            "ENTP3320",
+            "ENTP4350",
+            "ENTP4360"
+          ]
+        },
+        {
+          "kind": "bucket",
+          "id": "project-experience-slot-2",
+          "title": "Project Experience (RIDE/EPICS/ENTP)",
+          "credits": 3,
+          "choiceLabel": "Select Project Experience courses totalling 6 SCH (RIDE courses repeatable twice)",
+          "options": [
+            "ECS1192",
+            "ECS2192",
+            "ECS3292",
+            "ECS4392",
+            "EPCS2200",
+            "EPCS3200",
+            "ENTP3301",
+            "ENTP3320",
+            "ENTP4350",
+            "ENTP4360"
+          ]
+        },
+        {
+          "kind": "bucket",
+          "id": "ecs-2000-slot-1",
+          "title": "ECS Course (2000 level or higher)",
+          "credits": 3,
+          "choiceLabel": "Select any ECS course at 2000 level or higher (16 SCH total)"
+        },
+        {
+          "kind": "bucket",
+          "id": "ecs-2000-slot-2",
+          "title": "ECS Course (2000 level or higher)",
+          "credits": 3,
+          "choiceLabel": "Select any ECS course at 2000 level or higher (16 SCH total)"
+        },
+        {
+          "kind": "bucket",
+          "id": "ecs-2000-slot-3",
+          "title": "ECS Course (2000 level or higher)",
+          "credits": 3,
+          "choiceLabel": "Select any ECS course at 2000 level or higher (16 SCH total)"
+        },
+        {
+          "kind": "bucket",
+          "id": "ecs-2000-slot-4",
+          "title": "ECS Course (2000 level or higher)",
+          "credits": 3,
+          "choiceLabel": "Select any ECS course at 2000 level or higher (16 SCH total)"
+        },
+        {
+          "kind": "bucket",
+          "id": "ecs-2000-slot-5",
+          "title": "ECS Course (2000 level or higher)",
+          "credits": 3,
+          "choiceLabel": "Select any ECS course at 2000 level or higher (16 SCH total)"
+        },
+        {
+          "kind": "bucket",
+          "id": "ecs-2000-slot-6",
+          "title": "ECS Course (2000 level or higher)",
+          "credits": 1,
+          "choiceLabel": "Select any ECS course at 2000 level or higher (16 SCH total)"
+        }
+      ],
+      "rule": "Design/Experimental Methods 2 + CS Programming 3 + Project Experience 6 + any 16 SCH from ECS at 2000 level or higher = 27. Some courses may require additional prerequisites."
+    },
+    {
+      "id": "depth-field",
+      "name": "Depth Field Requirement",
+      "kind": "major",
+      "creditsRequired": 18,
+      "items": [
+        {
+          "kind": "bucket",
+          "id": "business-breadth-slot-1",
+          "title": "Business Breadth",
+          "credits": 3,
+          "choiceLabel": "Choose a Business Breadth course (9 SCH total)",
+          "options": [
+            "BA3300",
+            "BLAW4301",
+            "BLAW4305",
+            "BPS4307",
+            "ENGY3300",
+            "ENGY3301",
+            "FIN3300",
+            "MKT3300",
+            "OBHR3310",
+            "OBHR3311",
+            "OPRE3310",
+            "OPRE3330"
+          ]
+        },
+        {
+          "kind": "bucket",
+          "id": "business-breadth-slot-2",
+          "title": "Business Breadth",
+          "credits": 3,
+          "choiceLabel": "Choose a Business Breadth course (9 SCH total)",
+          "options": [
+            "BA3300",
+            "BLAW4301",
+            "BLAW4305",
+            "BPS4307",
+            "ENGY3300",
+            "ENGY3301",
+            "FIN3300",
+            "MKT3300",
+            "OBHR3310",
+            "OBHR3311",
+            "OPRE3310",
+            "OPRE3330"
+          ]
+        },
+        {
+          "kind": "bucket",
+          "id": "business-breadth-slot-3",
+          "title": "Business Breadth",
+          "credits": 3,
+          "choiceLabel": "Choose a Business Breadth course (9 SCH total)",
+          "options": [
+            "BA3300",
+            "BLAW4301",
+            "BLAW4305",
+            "BPS4307",
+            "ENGY3300",
+            "ENGY3301",
+            "FIN3300",
+            "MKT3300",
+            "OBHR3310",
+            "OBHR3311",
+            "OPRE3310",
+            "OPRE3330"
+          ]
+        },
+        {
+          "kind": "bucket",
+          "id": "thematic-focus-slot-1",
+          "title": "Thematic Focus",
+          "credits": 3,
+          "choiceLabel": "Select 9 SCH with a common theme (e.g. certificate, minor, foreign language)"
+        },
+        {
+          "kind": "bucket",
+          "id": "thematic-focus-slot-2",
+          "title": "Thematic Focus",
+          "credits": 3,
+          "choiceLabel": "Select 9 SCH with a common theme (e.g. certificate, minor, foreign language)"
+        },
+        {
+          "kind": "bucket",
+          "id": "thematic-focus-slot-3",
+          "title": "Thematic Focus",
+          "credits": 3,
+          "choiceLabel": "Select 9 SCH with a common theme (e.g. certificate, minor, foreign language)"
+        }
+      ],
+      "rule": "Business Focus as listed: Business Breadth 9 SCH from the named list + Thematic Focus 9 SCH with a common theme. No other depth fields are shown on the page."
+    },
+    {
+      "id": "breadth-field",
+      "name": "Breadth Field Requirement",
+      "kind": "major",
+      "creditsRequired": 19,
+      "items": [
+        {
+          "kind": "bucket",
+          "id": "breadth-outside-ecs-slot-1",
+          "title": "Breadth Outside ECS",
+          "credits": 3,
+          "choiceLabel": "Select 9 SCH from at least three different schools outside ECS"
+        },
+        {
+          "kind": "bucket",
+          "id": "breadth-outside-ecs-slot-2",
+          "title": "Breadth Outside ECS",
+          "credits": 3,
+          "choiceLabel": "Select 9 SCH from at least three different schools outside ECS"
+        },
+        {
+          "kind": "bucket",
+          "id": "breadth-outside-ecs-slot-3",
+          "title": "Breadth Outside ECS",
+          "credits": 3,
+          "choiceLabel": "Select 9 SCH from at least three different schools outside ECS"
+        },
+        {
+          "kind": "bucket",
+          "id": "breadth-elective-slot-1",
+          "title": "Elective",
+          "credits": 3,
+          "choiceLabel": "Select elective courses (10 SCH total)"
+        },
+        {
+          "kind": "bucket",
+          "id": "breadth-elective-slot-2",
+          "title": "Elective",
+          "credits": 3,
+          "choiceLabel": "Select elective courses (10 SCH total)"
+        },
+        {
+          "kind": "bucket",
+          "id": "breadth-elective-slot-3",
+          "title": "Elective",
+          "credits": 3,
+          "choiceLabel": "Select elective courses (10 SCH total)"
+        },
+        {
+          "kind": "bucket",
+          "id": "breadth-elective-slot-4",
+          "title": "Elective",
+          "credits": 1,
+          "choiceLabel": "Select elective courses (10 SCH total)"
+        }
+      ],
+      "rule": "9 SCH from at least three different schools outside ECS + 10 SCH of elective courses = 19."
+    }
+  ]
+}
