@@ -387,7 +387,7 @@ def comet_help():
                 sem_courses.append(cid)
                 # assume passing if grade in payload
                 grade = row.get("grade")
-                if grade and grade.upper() in {"A+","A","A-","B+","B","B-","C+","C","C-","T"}:
+                if grade and grade.upper() in {"A+","A","A-","B+","B","B-","C+","C","CR","T"}:  # C or better (C- does not satisfy prerequisites)
                     passed.add(cid)
 
             # Credit load suggestion
