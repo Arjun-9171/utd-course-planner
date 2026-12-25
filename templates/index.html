@@ -62,10 +62,19 @@
                                 <div class="mb-3">
                                 <label class="form-label fw-semibold text-secondary">Major</label>
                                 <select id="majorSelect" class="form-select form-select-lg">
+                                    {% set seen = namespace(ids=[]) %}
+                                    {% for prog in requirements_programs | default([]) %}
+                                        {% if prog.programId not in seen.ids %}
+                                            {% set seen.ids = seen.ids + [prog.programId] %}
+                                    <option value="{{ prog.programId }}">{{ prog.major }} ({{ prog.degree }})</option>
+                                        {% endif %}
+                                    {% endfor %}
+                                    {% if not requirements_programs %}
                                     <option value="bs-computer-science">Computer Science (BS)</option>
-                                    <option value="" disabled>Other majors — not yet verified (coming school by school)</option>
+                                    {% endif %}
+                                    <option value="" disabled>Other schools — not yet verified (coming school by school)</option>
                                 </select>
-                                <div class="form-text" id="majorHelp">Only Computer Science is available so far. Confirm requirements with your advisor.</div>
+                                <div class="form-text" id="majorHelp">Verified ECS majors are available; other schools coming school by school. Confirm requirements with your advisor.</div>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label fw-semibold text-secondary">Start Term</label>
@@ -316,6 +325,7 @@
     <script>
         window.courseMaps = {{ maps | tojson | safe }};
         window.requirementsVerified = {{ requirements_verified | default({}) | tojson | safe }};
+        window.requirementsPrograms = {{ requirements_programs | default([]) | tojson | safe }};
     </script>
     <script src="/static/gpa.js"></script>
     <script src="/static/terms.js"></script>
