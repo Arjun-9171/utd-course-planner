@@ -855,21 +855,44 @@ function expectedGraduationLabel(termCount) {
     if (!termCount) return '';
     return termLabelForIndex(termCount - 1);
 }
+function selectedMajorId() {
+    const el = document.getElementById('majorSelect');
+    return el && el.value ? el.value : 'bs-computer-science';
+}
+function selectedMajorLabel() {
+    const el = document.getElementById('majorSelect');
+    const opt = el && el.options[el.selectedIndex];
+    return opt ? opt.textContent.trim() : 'Computer Science (BS)';
+}
 function refreshCatalogNote() {
     if (!catalogNote || !window.UTDTerms) return;
     const info = window.UTDTerms.catalogForStartTerm(currentStartTerm());
     const verifiedMap = window.requirementsVerified || {};
-    const isVerified = !info.provisional && verifiedMap[String(info.catalogYear)] === true;
+    const majorId = selectedMajorId();
+    const byYear = verifiedMap[majorId] || {};
+    const hasData = Object.prototype.hasOwnProperty.call(byYear, String(info.catalogYear));
+    const isVerified = !info.provisional && byYear[String(info.catalogYear)] === true;
+    // Disable majors with no requirements data for this catalog year
+    // (e.g. programs introduced in the 2026 catalog for 2025 starters).
+    if (majorSelect) {
+        Array.from(majorSelect.options).forEach(opt => {
+            if (!opt.value) return;
+            const years = verifiedMap[opt.value] || {};
+            opt.disabled = !Object.prototype.hasOwnProperty.call(years, String(info.catalogYear));
+        });
+    }
     catalogNote.textContent = 'Catalog: ' + info.label + '. ' +
-        (isVerified
-            ? 'CS requirements verified against the official ' + info.catalogYear + ' catalog. '
-            : 'Major requirements are unverified for this start term. ') +
+        (!hasData
+            ? selectedMajorLabel() + ' is not in the ' + info.catalogYear + ' catalog data — pick a later start term or another major. '
+            : isVerified
+            ? selectedMajorLabel() + ' requirements verified against the official ' + info.catalogYear + ' catalog. '
+            : selectedMajorLabel() + ' requirements are unverified/provisional for this start term. ') +
         'Confirm with your advisor. Course term availability is assumed, not guaranteed.';
     const majorHelp = document.getElementById('majorHelp');
     if (majorHelp) {
         majorHelp.textContent = isVerified
-            ? 'Computer Science requirements verified for the ' + info.catalogYear + ' catalog. Other majors coming school by school. Confirm with your advisor.'
-            : 'Only Computer Science is available so far, and requirements are unverified/provisional for this start term. Confirm with your advisor.';
+            ? selectedMajorLabel() + ' requirements verified for the ' + info.catalogYear + ' catalog. Other schools coming school by school. Confirm with your advisor.'
+            : 'Verified ECS majors are available for their catalog years; other schools coming school by school. Confirm with your advisor.';
     }
     if (mapSelect && mapSelect.value !== info.mapKey) {
         mapSelect.value = info.mapKey;
@@ -879,7 +902,7 @@ function refreshCatalogNote() {
 }
 if (startTermSelect) startTermSelect.addEventListener('change', () => { refreshCatalogNote(); scheduleAutosave(); });
 if (summerSwitch) summerSwitch.addEventListener('change', () => { scheduleAutosave(); });
-if (majorSelect) majorSelect.addEventListener('change', () => { scheduleAutosave(); });
+if (majorSelect) majorSelect.addEventListener('change', () => { refreshCatalogNote(); scheduleAutosave(); });
 refreshCatalogNote();
 
 // ------------------ Firebase plan save / load ------------------
