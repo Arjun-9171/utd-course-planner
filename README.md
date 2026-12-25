@@ -133,3 +133,38 @@ The scheduler builds roadmap sequences by modeling courses as a **Directed Acycl
    * If a boundary is reached, remaining ready courses are deferred to subsequent terms.
    * Once scheduled, course prerequisites are cleared for neighboring courses, decrementing their in-degree values.
 4. **Error Detection**: Detects deadlocks and prerequisite loops, notifying the student if their selected constraints or boundaries make the degree path impossible.
+
+
+---
+
+## GPA, start term, and saving your plan (Dec 2026)
+
+- **GPA** follows the UT Dallas Undergraduate Catalog exactly: A+/A 4.000, A- 3.670,
+  B+ 3.330, B 3.000, B- 2.670, C+ 2.330, C 2.000, C- 1.670, D+ 1.330, D 1.000,
+  D- 0.670, F 0.000; credit-weighted; only UTD grades count; CR/NC/I/W/AU and
+  transfer credit are excluded; rounded to three decimals; first repeat substitutes
+  for the original, a second repeat means both repeats count. Logic: `static/gpa.js`,
+  tests: `node --test tests/gpa.test.mjs`. C- counts in GPA but does not satisfy
+  C-or-better major/prerequisite rules.
+- **Start term** (Fall 2025–Fall 2027) sets the governing catalog: Fall 2025–Summer 2026
+  → 2025 catalog, Fall 2026–Summer 2027 → 2026 catalog, Fall 2027 → 2027 catalog
+  (not yet published, so Fall 2027 plans provisionally on 2026 and is labelled as such).
+  Terms are labelled by calendar term; summer terms are opt-in. Logic: `static/terms.js`,
+  tests: `node --test tests/terms.test.mjs`.
+- **Majors:** only Computer Science is available so far and its map is **unverified**
+  against the catalog. Other majors will be added school by school after verification.
+  Always confirm degree requirements with your advisor.
+- **Saving:** signed-in students' plans autosave to Firestore
+  (`users/{uid}/plans/default`, inputs only; GPA is recomputed on load).
+  Bypass/local mode never writes to Firestore.
+
+### Firebase setup required
+
+1. Copy `.env.example` to `.env` and fill in your Firebase web config values
+   (`FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`,
+   `FIREBASE_STORAGE_BUCKET`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_APP_ID`,
+   `FIREBASE_MEASUREMENT_ID`). Never commit `.env` or `firebase-key.json`.
+2. Apply `firestore.rules` in the Firebase console (Firestore → Rules) or via the
+   Firebase CLI. Without these rules, plan save/load will fail.
+3. In Firebase Authentication, enable Email/Password and Google providers, and add
+   your hosting domain (and `localhost` for local dev) under Authorized domains.
