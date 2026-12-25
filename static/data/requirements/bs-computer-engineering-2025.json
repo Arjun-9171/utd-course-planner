@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 1,
+  "programId": "bs-computer-engineering",
+  "degree": "BS",
+  "major": "Computer Engineering",
+  "school": "Erik Jonsson School of Engineering and Computer Science",
+  "catalogYear": 2025,
+  "totalCredits": 126,
+  "verified": true,
+  "verifiedDate": "2026-12-25",
+  "sourceUrl": "https://catalog.utdallas.edu/2025/undergraduate/programs/ecs/computer-engineering",
+  "verification": {
+    "method": "Human-verified against the official catalog program page; group credits reconciled arithmetically to the 126 SCH degree total on that page.",
+    "notes": [
+      "Core components may be fulfilled by other approved courses; named courses are the catalog-recommended efficient path and also appear in Major Requirements (counted once toward 126). GOVT 2305/GOVT 2306 are Core-recommended only (not Major Requirements), so they are encoded as Core bucket defaults, not satisfied-by-major courses.",
+      "Calculus split: 3 SCH counts as Mathematics Core and 5 SCH as Component Area Option (catalog footnote 2); allocation is at sequence level. Six SCH of Physics count under Life and Physical Sciences Core and PHYS 2125 (1 SCH) as Component Area Option (footnote 3).",
+      "MATH sequence choice changes group sizes, not the total: Sequence II (encoded default) = preparatory 31 SCH beyond Core + 4 SCH Free Electives; Sequence I = preparatory 35 SCH + 0 SCH Free Electives. Major Requirements total 80 SCH on the default path (catalog range 80-84).",
+      "Guided electives list (26 courses) is encoded as bucket options; course titles as listed on the program page.",
+      "Course term availability is assumed, not guaranteed; confirm requirements with your advisor."
+    ]
+  },
+  "rules": {
+    "upperDivisionMinCredits": 45,
+    "majorMinGrade": "C-",
+    "majorMinGradeNote": "2025 catalog Academic Progress: C- or better in each Major Requirements course and in each prerequisite before taking it.",
+    "residencyNote": "Not stated on the program page; university policy applies."
+  },
+  "groups": [
+    {
+      "id": "core",
+      "name": "Core Curriculum",
+      "kind": "core",
+      "creditsRequired": 42,
+      "components": [
+        {
+          "id": "core-communication",
+          "name": "Communication",
+          "creditsRequired": 6,
+          "recommended": [
+            "RHET1302",
+            "ECS2390"
+          ],
+          "alternative": "Any 6 SCH from Communication Core courses (see advisor)"
+        },
+        {
+          "id": "core-mathematics",
+          "name": "Mathematics",
+          "creditsRequired": 3,
+          "recommended": [
+            "MATH2417"
+          ],
+          "alternative": "Any 3 SCH from Mathematics Core courses (see advisor)"
+        },
+        {
+          "id": "core-life-physical",
+          "name": "Life and Physical Sciences",
+          "creditsRequired": 6,
+          "recommended": [
+            "PHYS2325",
+            "PHYS2326"
+          ],
+          "alternative": "Any 6 SCH from Life and Physical Sciences Core courses (see advisor)"
+        },
+        {
+          "id": "core-lpc",
+          "name": "Language, Philosophy and Culture",
+          "creditsRequired": 3,
+          "alternative": "Any 3 SCH from Language, Philosophy and Culture Core courses (see advisor)"
+        },
+        {
+          "id": "core-creative-arts",
+          "name": "Creative Arts",
+          "creditsRequired": 3,
+          "alternative": "Any 3 SCH from Creative Arts Core courses (see advisor)"
+        },
+        {
+          "id": "core-american-history",
+          "name": "American History",
+          "creditsRequired": 6,
+          "alternative": "Any 6 SCH from American History Core courses (see advisor)"
+        },
+        {
+          "id": "core-government",
+          "name": "Government/Political Science",
+          "creditsRequired": 6,
+          "recommended": [
+            "GOVT2305",
+            "GOVT2306"
+          ],
+          "alternative": "Any 6 SCH from Government/Political Science Core courses (see advisor)"
+        },
+        {
+          "id": "core-social-behavioral",
+          "name": "Social and Behavioral Sciences",
+          "creditsRequired": 3,
+          "alternative": "Any 3 SCH from Social and Behavioral Sciences Core courses (see advisor)"
+        },
+        {
+          "id": "core-component-area",
+          "name": "Component Area Option",
+          "creditsRequired": 6,
+          "alternative": "Any 6 SCH from Component Area Option Core courses (see advisor)",
+          "allocationNote": "5 SCH of calculus + PHYS2125 (1 SCH) fill this component on the recommended path."
+        }
+      ],
+      "items": [
+        {
+          "kind": "bucket",
+          "id": "core-lpc-slot",
+          "title": "Language, Philosophy and Culture Core",
+          "credits": 3,
+          "componentId": "core-lpc",
+          "choiceLabel": "Choose any Language, Philosophy and Culture Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-creative-arts-slot",
+          "title": "Creative Arts Core",
+          "credits": 3,
+          "componentId": "core-creative-arts",
+          "choiceLabel": "Choose any Creative Arts Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-american-history-slot-1",
+          "title": "American History Core",
+          "credits": 3,
+          "componentId": "core-american-history",
+          "choiceLabel": "Choose any American History Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-american-history-slot-2",
+          "title": "American History Core",
+          "credits": 3,
+          "componentId": "core-american-history",
+          "choiceLabel": "Choose any American History Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-government-slot-1",
+          "title": "Government/Political Science Core",
+          "credits": 3,
+          "componentId": "core-government",
+          "options": [
+            "GOVT2305"
+          ],
+          "defaultCourse": "GOVT2305",
+          "choiceLabel": "Choose a Government/Political Science Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-government-slot-2",
+          "title": "Government/Political Science Core",
+          "credits": 3,
+          "componentId": "core-government",
+          "options": [
+            "GOVT2306"
+          ],
+          "defaultCourse": "GOVT2306",
+          "choiceLabel": "Choose a Government/Political Science Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-social-behavioral-slot",
+          "title": "Social and Behavioral Sciences Core",
+          "credits": 3,
+          "componentId": "core-social-behavioral",
+          "choiceLabel": "Choose any Social and Behavioral Sciences Core course"
+        }
+      ],
+      "satisfiedByMajorCourses": [
+        {
+          "course": "RHET1302",
+          "componentId": "core-communication",
+          "credits": 3
+        },
+        {
+          "course": "ECS2390",
+          "componentId": "core-communication",
+          "credits": 3
+        },
+        {
+          "course": "PHYS2325",
+          "componentId": "core-life-physical",
+          "credits": 3
+        },
+        {
+          "course": "PHYS2326",
+          "componentId": "core-life-physical",
+          "credits": 3
+        },
+        {
+          "course": "PHYS2125",
+          "componentId": "core-component-area",
+          "credits": 1
+        },
+        {
+          "choiceSequence": true,
+          "componentId": "core-mathematics",
+          "credits": 3
+        },
+        {
+          "choiceSequence": true,
+          "componentId": "core-component-area",
+          "credits": 5
+        }
+      ]
+    },
+    {
+      "id": "major-preparatory",
+      "name": "Major Preparatory Courses",
+      "kind": "major",
+      "creditsRequired": 31,
+      "creditsBasis": "beyondCore",
+      "items": [
+        {
+          "kind": "course",
+          "course": "CE1100",
+          "title": "Introduction to Electrical and Computer Engineering",
+          "credits": 1,
+          "note": "Transfer students with sufficient background may petition to substitute upper-division major SCH."
+        },
+        {
+          "kind": "course",
+          "course": "CE1202",
+          "title": "Introduction to Electrical and Computer Engineering II",
+          "credits": 2,
+          "note": "Transfer students with sufficient background may petition to substitute upper-division major SCH."
+        },
+        {
+          "kind": "course",
+          "course": "CS1436",
+          "title": "Programming Fundamentals",
+          "credits": 4
+        },
+        {
+          "kind": "course",
+          "course": "CE1337",
+          "title": "Computer Science I",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "ECS1100",
+          "title": "Introduction to Engineering and Computer Science",
+          "credits": 1,
+          "note": "Transfer students with sufficient background may petition to substitute upper-division major SCH."
+        },
+        {
+          "kind": "course",
+          "course": "ENGR2300",
+          "title": "Linear Algebra for Engineers",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CE2305",
+          "title": "Discrete Mathematics for Computing I",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CE2310",
+          "title": "Introduction to Digital Systems",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CE2336",
+          "title": "Computer Science II",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2125",
+          "title": "Physics Laboratory I",
+          "credits": 1,
+          "coreOverlapCredits": 1,
+          "coreComponentId": "core-component-area",
+          "corequisiteOf": "PHYS2325"
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2126",
+          "title": "Physics Laboratory II",
+          "credits": 1,
+          "corequisiteOf": "PHYS2326"
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2325",
+          "title": "Mechanics",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-life-physical"
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2326",
+          "title": "Electromagnetism and Waves",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-life-physical"
+        },
+        {
+          "kind": "course",
+          "course": "RHET1302",
+          "title": "Rhetoric",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-communication"
+        },
+        {
+          "kind": "choiceSequence",
+          "id": "calculus-sequence",
+          "title": "MATH sequence",
+          "credits": 8,
+          "coreOverlapCredits": 8,
+          "options": [
+            [
+              "MATH2417",
+              "MATH2419"
+            ],
+            [
+              "MATH2413",
+              "MATH2414",
+              "MATH2415"
+            ]
+          ],
+          "optionTitles": {
+            "MATH2413": "Differential Calculus",
+            "MATH2414": "Integral Calculus",
+            "MATH2415": "Calculus of Several Variables",
+            "MATH2417": "Calculus I",
+            "MATH2419": "Calculus II"
+          },
+          "optionCredits": {
+            "MATH2413": 4,
+            "MATH2414": 4,
+            "MATH2415": 4,
+            "MATH2417": 4,
+            "MATH2419": 4
+          },
+          "note": "Catalog MATH Sequence II (MATH 2417, MATH 2419, MATH 2420) is the encoded default because the Core section recommends MATH 2417/2419: 3 SCH counts as Mathematics Core, 5 SCH as Component Area Option (catalog footnote 2). Sequence I (MATH 2413, MATH 2414, MATH 2415, MATH 2420) adds 4 SCH here (preparatory 35 SCH beyond Core) and reduces Free Electives from 4 to 0 SCH; degree total unchanged. MATH 2420, common to both sequences, is a separate preparatory item."
+        },
+        {
+          "kind": "course",
+          "course": "MATH2420",
+          "title": "Differential Equations with Applications",
+          "credits": 4
+        },
+        {
+          "kind": "bucket",
+          "id": "guided-math-elective-slot",
+          "title": "Guided Elective in Mathematics",
+          "credits": 3,
+          "options": [
+            "CE3300",
+            "MATH3323",
+            "MATH3397",
+            "STAT3355"
+          ],
+          "choiceLabel": "Choose a guided elective in mathematics (listed courses need no explicit advisor approval)"
+        }
+      ],
+      "rule": "Includes 3 SCH of a guided elective in mathematics; CE 3300, MATH 3323, MATH 3397 and STAT 3355 may be used without explicit advisor approval."
+    },
+    {
+      "id": "major-core",
+      "name": "Major Core Courses",
+      "kind": "major",
+      "creditsRequired": 43,
+      "creditsBasis": "beyondCore",
+      "items": [
+        {
+          "kind": "course",
+          "course": "CE3161",
+          "title": "Social Issues and Ethics in Engineering",
+          "credits": 1
+        },
+        {
+          "kind": "course",
+          "course": "CE3201",
+          "title": "Electrical and Computer Engineering Fundamentals-I Laboratory",
+          "credits": 2
+        },
+        {
+          "kind": "course",
+          "course": "CE3202",
+          "title": "Electrical and Computer Engineering Fundamentals-II Laboratory",
+          "credits": 2
+        },
+        {
+          "kind": "course",
+          "course": "ECS2390",
+          "title": "Professional and Technical Communication",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-communication"
+        },
+        {
+          "kind": "course",
+          "course": "CE2301",
+          "title": "Electrical Network Analysis",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CE3303",
+          "title": "Discrete-Time Signals and Systems",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CE3311",
+          "title": "Electronic Circuits",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CE3320",
+          "title": "Digital Circuits",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "ENGR3341",
+          "title": "Probability Theory and Statistics",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CE3345",
+          "title": "Data Structures and Foundations of Algorithmic Analysis",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CE3354",
+          "title": "Software Engineering",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CE4304",
+          "title": "Computer Architecture",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CE4348",
+          "title": "Operating Systems Concepts",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CE4370",
+          "title": "Embedded Systems",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CE4388",
+          "title": "Senior Design Project I",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "CE4389",
+          "title": "Senior Design Project II",
+          "credits": 3
+        },
+        {
+          "kind": "bucket",
+          "id": "major-core-lab-slot",
+          "title": "Electrical and Computer Engineering Laboratory",
+          "credits": 2,
+          "options": [
+            "CE4201",
+            "CE4202",
+            "CE4203",
+            "CE4204",
+            "CE4205"
+          ],
+          "choiceLabel": "Select one laboratory: CE 4201 (Computing Systems and Computer Engineering), CE 4202 (Circuits), CE 4203 (Signals and Systems), CE 4204 (Devices), or CE 4205 (Power Electronics and Energy Systems)"
+        }
+      ]
+    },
+    {
+      "id": "major-guided-electives",
+      "name": "Major Guided Electives",
+      "kind": "major",
+      "creditsRequired": 6,
+      "items": [
+        {
+          "kind": "bucket",
+          "id": "guided-elective-slot-1",
+          "title": "Major Guided Elective",
+          "credits": 3,
+          "options": [
+            "EE3350",
+            "EE4325",
+            "EE4330",
+            "EE4340",
+            "EE4342",
+            "EE4360",
+            "EE4363",
+            "EE4365",
+            "EE4367",
+            "EE4371",
+            "CE3310",
+            "CE4331",
+            "CS4332",
+            "CS4334",
+            "CS4337",
+            "CS4347",
+            "CS4352",
+            "CS4361",
+            "CS4365",
+            "CS4375",
+            "CS4384",
+            "CS4389",
+            "CS4390",
+            "CS4392",
+            "CS4393",
+            "CS4398"
+          ],
+          "choiceLabel": "Choose an upper-level course from the guided electives list"
+        },
+        {
+          "kind": "bucket",
+          "id": "guided-elective-slot-2",
+          "title": "Major Guided Elective",
+          "credits": 3,
+          "options": [
+            "EE3350",
+            "EE4325",
+            "EE4330",
+            "EE4340",
+            "EE4342",
+            "EE4360",
+            "EE4363",
+            "EE4365",
+            "EE4367",
+            "EE4371",
+            "CE3310",
+            "CE4331",
+            "CS4332",
+            "CS4334",
+            "CS4337",
+            "CS4347",
+            "CS4352",
+            "CS4361",
+            "CS4365",
+            "CS4375",
+            "CS4384",
+            "CS4389",
+            "CS4390",
+            "CS4392",
+            "CS4393",
+            "CS4398"
+          ],
+          "choiceLabel": "Choose an upper-level course from the guided electives list"
+        }
+      ],
+      "rule": "Students take 6 SCH from any upper-level course from the list below; CE 4V97, CE 4V98, or CE 4399 may be used for up to 6 of these SCH."
+    },
+    {
+      "id": "free-electives",
+      "name": "Free Electives",
+      "kind": "elective",
+      "creditsRequired": 4,
+      "items": [
+        {
+          "kind": "bucket",
+          "id": "free-elective-slot-1",
+          "title": "Free Elective",
+          "credits": 3,
+          "choiceLabel": "Choose any free elective course"
+        },
+        {
+          "kind": "bucket",
+          "id": "free-elective-slot-2",
+          "title": "Free Elective",
+          "credits": 1,
+          "choiceLabel": "Choose any free elective course"
+        }
+      ],
+      "rule": "0-4 SCH depending on MATH sequence (4 SCH with Sequence II, the encoded default; none with Sequence I). Both lower- and upper-division courses may count; check with an academic advisor before enrolling, as accreditation restrictions apply."
+    }
+  ]
+}
