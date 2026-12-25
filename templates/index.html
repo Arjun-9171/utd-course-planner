@@ -60,6 +60,31 @@
                             <h4 class="card-title mb-3 fw-bold text-dark">Parameters</h4>
                             <form id="plannerForm">
                                 <div class="mb-3">
+                                <label class="form-label fw-semibold text-secondary">Major</label>
+                                <select id="majorSelect" class="form-select form-select-lg">
+                                    <option value="bs-computer-science">Computer Science (BS) — requirements unverified</option>
+                                    <option value="" disabled>Other majors — not yet verified (coming school by school)</option>
+                                </select>
+                                <div class="form-text">Only Computer Science is available so far, and its map is unverified against the catalog. Confirm requirements with your advisor.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-secondary">Start Term</label>
+                                <select id="startTermSelect" class="form-select form-select-lg">
+                                    <option value="2025FA">Fall 2025</option>
+                                    <option value="2026SP">Spring 2026</option>
+                                    <option value="2026SU">Summer 2026</option>
+                                    <option value="2026FA" selected>Fall 2026</option>
+                                    <option value="2027SP">Spring 2027</option>
+                                    <option value="2027SU">Summer 2027</option>
+                                    <option value="2027FA">Fall 2027</option>
+                                </select>
+                                <div id="catalogNote" class="form-text"></div>
+                            </div>
+                            <div class="mb-3 form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="summerSwitch">
+                                <label class="form-check-label fw-semibold text-secondary" for="summerSwitch">Include summer terms</label>
+                            </div>
+                            <div class="mb-3">
                                 <label class="form-label fw-semibold text-secondary">Course Map</label>
                                 <select id="mapSelect" class="form-select form-select-lg">
                                     {% for key, map in maps.items() %}
@@ -132,6 +157,10 @@
                                 </div>
                             </div>
                             <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm">Generate Roadmap</button>
+                            <div class="d-flex align-items-center justify-content-between mt-3">
+                                <span id="saveStatus" class="small text-muted">Not saved</span>
+                                <button type="button" id="savePlanBtn" class="btn btn-sm btn-outline-success">Save plan</button>
+                            </div>
                             </form>
                         </div>
                     </div>
@@ -196,6 +225,7 @@
        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
        import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-analytics.js";
        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+       import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "{{ firebase_config.apiKey }}",
@@ -223,11 +253,45 @@
         };
         window.resetPassword = (email) => sendPasswordResetEmail(auth, email);
 
+        // Student plan persistence: users/{uid} + users/{uid}/plans/default.
+        // Inputs only are stored; GPA/progress are recomputed on load.
+        // Requires firestore.rules applied in the Firebase console.
+        const db = getFirestore(app);
+        window.currentUser = null;
+        window.bypassMode = false;
+        window.planStore = {
+            async load() {
+                if (!window.currentUser) return null;
+                const uid = window.currentUser.uid;
+                const planSnap = await getDoc(doc(db, 'users', uid, 'plans', 'default'));
+                return planSnap.exists() ? planSnap.data() : null;
+            },
+            async save(plan) {
+                if (!window.currentUser) throw new Error('Not signed in');
+                const uid = window.currentUser.uid;
+                await setDoc(doc(db, 'users', uid), {
+                    majorId: plan.majorId || null,
+                    catalogYear: plan.catalogYear || null,
+                    startTerm: plan.startTerm || null,
+                    schemaVersion: 1,
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+                await setDoc(doc(db, 'users', uid, 'plans', 'default'), {
+                    ...plan,
+                    schemaVersion: 1,
+                    updatedAt: serverTimestamp()
+                });
+            }
+        };
+
         const authGate = document.getElementById('auth-gate');
         const appContainer = document.getElementById('app-container');
         const userDisplay = document.getElementById('user-display');
 
         onAuthStateChanged(auth, (user) => {
+            window.currentUser = user || null;
+            if (user) window.bypassMode = false;
+            window.dispatchEvent(new CustomEvent('auth-changed', { detail: { user } }));
             if (user) {
                 authGate.classList.add('d-none');
                 appContainer.classList.remove('d-none');
@@ -242,6 +306,8 @@
         });
 
         document.getElementById('bypassBtn').addEventListener('click', () => {
+            window.bypassMode = true;
+            window.dispatchEvent(new CustomEvent('auth-changed', { detail: { user: null, bypass: true } }));
             authGate.classList.add('d-none');
             appContainer.classList.remove('d-none');
             userDisplay.textContent = 'Hello, Developer (Local Dev Mode Bypass)';
@@ -250,6 +316,8 @@
     <script>
         window.courseMaps = {{ maps | tojson | safe }};
     </script>
+    <script src="/static/gpa.js"></script>
+    <script src="/static/terms.js"></script>
     <script src="/static/app.js"></script>
 </body>
 </html>
