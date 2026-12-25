@@ -8,7 +8,7 @@ This platform helps students visualise their academic trajectory, dynamically re
 
 ## 🚀 Key Features
 
-* **Interactive Course Scheduling Roadmap**: Drag, drop, check off, or custom-assign courses to specific semesters.
+* **Interactive Graduation Pathway Diagram** (Phase 5): prerequisite connector lines with hover/focus chain tracing, completed/current/planned/choice/warning course states with a colorblind-safe group legend, validation warnings (prerequisite order, corequisite splits, term overload incl. the 12 SCH summer cap, duplicates, below-C grades), critical-path highlighting with estimated graduation term and SCH remaining, click-for-details with grade entry, drag-and-drop term moves with keyboard/button fallback, and print/copyable term-by-term summary. Warnings never reorder the student's plan.
 * **Topological Sort Scheduling Engine**: Dynamically calculates a valid path to graduation using a Directed Acyclic Graph (DAG) based on academic prerequisite guidelines.
 * **Smart Parameters**:
   * Input completed courses (which are skipped in future planning).
@@ -38,6 +38,9 @@ This platform helps students visualise their academic trajectory, dynamically re
 │   └── index.html          # Main HTML structure, Firebase configuration, and client-side gate
 └── static/
     ├── app.js              # Client-side routing, roadmap building, and user interaction logic
+    ├── diagram.js          # Pure pathway-diagram logic (chains, warnings, critical path; tested)
+    ├── gpa.js              # Exact UTD GPA rules
+    ├── terms.js            # Start-term / catalog-year mapping
     └── style.css           # Styling customizations built on top of Bootstrap
 ```
 
