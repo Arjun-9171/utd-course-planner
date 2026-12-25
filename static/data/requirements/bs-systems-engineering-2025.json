@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "programId": "bs-systems-engineering",
+  "degree": "BS",
+  "major": "Systems Engineering",
+  "school": "Erik Jonsson School of Engineering and Computer Science",
+  "catalogYear": 2025,
+  "totalCredits": 120,
+  "verified": true,
+  "verifiedDate": "2026-12-25",
+  "sourceUrl": "https://catalog.utdallas.edu/2025/undergraduate/programs/ecs/systems-engineering",
+  "verification": {
+    "method": "Human-verified against the official catalog program page; group credits reconciled arithmetically to the 120 SCH degree total.",
+    "notes": [
+      "Core components may be fulfilled by other approved courses; named courses are the catalog-recommended efficient path and, where footnoted, also appear in Major Requirements (counted once toward 120).",
+      "RHET 1302 is recommended for Communication Core but is NOT listed in Major Requirements for Systems Engineering (unlike CS/SE); modelled as a Core bucket slot defaulting to RHET1302. ECS 2390 is the Major Preparatory course that fills the other 3 SCH of Communication Core.",
+      "Calculus as printed: MATH 2414 or MATH 2417, then MATH 2415 or MATH 2419 (two either/or lines, not named sequences). Modelled as sequences MATH 2414+2415 / MATH 2417+2419 paired by prerequisite chain; cross-pairings are not explicitly stated - confirm with advisor. Split: 3 SCH Mathematics Core + 5 SCH Component Area Option (catalog footnote 3); PHYS 2125 (1 SCH) completes Component Area Option (footnote 4).",
+      "Major Preparatory 23 SCH and Major Core 34 SCH are stated beyond Core Curriculum; item credits minus core overlap reconcile to those figures. MATH 2420 is 4 SCH, which is required for the 23 SCH reconciliation.",
+      "No Free Electives group: Core 42 + Major Requirements 78 (23 + 34 + Technical Electives 6 + Secondary Field 15) = 120 SCH.",
+      "Technical Electives (6 SCH, any upper-division engineering courses) and Secondary Field (15 SCH, at least 9 SCH upper-division; pre-approved application area or own design with advisor) are SCH-denominated and modelled as 3 SCH slots; actual course SCH may vary.",
+      "Secondary Field example areas listed: Data Science; Robotics and Mechatronics; Business and Financial Engineering; Energy Systems; Healthcare Systems; Public Policy. No course lists are given on the program page, so slots carry no options.",
+      "Course term availability is assumed, not guaranteed; confirm requirements with your advisor."
+    ]
+  },
+  "rules": {
+    "upperDivisionMinCredits": 45,
+    "majorMinGrade": "C-",
+    "majorMinGradeNote": "2025 catalog: students must pass each major requirement course and each of their prerequisites with a grade of C- or better.",
+    "residencyNote": "Not stated on the program page; university policy applies."
+  },
+  "groups": [
+    {
+      "id": "core",
+      "name": "Core Curriculum",
+      "kind": "core",
+      "creditsRequired": 42,
+      "components": [
+        {
+          "id": "core-communication",
+          "name": "Communication",
+          "creditsRequired": 6,
+          "recommended": [
+            "RHET1302",
+            "ECS2390"
+          ],
+          "alternative": "Any 6 SCH from Communication Core courses (see advisor)"
+        },
+        {
+          "id": "core-mathematics",
+          "name": "Mathematics",
+          "creditsRequired": 3,
+          "recommendedChoice": [
+            [
+              "MATH2414"
+            ],
+            [
+              "MATH2417"
+            ]
+          ],
+          "alternative": "Any 3 SCH from Mathematics Core courses (see advisor)"
+        },
+        {
+          "id": "core-life-physical",
+          "name": "Life and Physical Sciences",
+          "creditsRequired": 6,
+          "recommended": [
+            "PHYS2325",
+            "PHYS2326"
+          ],
+          "alternative": "Any 6 SCH from Life and Physical Sciences Core courses (see advisor)"
+        },
+        {
+          "id": "core-lpc",
+          "name": "Language, Philosophy and Culture",
+          "creditsRequired": 3,
+          "alternative": "Any 3 SCH from Language, Philosophy and Culture Core courses (see advisor)"
+        },
+        {
+          "id": "core-creative-arts",
+          "name": "Creative Arts",
+          "creditsRequired": 3,
+          "alternative": "Any 3 SCH from Creative Arts Core courses (see advisor)"
+        },
+        {
+          "id": "core-american-history",
+          "name": "American History",
+          "creditsRequired": 6,
+          "alternative": "Any 6 SCH from American History Core courses (see advisor)"
+        },
+        {
+          "id": "core-government",
+          "name": "Government/Political Science",
+          "creditsRequired": 6,
+          "alternative": "Any 6 SCH from Government/Political Science Core courses (see advisor)"
+        },
+        {
+          "id": "core-social-behavioral",
+          "name": "Social and Behavioral Sciences",
+          "creditsRequired": 3,
+          "alternative": "Any 3 SCH from Social and Behavioral Sciences Core courses (see advisor)"
+        },
+        {
+          "id": "core-component-area",
+          "name": "Component Area Option",
+          "creditsRequired": 6,
+          "alternative": "Any 6 SCH from Component Area Option Core courses (see advisor)",
+          "allocationNote": "5 SCH of calculus + PHYS2125 (1 SCH) fill this component on the recommended path."
+        }
+      ],
+      "items": [
+        {
+          "kind": "bucket",
+          "id": "core-communication-slot",
+          "title": "Communication Core (RHET 1302 recommended)",
+          "credits": 3,
+          "componentId": "core-communication",
+          "options": [
+            "RHET1302"
+          ],
+          "defaultCourse": "RHET1302",
+          "choiceLabel": "Choose a Communication Core course (RHET 1302 recommended; not a Major Requirement for this program)"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-lpc-slot",
+          "title": "Language, Philosophy and Culture Core",
+          "credits": 3,
+          "componentId": "core-lpc",
+          "choiceLabel": "Choose any Language, Philosophy and Culture Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-creative-arts-slot",
+          "title": "Creative Arts Core",
+          "credits": 3,
+          "componentId": "core-creative-arts",
+          "choiceLabel": "Choose any Creative Arts Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-american-history-slot-1",
+          "title": "American History Core",
+          "credits": 3,
+          "componentId": "core-american-history",
+          "choiceLabel": "Choose any American History Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-american-history-slot-2",
+          "title": "American History Core",
+          "credits": 3,
+          "componentId": "core-american-history",
+          "choiceLabel": "Choose any American History Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-government-slot-1",
+          "title": "Government/Political Science Core",
+          "credits": 3,
+          "componentId": "core-government",
+          "choiceLabel": "Choose any Government/Political Science Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-government-slot-2",
+          "title": "Government/Political Science Core",
+          "credits": 3,
+          "componentId": "core-government",
+          "choiceLabel": "Choose any Government/Political Science Core course"
+        },
+        {
+          "kind": "bucket",
+          "id": "core-social-behavioral-slot",
+          "title": "Social and Behavioral Sciences Core",
+          "credits": 3,
+          "componentId": "core-social-behavioral",
+          "choiceLabel": "Choose any Social and Behavioral Sciences Core course"
+        }
+      ],
+      "satisfiedByMajorCourses": [
+        {
+          "course": "ECS2390",
+          "componentId": "core-communication",
+          "credits": 3
+        },
+        {
+          "course": "PHYS2325",
+          "componentId": "core-life-physical",
+          "credits": 3
+        },
+        {
+          "course": "PHYS2326",
+          "componentId": "core-life-physical",
+          "credits": 3
+        },
+        {
+          "course": "PHYS2125",
+          "componentId": "core-component-area",
+          "credits": 1
+        },
+        {
+          "choiceSequence": true,
+          "componentId": "core-mathematics",
+          "credits": 3
+        },
+        {
+          "choiceSequence": true,
+          "componentId": "core-component-area",
+          "credits": 5
+        }
+      ]
+    },
+    {
+      "id": "major-preparatory",
+      "name": "Major Preparatory Courses",
+      "kind": "major",
+      "creditsRequired": 23,
+      "creditsBasis": "beyondCore",
+      "items": [
+        {
+          "kind": "course",
+          "course": "ECS1100",
+          "title": "Introduction to Engineering and Computer Science",
+          "credits": 1
+        },
+        {
+          "kind": "course",
+          "course": "ECS2390",
+          "title": "Professional and Technical Communication",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-communication"
+        },
+        {
+          "kind": "course",
+          "course": "SYSE1202",
+          "title": "Introduction to Systems Engineering",
+          "credits": 2
+        },
+        {
+          "kind": "course",
+          "course": "ENGR2300",
+          "title": "Linear Algebra for Engineers",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "ENGR3300",
+          "title": "Advanced Engineering Mathematics",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "ENGR3341",
+          "title": "Probability Theory and Statistics",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "MATH2420",
+          "title": "Differential Equations with Applications",
+          "credits": 4
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2325",
+          "title": "Mechanics",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-life-physical"
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2125",
+          "title": "Physics Laboratory I",
+          "credits": 1,
+          "coreOverlapCredits": 1,
+          "coreComponentId": "core-component-area",
+          "corequisiteOf": "PHYS2325"
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2326",
+          "title": "Electromagnetism and Waves",
+          "credits": 3,
+          "coreOverlapCredits": 3,
+          "coreComponentId": "core-life-physical"
+        },
+        {
+          "kind": "course",
+          "course": "PHYS2126",
+          "title": "Physics Laboratory II",
+          "credits": 1,
+          "corequisiteOf": "PHYS2326"
+        },
+        {
+          "kind": "bucket",
+          "id": "programming-choice-slot",
+          "title": "Introduction to Programming",
+          "credits": 3,
+          "options": [
+            "CS1325",
+            "MATH2370"
+          ],
+          "defaultCourse": "CS1325",
+          "choiceLabel": "Choose CS 1325 or MATH 2370"
+        },
+        {
+          "kind": "choiceSequence",
+          "id": "calculus-sequence",
+          "title": "Calculus sequence",
+          "credits": 8,
+          "coreOverlapCredits": 8,
+          "options": [
+            [
+              "MATH2414",
+              "MATH2415"
+            ],
+            [
+              "MATH2417",
+              "MATH2419"
+            ]
+          ],
+          "optionTitles": {
+            "MATH2414": "Integral Calculus",
+            "MATH2415": "Calculus of Several Variables",
+            "MATH2417": "Calculus I",
+            "MATH2419": "Calculus II"
+          },
+          "optionCredits": {
+            "MATH2414": 4,
+            "MATH2415": 4,
+            "MATH2417": 4,
+            "MATH2419": 4
+          },
+          "note": "Catalog lists two either/or lines (MATH 2414 or 2417; then MATH 2415 or 2419) rather than named sequences; paired here by prerequisite chain. 3 SCH counts as Mathematics Core, 5 SCH as Component Area Option (catalog footnote 3). Confirm pairing with advisor."
+        },
+        {
+          "kind": "bucket",
+          "id": "discrete-mathematics-choice-slot",
+          "title": "Discrete Mathematics",
+          "credits": 3,
+          "options": [
+            "MATH3315",
+            "CS2305"
+          ],
+          "defaultCourse": "MATH3315",
+          "choiceLabel": "Choose MATH 3315 or CS 2305"
+        }
+      ]
+    },
+    {
+      "id": "major-core",
+      "name": "Major Core Courses",
+      "kind": "major",
+      "creditsRequired": 34,
+      "creditsBasis": "beyondCore",
+      "items": [
+        {
+          "kind": "course",
+          "course": "SYSE2300",
+          "title": "Project Management",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "SYSE2310",
+          "title": "Systems Architecture",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "SYSE3300",
+          "title": "Systems Design",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "EE3161",
+          "title": "Social Issues and Ethics in Engineering",
+          "credits": 1
+        },
+        {
+          "kind": "course",
+          "course": "EE3302",
+          "title": "Signals and Systems",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "SYSE3355",
+          "title": "Data Science for Engineers",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "SYSE4302",
+          "title": "Complex Networks for Engineers",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "SYSE4305",
+          "title": "Optimization",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "SYSE4306",
+          "title": "Modeling and Simulation",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "EE4310",
+          "title": "Systems and Controls",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "EE4331",
+          "title": "Applied Machine Learning",
+          "credits": 3
+        },
+        {
+          "kind": "course",
+          "course": "SYSE4380",
+          "title": "Capstone Design Project",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "technical-electives",
+      "name": "Technical Electives",
+      "kind": "major",
+      "creditsRequired": 6,
+      "items": [
+        {
+          "kind": "bucket",
+          "id": "technical-elective-slot-1",
+          "title": "Technical Elective (upper-division engineering)",
+          "credits": 3,
+          "choiceLabel": "Choose any upper-division engineering course"
+        },
+        {
+          "kind": "bucket",
+          "id": "technical-elective-slot-2",
+          "title": "Technical Elective (upper-division engineering)",
+          "credits": 3,
+          "choiceLabel": "Choose any upper-division engineering course"
+        }
+      ],
+      "rule": "Any six hours of upper division engineering courses."
+    },
+    {
+      "id": "secondary-field",
+      "name": "Secondary Field",
+      "kind": "major",
+      "creditsRequired": 15,
+      "items": [
+        {
+          "kind": "bucket",
+          "id": "secondary-field-slot-1",
+          "title": "Secondary Field Course",
+          "credits": 3,
+          "choiceLabel": "Choose a Secondary Field course (pre-approved application area or own design with advisor; at least 9 of 15 SCH upper-division)"
+        },
+        {
+          "kind": "bucket",
+          "id": "secondary-field-slot-2",
+          "title": "Secondary Field Course",
+          "credits": 3,
+          "choiceLabel": "Choose a Secondary Field course (pre-approved application area or own design with advisor; at least 9 of 15 SCH upper-division)"
+        },
+        {
+          "kind": "bucket",
+          "id": "secondary-field-slot-3",
+          "title": "Secondary Field Course",
+          "credits": 3,
+          "choiceLabel": "Choose a Secondary Field course (pre-approved application area or own design with advisor; at least 9 of 15 SCH upper-division)"
+        },
+        {
+          "kind": "bucket",
+          "id": "secondary-field-slot-4",
+          "title": "Secondary Field Course",
+          "credits": 3,
+          "choiceLabel": "Choose a Secondary Field course (pre-approved application area or own design with advisor; at least 9 of 15 SCH upper-division)"
+        },
+        {
+          "kind": "bucket",
+          "id": "secondary-field-slot-5",
+          "title": "Secondary Field Course",
+          "credits": 3,
+          "choiceLabel": "Choose a Secondary Field course (pre-approved application area or own design with advisor; at least 9 of 15 SCH upper-division)"
+        }
+      ],
+      "rule": "15 SCH, at least 9 SCH upper-division; choose from pre-approved application areas (e.g. Data Science, Robotics and Mechatronics, Business and Financial Engineering, Energy Systems, Healthcare Systems, Public Policy) or design own program in consultation with advisor."
+    }
+  ]
+}
