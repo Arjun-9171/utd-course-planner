@@ -9,9 +9,10 @@ from pathlib import Path
 app = Flask(__name__)
 
 try:
-    from requirements_engine import load_program, generate_pathway, validate_program
+    from requirements_engine import (
+        load_program, generate_pathway, validate_program, list_programs)
 except Exception:  # requirements engine optional; legacy map remains fallback
-    load_program = generate_pathway = validate_program = None
+    load_program = generate_pathway = validate_program = list_programs = None
 
 
 
@@ -658,13 +659,13 @@ def kahn_topological_sort(completed_courses, max_credits):
 
 def index():
 
+    programs = []
     verified = {}
-    if load_program is not None:
-        for _year in (2025, 2026):
-            _prog = load_program(str(Path(__file__).parent), "bs-computer-science", _year)
-            if _prog:
-                verified[str(_year)] = bool(_prog.get("verified"))
-    return render_template("index.html", firebase_config=get_firebase_config(), maps=get_course_maps(), requirements_verified=verified)
+    if list_programs is not None:
+        programs = list_programs(str(Path(__file__).parent))
+        for _prog in programs:
+            verified.setdefault(_prog["programId"], {})[str(_prog["catalogYear"])] = bool(_prog.get("verified"))
+    return render_template("index.html", firebase_config=get_firebase_config(), maps=get_course_maps(), requirements_verified=verified, requirements_programs=programs)
 
 
 
@@ -762,6 +763,20 @@ def get_plan():
                 "unscheduled": result["unscheduled"],
             })
 
+    if catalog_year and major_id:
+        # A major/catalog was requested but no requirements data exists for
+        # it (e.g. a program introduced in a later catalog). Never silently
+        # substitute the legacy CS map.
+        return jsonify({
+            "roadmap": [{"error": "No verified requirements data for this major in the "
+                                  + str(catalog_year) + " catalog. Pick a start term whose "
+                                  "catalog includes this program, or another major."}],
+            "catalog": catalog,
+            "selected_map": selected_map,
+            "requirements": None,
+            "progress": [],
+            "unscheduled": [],
+        })
     roadmap = build_course_map_roadmap(selected_map, completed, transfer, clean_limits, finish_early)
     return jsonify({
         "roadmap": roadmap,
