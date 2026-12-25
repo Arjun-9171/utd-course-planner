@@ -331,6 +331,8 @@ def generate_pathway(program, catalog, completed=None, transfer=None,
                 "choice": unit["choice"],
                 "options": unit["options"],
                 "choiceLabel": unit.get("choiceLabel", ""),
+                "corequisiteOf": unit.get("corequisiteOf"),
+                "groupKind": unit.get("groupKind"),
                 "completed": False,
             })
         roadmap.append({"courses": courses, "credits": sem_credits[sem_idx]})
