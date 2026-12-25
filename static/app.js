@@ -349,7 +349,7 @@ function renderRoadmap(roadmap, selectedMap) {
             <div class="map-term-card rounded-3 shadow-sm p-3 bg-light mb-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div>
-                        <h5 class="mb-1 fw-bold text-success">Semester ${index + 1}</h5>
+                        <h5 class="mb-1 fw-bold text-success">${termLabelForIndex(index)}</h5>
                         <div class="small text-muted">${semester.credits} planned credits</div>
                     </div>
                     <span class="badge bg-primary rounded-pill">Term ${index + 1}</span>
@@ -397,7 +397,7 @@ function renderMapPreview(selectedMap) {
                 <div class="map-term-card rounded-3 shadow-sm p-3 bg-light mb-4">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div>
-                            <h5 class="mb-1 fw-bold text-success">Semester ${index + 1}</h5>
+                            <h5 class="mb-1 fw-bold text-success">${termLabelForIndex(index)}</h5>
                             <div class="small text-muted">${termCredits} credits</div>
                         </div>
                         <span class="badge bg-primary rounded-pill">Term ${index + 1}</span>
@@ -469,7 +469,7 @@ function renderSemesterBuilder() {
         semCard.innerHTML = `
             <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
                 <div>
-                    <h5 class="mb-0 fw-semibold">Semester ${semIndex + 1}</h5>
+                    <h5 class="mb-0 fw-semibold">${termLabelForIndex(semIndex)}</h5>
                     <p class="small text-muted mb-0">Choose UTD courses for this term.</p>
                 </div>
                 <button class="btn btn-sm btn-success builder-add-course" data-sem="${semIndex}">Add course</button>
@@ -639,7 +639,7 @@ function updateBuilderValidation() {
             let infoHtml = `<div><strong>Prereqs:</strong> ${formatPrereqs(prereqs)}</div>`;
             if (missingClauses.length && !overrideActive) {
                 const missingText = missingClauses.map(c => c.length === 1 ? c[0] : c.join(' or ')).join(', and ');
-                warnings.push(`Semester ${semIndex + 1}, ${row.courseId}: missing ${missingText} before this term.`);
+                warnings.push(`${termLabelForIndex(semIndex)}, ${row.courseId}: missing ${missingText} before this term.`);
                 infoHtml += `<div class="text-danger">Missing prerequisite(s): ${missingText}</div>`;
             } else if (missingClauses.length && overrideActive) {
                 infoHtml += `<div class="text-warning">Missing prerequisite(s) are overridden by the user.</div>`;
@@ -652,7 +652,7 @@ function updateBuilderValidation() {
             }
 
             if (row.grade && ['C-','D+','D','D-','F','NC'].includes(row.grade)) {
-                warnings.push(`Semester ${semIndex + 1}, ${row.courseId}: grade ${row.grade} is below C.`);
+                warnings.push(`${termLabelForIndex(semIndex)}, ${row.courseId}: grade ${row.grade} is below C.`);
                 infoHtml += `<div class="text-warning">UTD requires C or better for this course.</div>`;
             } else if (row.grade === 'I') {
                 infoHtml += `<div class="text-warning">Incomplete: excluded from GPA; converts to F if not completed in time.</div>`;
@@ -667,7 +667,7 @@ function updateBuilderValidation() {
     const gpa = calculateGPA();
     const semesterGpaHtml = gpa.semesterGPAs.map((value, idx) => {
         const label = value === null ? 'N/A' : value;
-        return `<div class="me-3"><strong>Sem ${idx + 1}:</strong> ${label}</div>`;
+        return `<div class="me-3"><strong>${termLabelForIndex(idx)}:</strong> ${label}</div>`;
     }).join('');
 
     let gpaSummary = `
@@ -790,3 +790,171 @@ if (cometAnalyze) {
         sendToCometHelp('Analyze schedule and suggest improvements.', true);
     });
 }
+
+
+// ------------------ Start term, catalog year, major ------------------
+const startTermSelect = document.getElementById('startTermSelect');
+const majorSelect = document.getElementById('majorSelect');
+const summerSwitch = document.getElementById('summerSwitch');
+const catalogNote = document.getElementById('catalogNote');
+const saveStatus = document.getElementById('saveStatus');
+const savePlanBtn = document.getElementById('savePlanBtn');
+
+function currentStartTerm() {
+    // Query DOM directly: roadmap preview renders before the consts below init.
+    const el = document.getElementById('startTermSelect');
+    return el ? el.value : '2026FA';
+}
+function includeSummers() {
+    const el = document.getElementById('summerSwitch');
+    return !!(el && el.checked);
+}
+function termLabelForIndex(index) {
+    try {
+        const seq = window.UTDTerms.termSequence(currentStartTerm(), index + 1, includeSummers());
+        return seq[index].label;
+    } catch (e) {
+        return 'Semester ' + (index + 1);
+    }
+}
+function expectedGraduationLabel(termCount) {
+    if (!termCount) return '';
+    return termLabelForIndex(termCount - 1);
+}
+function refreshCatalogNote() {
+    if (!catalogNote || !window.UTDTerms) return;
+    const info = window.UTDTerms.catalogForStartTerm(currentStartTerm());
+    catalogNote.textContent = 'Catalog: ' + info.label +
+        '. Major requirements are unverified — confirm with your advisor. ' +
+        'Course term availability is assumed, not guaranteed.';
+    if (mapSelect && mapSelect.value !== info.mapKey) {
+        mapSelect.value = info.mapKey;
+        currentMap = info.mapKey;
+        if (previewContainer) renderMapPreview(currentMap);
+    }
+}
+if (startTermSelect) startTermSelect.addEventListener('change', () => { refreshCatalogNote(); scheduleAutosave(); });
+if (summerSwitch) summerSwitch.addEventListener('change', () => { scheduleAutosave(); });
+if (majorSelect) majorSelect.addEventListener('change', () => { scheduleAutosave(); });
+refreshCatalogNote();
+
+// ------------------ Firebase plan save / load ------------------
+// Stores inputs only (users/{uid}/plans/default); GPA/progress recomputed.
+// Bypass mode is local-only and never writes to Firestore.
+let autosaveTimer = null;
+let planLoadedForUid = null;
+
+function setSaveStatus(text) {
+    if (saveStatus) saveStatus.textContent = text;
+}
+function collectPlanState() {
+    const info = window.UTDTerms.catalogForStartTerm(currentStartTerm());
+    return {
+        name: 'default',
+        majorId: majorSelect ? majorSelect.value : 'bs-computer-science',
+        catalogYear: info.catalogYear,
+        governingCatalogYear: info.governingCatalogYear,
+        catalogProvisional: info.provisional,
+        startTerm: currentStartTerm(),
+        selectedMap: currentMap,
+        completed: completedInput ? completedInput.value : '',
+        transfer: transferInput ? transferInput.value : '',
+        creditLimit: creditInput ? Number(creditInput.value) || 15 : 15,
+        semesterLimits: Array.from(semCreditLimits).map(i => Number(i.value) || 15),
+        toggles: {
+            finishEarly: !!(finishEarlySwitch && finishEarlySwitch.checked),
+            summers: includeSummers()
+        },
+        terms: builderState.semesters.map((sem, idx) => ({
+            termId: window.UTDTerms.termSequence(currentStartTerm(), idx + 1, includeSummers())[idx].id,
+            rows: sem.rows.map(r => ({
+                courseId: r.courseId || '',
+                grade: r.grade || '',
+                source: r.grade === 'T' ? 'transfer' : 'utd',
+                overridePrereqs: r.overridePrereqs === true
+            }))
+        }))
+    };
+}
+function applyPlanState(plan) {
+    if (!plan) return;
+    if (majorSelect && plan.majorId) majorSelect.value = plan.majorId;
+    if (startTermSelect && plan.startTerm) startTermSelect.value = plan.startTerm;
+    if (summerSwitch && plan.toggles) summerSwitch.checked = plan.toggles.summers === true;
+    if (finishEarlySwitch && plan.toggles) finishEarlySwitch.checked = plan.toggles.finishEarly === true;
+    if (completedInput && typeof plan.completed === 'string') completedInput.value = plan.completed;
+    if (transferInput && typeof plan.transfer === 'string') transferInput.value = plan.transfer;
+    if (creditInput && plan.creditLimit) creditInput.value = plan.creditLimit;
+    if (Array.isArray(plan.semesterLimits)) {
+        semCreditLimits.forEach((input, i) => {
+            if (plan.semesterLimits[i] != null) input.value = plan.semesterLimits[i];
+        });
+    }
+    if (mapSelect && plan.selectedMap) { mapSelect.value = plan.selectedMap; currentMap = plan.selectedMap; }
+    refreshCatalogNote();
+    if (Array.isArray(plan.terms) && plan.terms.length) {
+        builderState.semesters = plan.terms.map(term => ({
+            rows: (term.rows && term.rows.length ? term.rows : [{ courseId: '', grade: '' }]).map(r => ({
+                courseId: r.courseId || '',
+                grade: r.grade || '',
+                overridePrereqs: r.overridePrereqs === true
+            }))
+        }));
+        if (document.getElementById('semesterBuilderRows')) renderSemesterBuilder();
+    }
+}
+async function savePlanNow() {
+    if (window.bypassMode || !window.currentUser) {
+        setSaveStatus('Local only (bypass mode) — not saved to your account');
+        return;
+    }
+    if (!window.planStore) { setSaveStatus('Save unavailable'); return; }
+    setSaveStatus('Saving…');
+    try {
+        await window.planStore.save(collectPlanState());
+        const now = new Date();
+        setSaveStatus('Saved ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    } catch (err) {
+        console.error('Save failed', err);
+        setSaveStatus('Save failed — check Firestore rules, then retry');
+    }
+}
+function scheduleAutosave() {
+    if (window.bypassMode || !window.currentUser) {
+        setSaveStatus('Local only (bypass mode) — not saved to your account');
+        return;
+    }
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(savePlanNow, 1500);
+}
+if (savePlanBtn) savePlanBtn.addEventListener('click', savePlanNow);
+window.addEventListener('auth-changed', async (event) => {
+    const user = event.detail && event.detail.user;
+    if (!user) {
+        planLoadedForUid = null;
+        if (event.detail && event.detail.bypass) {
+            setSaveStatus('Local only (bypass mode) — not saved to your account');
+        }
+        return;
+    }
+    if (planLoadedForUid === user.uid) return;
+    planLoadedForUid = user.uid;
+    try {
+        const plan = window.planStore ? await window.planStore.load() : null;
+        if (plan) {
+            applyPlanState(plan);
+            setSaveStatus('Loaded saved plan');
+        } else {
+            setSaveStatus('No saved plan yet — changes autosave');
+        }
+    } catch (err) {
+        console.error('Load failed', err);
+        setSaveStatus('Could not load saved plan — check Firestore rules');
+    }
+});
+// Autosave on builder/parameter edits (delegated, debounced).
+document.addEventListener('change', (event) => {
+    if (event.target.closest && event.target.closest('#builderContainer, #plannerForm')) {
+        scheduleAutosave();
+    }
+});
