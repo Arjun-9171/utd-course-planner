@@ -38,6 +38,9 @@ let currentMap = mapSelect ? mapSelect.value : '25-26';
 let completedSet = new Set();
 let transferSet = new Set();
 let builderState = { semesters: [] };
+let requirementsMeta = null;
+let progressData = [];
+let planCourseIds = new Set();
 
 function parseCourseCredits(courseId) {
     if (!courseId) return null;
@@ -223,7 +226,12 @@ document.getElementById('plannerForm').addEventListener('submit', async (e) => {
                 completed,
                 transfer,
                 semester_limits,
-                finish_early
+                finish_early,
+                major_id: (document.getElementById('majorSelect') || {}).value || 'bs-computer-science',
+                catalog_year: window.UTDTerms.catalogForStartTerm(currentStartTerm()).catalogYear,
+                start_term: currentStartTerm(),
+                include_summers: includeSummers(),
+                default_limit: Number(creditInput && creditInput.value) || 15
             })
         });
 
@@ -232,6 +240,13 @@ document.getElementById('plannerForm').addEventListener('submit', async (e) => {
         const data = await response.json();
         catalogData = data.catalog || {};
         currentMap = data.selected_map || currentMap;
+        requirementsMeta = data.requirements || null;
+        progressData = data.progress || [];
+        planCourseIds = new Set();
+        (data.roadmap || []).forEach(term => (term.courses || []).forEach(c => {
+            if (c.id) planCourseIds.add(c.id);
+            (c.options || []).forEach(o => planCourseIds.add(o));
+        }));
 
         renderRoadmap(data.roadmap, currentMap);
         if (data.roadmap && data.roadmap.length > 0 && !data.roadmap[0].error) {
@@ -302,13 +317,25 @@ function renderRoadmap(roadmap, selectedMap) {
     header.innerHTML = `
         <div class="d-flex align-items-center justify-content-between">
             <div>
-                <h5 class="fw-bold">${selectedMap} Roadmap</h5>
-                <p class="small text-muted mb-0">Courses in the selected UTD map. Completed classes are marked.</p>
+                <h5 class="fw-bold">${requirementsMeta ? requirementsMeta.major + ' (' + requirementsMeta.degree + ') — ' + requirementsMeta.catalogYear + ' catalog' : selectedMap + ' Roadmap'}</h5>
+                <p class="small text-muted mb-0">${requirementsMeta ? (requirementsMeta.verified ? 'Requirements verified against the official catalog (' + requirementsMeta.verifiedDate + '). ' : 'Requirements unverified. ') + 'Choice slots are yours to pick; confirm with your advisor.' : 'Courses in the selected UTD map. Completed classes are marked.'}</p>
             </div>
             <span class="badge bg-success">C or higher required</span>
         </div>
     `;
     outputContainer.appendChild(header);
+    if (progressData && progressData.length) {
+        const prog = document.createElement('div');
+        prog.className = 'card mb-4 border-0 shadow-sm';
+        prog.innerHTML = '<div class="card-body p-3"><h6 class="fw-bold mb-2">Requirement progress</h6>' +
+            progressData.map(g => {
+                const pct = g.creditsRequired ? Math.min(100, Math.round(100 * (g.completedCredits + g.plannedCredits) / g.creditsRequired)) : 0;
+                return '<div class="mb-2"><div class="d-flex justify-content-between small"><span>' + g.name + '</span><span>' +
+                    g.completedCredits + ' completed + ' + g.plannedCredits + ' planned / ' + g.creditsRequired + ' SCH</span></div>' +
+                    '<div class="progress" style="height:8px"><div class="progress-bar bg-success" style="width:' + pct + '%"></div></div></div>';
+            }).join('') + '</div>';
+        outputContainer.appendChild(prog);
+    }
 
     const mapGrid = document.createElement('div');
     mapGrid.className = 'map-grid';
@@ -331,12 +358,12 @@ function renderRoadmap(roadmap, selectedMap) {
                     <div class="map-node shadow-sm rounded bg-white p-3 mb-3">
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <div>
-                                <span class="badge course-badge me-2 p-2">${course.id}</span>
+                                <span class="badge course-badge me-2 p-2">${course.id || 'CHOICE'}</span>
                                 <span class="fw-semibold text-dark">${course.title}</span>
                             </div>
                             <span class="text-muted small fw-bold">${course.credits} cr</span>
                         </div>
-                        <div class="small text-secondary mb-2">Prereqs: ${prereqText}</div>
+                        <div class="small text-secondary mb-2">${course.choice ? (course.choiceLabel || 'Choose a course') + (course.options && course.options.length ? ' (' + course.options.length + ' preapproved options)' : '') : 'Prereqs: ' + prereqText}</div>
                         ${completedBadge}
                     </div>
                 `;
@@ -428,7 +455,7 @@ function renderMapPreview(selectedMap) {
 
 function initializeBuilder(roadmap) {
     builderState.semesters = roadmap.map(term => {
-        const rows = term.courses.filter(course => !course.completed).map(course => ({ courseId: course.id, grade: '', overridePrereqs: false }));
+        const rows = term.courses.filter(course => !course.completed).map(course => ({ courseId: course.id || '', grade: '', overridePrereqs: false, groupId: course.groupId || '', slotId: course.slotId || '', options: course.options || [], choiceLabel: course.choiceLabel || '', slotTitle: course.title || '', credits: course.credits }));
         if (rows.length === 0) rows.push({ courseId: '', grade: '', overridePrereqs: false });
         return { rows };
     });
@@ -484,9 +511,11 @@ function renderSemesterBuilder() {
 }
 
 function renderBuilderRow(semIndex, rowIndex, row) {
-    const courseOptions = Object.keys(catalogData).sort().map(courseId => {
+    const allowed = (row.options && row.options.length) ? row.options.slice() : Object.keys(catalogData).sort();
+    if (row.courseId && !allowed.includes(row.courseId)) allowed.unshift(row.courseId);
+    const courseOptions = allowed.map(courseId => {
         const selected = row.courseId === courseId ? 'selected' : '';
-        const title = catalogData[courseId].title || courseId;
+        const title = (catalogData[courseId] || {}).title || courseId;
         return `<option value="${courseId}" ${selected}>${courseId} — ${title}</option>`;
     }).join('');
 
@@ -508,6 +537,7 @@ function renderBuilderRow(semIndex, rowIndex, row) {
 
     return `
         <div class="builder-row mb-3 p-3 rounded border bg-white">
+            ${row.slotTitle ? '<div class="small text-muted mb-2">' + row.slotTitle + (row.choiceLabel ? ' — ' + row.choiceLabel : '') + '</div>' : ''}
             <div class="row g-3 align-items-end">
                 <div class="col-md-6">
                     <label class="form-label fw-semibold">Course</label>
@@ -586,7 +616,7 @@ function updateBuilderValidation() {
     const warnings = [];
 
     // Collect all courses that are in the active roadmap map to ignore out-of-plan prerequisites
-    const mapCourses = new Set();
+    const mapCourses = new Set(planCourseIds);
     const mapData = window.courseMaps && window.courseMaps[currentMap];
     if (mapData && mapData.terms) {
         mapData.terms.forEach(term => {
@@ -683,6 +713,10 @@ function updateBuilderValidation() {
         </div>
     `;
 
+    if (progressData && progressData.length) {
+        gpaSummary += '<div class="alert alert-light border mb-3 py-2 small"><strong>Requirement groups:</strong> ' +
+            progressData.map(g => g.name + ' ' + (g.completedCredits + g.plannedCredits) + '/' + g.creditsRequired + ' SCH').join(' · ') + '</div>';
+    }
     if (warnings.length === 0) {
         summary.innerHTML = `${gpaSummary}<div class="alert alert-success mb-0">No prerequisite or grade warnings detected. Your schedule plan looks valid.</div>`;
     } else {
@@ -824,9 +858,19 @@ function expectedGraduationLabel(termCount) {
 function refreshCatalogNote() {
     if (!catalogNote || !window.UTDTerms) return;
     const info = window.UTDTerms.catalogForStartTerm(currentStartTerm());
-    catalogNote.textContent = 'Catalog: ' + info.label +
-        '. Major requirements are unverified — confirm with your advisor. ' +
-        'Course term availability is assumed, not guaranteed.';
+    const verifiedMap = window.requirementsVerified || {};
+    const isVerified = !info.provisional && verifiedMap[String(info.catalogYear)] === true;
+    catalogNote.textContent = 'Catalog: ' + info.label + '. ' +
+        (isVerified
+            ? 'CS requirements verified against the official ' + info.catalogYear + ' catalog. '
+            : 'Major requirements are unverified for this start term. ') +
+        'Confirm with your advisor. Course term availability is assumed, not guaranteed.';
+    const majorHelp = document.getElementById('majorHelp');
+    if (majorHelp) {
+        majorHelp.textContent = isVerified
+            ? 'Computer Science requirements verified for the ' + info.catalogYear + ' catalog. Other majors coming school by school. Confirm with your advisor.'
+            : 'Only Computer Science is available so far, and requirements are unverified/provisional for this start term. Confirm with your advisor.';
+    }
     if (mapSelect && mapSelect.value !== info.mapKey) {
         mapSelect.value = info.mapKey;
         currentMap = info.mapKey;
@@ -871,7 +915,13 @@ function collectPlanState() {
                 courseId: r.courseId || '',
                 grade: r.grade || '',
                 source: r.grade === 'T' ? 'transfer' : 'utd',
-                overridePrereqs: r.overridePrereqs === true
+                overridePrereqs: r.overridePrereqs === true,
+                groupId: r.groupId || '',
+                slotId: r.slotId || '',
+                options: r.options || [],
+                choiceLabel: r.choiceLabel || '',
+                slotTitle: r.slotTitle || '',
+                credits: r.credits || null
             }))
         }))
     };
@@ -894,11 +944,22 @@ function applyPlanState(plan) {
     refreshCatalogNote();
     if (Array.isArray(plan.terms) && plan.terms.length) {
         builderState.semesters = plan.terms.map(term => ({
-            rows: (term.rows && term.rows.length ? term.rows : [{ courseId: '', grade: '' }]).map(r => ({
-                courseId: r.courseId || '',
-                grade: r.grade || '',
-                overridePrereqs: r.overridePrereqs === true
-            }))
+            rows: (term.rows && term.rows.length ? term.rows : [{ courseId: '', grade: '' }]).map(r => {
+                const legacy = { FREE_ELECTIVES: 'free-electives', LPC: 'core', CREATIVE_ARTS: 'core', AM_HISTORY: 'core', SOC_BEHAV: 'core', LIFE_PHYS: 'core', COMP_AREA: 'core',
+                    CS_TECH_ELECTIVE_1: 'major-technical-electives', CS_TECH_ELECTIVE_2: 'major-technical-electives', CS_TECH_ELECTIVE_3: 'major-technical-electives' };
+                const isLegacy = legacy[r.courseId];
+                return {
+                    courseId: isLegacy ? '' : (r.courseId || ''),
+                    grade: r.grade || '',
+                    overridePrereqs: r.overridePrereqs === true,
+                    groupId: r.groupId || isLegacy || '',
+                    slotId: r.slotId || (isLegacy ? 'legacy-' + r.courseId : ''),
+                    options: r.options || [],
+                    choiceLabel: r.choiceLabel || (isLegacy ? 'Legacy placeholder — pick a real course' : ''),
+                    slotTitle: r.slotTitle || (isLegacy ? r.courseId : ''),
+                    credits: r.credits || null
+                };
+            })
         }));
         if (document.getElementById('semesterBuilderRows')) renderSemesterBuilder();
     }
