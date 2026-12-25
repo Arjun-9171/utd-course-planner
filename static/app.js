@@ -248,11 +248,11 @@ document.getElementById('plannerForm').addEventListener('submit', async (e) => {
             (c.options || []).forEach(o => planCourseIds.add(o));
         }));
 
-        renderRoadmap(data.roadmap, currentMap);
         if (data.roadmap && data.roadmap.length > 0 && !data.roadmap[0].error) {
             initializeBuilder(data.roadmap);
             if (previewCard) previewCard.style.display = 'none';
         }
+        renderRoadmap(data.roadmap, currentMap);
         
         if (emailInput && passwordInput) {
             emailInput.value = '';
@@ -332,62 +332,15 @@ function renderRoadmap(roadmap, selectedMap) {
                 const pct = g.creditsRequired ? Math.min(100, Math.round(100 * (g.completedCredits + g.plannedCredits) / g.creditsRequired)) : 0;
                 return '<div class="mb-2"><div class="d-flex justify-content-between small"><span>' + g.name + '</span><span>' +
                     g.completedCredits + ' completed + ' + g.plannedCredits + ' planned / ' + g.creditsRequired + ' SCH</span></div>' +
-                    '<div class="progress" style="height:8px"><div class="progress-bar bg-success" style="width:' + pct + '%"></div></div></div>';
+                    '<div class="progress" style="height:8px"><div class="progress-bar" style="width:' + pct + '%;background-color:' + (window.UTDDiagram ? window.UTDDiagram.groupColor(g.groupId) : '#198754') + '"></div></div></div>';
             }).join('') + '</div>';
         outputContainer.appendChild(prog);
     }
 
-    const mapGrid = document.createElement('div');
-    mapGrid.className = 'map-grid';
-
-    roadmap.forEach((semester, index) => {
-        let coursesHtml = '';
-        if (semester.courses.length === 0 || semester.credits === 0) {
-            coursesHtml = `
-                <div class="text-center py-4 bg-white border rounded shadow-sm">
-                    <span class="fs-4">🎓</span>
-                    <div class="fw-semibold text-success mt-2">Term Completed / Graduated!</div>
-                    <div class="small text-muted">No courses remaining.</div>
-                </div>
-            `;
-        } else {
-            semester.courses.forEach(course => {
-                const completedBadge = course.completed ? '<span class="badge bg-success ms-2">Completed</span>' : '';
-                const prereqText = formatPrereqs(course.prereqs);
-                coursesHtml += `
-                    <div class="map-node shadow-sm rounded bg-white p-3 mb-3">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <div>
-                                <span class="badge course-badge me-2 p-2">${course.id || 'CHOICE'}</span>
-                                <span class="fw-semibold text-dark">${course.title}</span>
-                            </div>
-                            <span class="text-muted small fw-bold">${course.credits} cr</span>
-                        </div>
-                        <div class="small text-secondary mb-2">${course.choice ? (course.choiceLabel || 'Choose a course') + (course.options && course.options.length ? ' (' + course.options.length + ' preapproved options)' : '') : 'Prereqs: ' + prereqText}</div>
-                        ${completedBadge}
-                    </div>
-                `;
-            });
-        }
-
-        const semCard = document.createElement('div');
-        semCard.className = 'map-column';
-        semCard.innerHTML = `
-            <div class="map-term-card rounded-3 shadow-sm p-3 bg-light mb-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div>
-                        <h5 class="mb-1 fw-bold text-success">${termLabelForIndex(index)}</h5>
-                        <div class="small text-muted">${semester.credits} planned credits</div>
-                    </div>
-                    <span class="badge bg-primary rounded-pill">Term ${index + 1}</span>
-                </div>
-                <div>${coursesHtml}</div>
-            </div>
-        `;
-        mapGrid.appendChild(semCard);
-    });
-
-    outputContainer.appendChild(mapGrid);
+    const diagramHost = document.createElement('div');
+    diagramHost.id = 'pathwayDiagram';
+    outputContainer.appendChild(diagramHost);
+    renderDiagram();
 }
 
 function renderMapPreview(selectedMap) {
@@ -455,7 +408,7 @@ function renderMapPreview(selectedMap) {
 
 function initializeBuilder(roadmap) {
     builderState.semesters = roadmap.map(term => {
-        const rows = term.courses.filter(course => !course.completed).map(course => ({ courseId: course.id || '', grade: '', overridePrereqs: false, groupId: course.groupId || '', slotId: course.slotId || '', options: course.options || [], choiceLabel: course.choiceLabel || '', slotTitle: course.title || '', credits: course.credits }));
+        const rows = term.courses.filter(course => !course.completed).map(course => ({ courseId: course.id || '', grade: '', overridePrereqs: false, groupId: course.groupId || '', slotId: course.slotId || '', options: course.options || [], choiceLabel: course.choiceLabel || '', slotTitle: course.title || '', credits: course.credits, corequisiteOf: course.corequisiteOf || null, groupKind: course.groupKind || '' }));
         if (rows.length === 0) rows.push({ courseId: '', grade: '', overridePrereqs: false });
         return { rows };
     });
@@ -508,6 +461,7 @@ function renderSemesterBuilder() {
 
     attachBuilderListeners();
     updateBuilderValidation();
+    renderDiagram();
 }
 
 function renderBuilderRow(semIndex, rowIndex, row) {
@@ -944,7 +898,9 @@ function collectPlanState() {
                 options: r.options || [],
                 choiceLabel: r.choiceLabel || '',
                 slotTitle: r.slotTitle || '',
-                credits: r.credits || null
+                credits: r.credits || null,
+                corequisiteOf: r.corequisiteOf || null,
+                groupKind: r.groupKind || ''
             }))
         }))
     };
@@ -980,7 +936,9 @@ function applyPlanState(plan) {
                     options: r.options || [],
                     choiceLabel: r.choiceLabel || (isLegacy ? 'Legacy placeholder — pick a real course' : ''),
                     slotTitle: r.slotTitle || (isLegacy ? r.courseId : ''),
-                    credits: r.credits || null
+                    credits: r.credits || null,
+                    corequisiteOf: r.corequisiteOf || null,
+                    groupKind: r.groupKind || ''
                 };
             })
         }));
@@ -1041,4 +999,429 @@ document.addEventListener('change', (event) => {
     if (event.target.closest && event.target.closest('#builderContainer, #plannerForm')) {
         scheduleAutosave();
     }
+});
+
+
+// ------------------ Phase 5: graduation pathway diagram ------------------
+// Renders from builderState so grade entry, choice picks, and term moves
+// reflect immediately. Pure math lives in static/diagram.js (UTDDiagram).
+let diagramShowEdges = true;
+let diagramShowCritical = false;
+let diagramSelectedKey = null;
+let diagramRendering = false;
+
+function diagramEsc(value) {
+    return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function diagramPriorCredits() {
+    const prior = [];
+    completedSet.forEach(cid => prior.push({ courseId: cid, source: 'utd' }));
+    transferSet.forEach(cid => {
+        if (!completedSet.has(cid)) prior.push({ courseId: cid, source: 'transfer' });
+    });
+    return prior;
+}
+
+function diagramTermCaps(termCount) {
+    const caps = [];
+    const fallback = Number(creditInput && creditInput.value) || 15;
+    for (let i = 0; i < termCount; i++) {
+        const input = semCreditLimits && semCreditLimits[i];
+        caps.push(input ? (Number(input.value) || fallback) : Math.max(fallback, 18));
+    }
+    return caps;
+}
+
+function diagramSummerTerms(termCount) {
+    const summers = {};
+    try {
+        const seq = window.UTDTerms.termSequence(currentStartTerm(), termCount, includeSummers());
+        seq.forEach((t, i) => { if (t.isSummer) summers[i] = true; });
+    } catch (e) { /* labels fall back; caps stay non-summer */ }
+    return summers;
+}
+
+function renderDiagram() {
+    const host = document.getElementById('pathwayDiagram');
+    if (!host || !window.UTDDiagram || diagramRendering) return;
+    if (!builderState.semesters.length) return;
+    diagramRendering = true;
+    try {
+        const D = window.UTDDiagram;
+        const nodes = D.buildNodes(builderState.semesters, diagramPriorCredits(), catalogData);
+        const edges = D.buildEdges(nodes, catalogData);
+        const warnings = D.detectWarnings(nodes, edges, catalogData, {
+            termCaps: diagramTermCaps(builderState.semesters.length),
+            summerTerms: diagramSummerTerms(builderState.semesters.length),
+            planCourseIds: planCourseIds
+        });
+        const warnByNode = {};
+        warnings.forEach(w => {
+            if (w.nodeKey && w.severity === 'warning') {
+                (warnByNode[w.nodeKey] = warnByNode[w.nodeKey] || []).push(w);
+            }
+        });
+        const summary = D.summarize(nodes);
+        const critical = D.criticalPath(nodes, edges);
+        const criticalKeys = {};
+        critical.keys.forEach(k => { criticalKeys[k] = true; });
+        const gradLabel = summary.lastTermIndex !== null
+            ? termLabelForIndex(summary.lastTermIndex) : '—';
+        const earliestIdx = (summary.currentTermIndex !== null && critical.length)
+            ? summary.currentTermIndex + critical.length - 1 : null;
+        const earliestLabel = earliestIdx !== null ? termLabelForIndex(earliestIdx) : '—';
+        const warningCount = warnings.filter(w => w.severity === 'warning').length;
+
+        const legendGroups = [];
+        const seenGroups = {};
+        (progressData || []).forEach(g => {
+            if (!seenGroups[g.groupId]) {
+                seenGroups[g.groupId] = true;
+                legendGroups.push({ id: g.groupId, name: g.name });
+            }
+        });
+        const legendHtml =
+            '<span><span class="swatch" style="background:#e6f4ea"></span>Completed</span>' +
+            '<span><span class="swatch" style="background:#fff4e0"></span>Current term</span>' +
+            '<span><span class="swatch" style="background:#ffffff"></span>Planned</span>' +
+            '<span><span class="swatch" style="background:#f3e8f7"></span>Choice unpicked</span>' +
+            '<span><span class="swatch" style="background:#fdecea"></span>Warning</span>' +
+            legendGroups.map(g =>
+                '<span><span class="swatch" style="background:' + D.groupColor(g.id) +
+                '"></span>' + diagramEsc(g.name) + '</span>').join('');
+
+        const priorNodes = nodes.filter(n => n.prior);
+        const columns = [];
+        if (priorNodes.length) {
+            columns.push({ termIndex: -1, label: 'Prior credit', nodes: priorNodes });
+        }
+        builderState.semesters.forEach((sem, i) => {
+            columns.push({
+                termIndex: i, label: termLabelForIndex(i),
+                nodes: nodes.filter(n => n.termIndex === i && !n.empty)
+            });
+        });
+
+        const columnsHtml = columns.map(col => {
+            const credits = col.nodes.reduce((sum, n) =>
+                sum + (n.credits === null ? 0 : n.credits), 0);
+            const termWarnings = warnings.filter(w =>
+                w.termIndex === col.termIndex && w.severity === 'warning');
+            const nodesHtml = col.nodes.length ? col.nodes.map(node => {
+                const hasWarning = !!warnByNode[node.key];
+                const state = D.courseState(node, summary.currentTermIndex, hasWarning);
+                const groupName = ((progressData || []).find(g => g.groupId === node.groupId) || {}).name || node.groupId;
+                const badges = [];
+                if (node.prior) badges.push('<span class="diagram-badge">' +
+                    (node.priorSource === 'transfer' ? 'Transfer/AP' : 'UTD completed') + '</span>');
+                if (node.grade && !node.prior) badges.push('<span class="diagram-badge">Grade ' + diagramEsc(node.grade) + '</span>');
+                if (node.choiceUnpicked) badges.push('<span class="diagram-badge">Pick a course</span>');
+                if (hasWarning) badges.push('<span class="diagram-badge badge-warning">⚠ ' +
+                    warnByNode[node.key].length + ' warning' + (warnByNode[node.key].length > 1 ? 's' : '') + '</span>');
+                if (diagramShowCritical && criticalKeys[node.key]) {
+                    badges.push('<span class="diagram-badge badge-critical">Critical path</span>');
+                }
+                const draggable = node.prior ? '' : ' draggable="true"';
+                return '<div class="diagram-node state-' + state +
+                    (diagramShowCritical && criticalKeys[node.key] ? ' node-critical' : '') +
+                    ' rounded shadow-sm p-2 mb-2" tabindex="0" role="button"' + draggable +
+                    ' data-node-key="' + node.key + '" data-term-index="' + node.termIndex +
+                    '" data-row-index="' + node.rowIndex + '"' +
+                    ' style="border-left-color:' + D.groupColor(node.groupId) + '"' +
+                    ' aria-label="' + diagramEsc((node.courseId || node.title) + ', ' + state) + '">' +
+                    '<div class="d-flex justify-content-between align-items-start">' +
+                    '<span class="badge course-badge p-1">' + diagramEsc(node.courseId || 'CHOICE') + '</span>' +
+                    '<span class="text-muted small fw-bold">' +
+                    (node.credits === null ? '? cr' : node.credits + ' cr') + '</span></div>' +
+                    '<div class="fw-semibold small mt-1">' + diagramEsc(node.title) + '</div>' +
+                    (groupName ? '<div class="small text-secondary">' + diagramEsc(groupName) + '</div>' : '') +
+                    (badges.length ? '<div class="d-flex flex-wrap gap-1 mt-1">' + badges.join('') + '</div>' : '') +
+                    '</div>';
+            }).join('') : '<div class="text-center py-3 bg-white border rounded small text-muted">No courses</div>';
+            return '<div class="diagram-term" data-term-index="' + col.termIndex + '">' +
+                '<div class="diagram-term-card rounded-3 shadow-sm p-2 bg-light">' +
+                '<div class="diagram-term-header bg-light pb-2">' +
+                '<div class="d-flex justify-content-between align-items-center">' +
+                '<h6 class="mb-0 fw-bold text-success">' + diagramEsc(col.label) + '</h6>' +
+                (col.termIndex >= 0 ? '<span class="badge bg-primary rounded-pill">Term ' + (col.termIndex + 1) + '</span>' : '') +
+                '</div><div class="small text-muted">' + credits + ' SCH' +
+                (termWarnings.length ? ' · <span class="text-danger fw-semibold">' +
+                    termWarnings.length + ' warning' + (termWarnings.length > 1 ? 's' : '') + '</span>' : '') +
+                '</div></div>' + nodesHtml + '</div></div>';
+        }).join('');
+
+        const warningsHtml = warnings.length
+            ? '<div class="alert ' + (warningCount ? 'alert-warning' : 'alert-info') +
+              ' py-2 small mb-3"><strong>Diagram checks:</strong><ul class="mb-0 mt-1">' +
+              warnings.slice(0, 12).map(w => '<li>' +
+                  (w.termIndex >= 0 ? diagramEsc(termLabelForIndex(w.termIndex)) + ' — ' : '') +
+                  diagramEsc(w.message) + '</li>').join('') +
+              (warnings.length > 12 ? '<li>…and ' + (warnings.length - 12) + ' more.</li>' : '') +
+              '</ul><div class="mt-1">Warnings never reorder your plan — move courses yourself below or in the builder.</div></div>'
+            : '<div class="alert alert-success py-2 small mb-3">No diagram warnings: prerequisites, corequisites, duplicates, and term loads check out.</div>';
+
+        host.innerHTML =
+            '<div class="diagram-toolbar mb-2">' +
+            '<div class="form-check form-switch mb-0">' +
+            '<input class="form-check-input" type="checkbox" id="diagramEdgesToggle"' +
+            (diagramShowEdges ? ' checked' : '') + '>' +
+            '<label class="form-check-label small fw-semibold" for="diagramEdgesToggle">Prerequisite lines</label></div>' +
+            '<div class="form-check form-switch mb-0">' +
+            '<input class="form-check-input" type="checkbox" id="diagramCriticalToggle"' +
+            (diagramShowCritical ? ' checked' : '') + '>' +
+            '<label class="form-check-label small fw-semibold" for="diagramCriticalToggle">Critical path</label></div>' +
+            '<button type="button" class="btn btn-sm btn-outline-secondary" id="diagramCopyBtn">Copy summary</button>' +
+            '<button type="button" class="btn btn-sm btn-outline-secondary" id="diagramPrintBtn">Print pathway</button>' +
+            '<span class="small text-muted ms-auto">Est. graduation <strong>' + diagramEsc(gradLabel) +
+            '</strong> · ' + summary.remainingCredits + ' SCH remaining' +
+            (summary.unknownCreditCourses ? ' (+' + summary.unknownCreditCourses + ' unknown-credit)' : '') +
+            '</span></div>' +
+            '<div class="small mb-2">Critical path (' + critical.length + ' course' +
+            (critical.length === 1 ? '' : 's') + '): <strong>' +
+            diagramEsc(critical.courseIds.join(' → ') || 'none remaining') + '</strong>' +
+            (critical.length ? ' · earliest finish by chain: <strong>' + diagramEsc(earliestLabel) + '</strong>' : '') +
+            '</div>' +
+            '<div class="diagram-legend mb-2">' + legendHtml + '</div>' +
+            warningsHtml +
+            '<div id="diagramDetail"></div>' +
+            '<div class="diagram-scroll"><div class="diagram-canvas" id="diagramCanvas">' +
+            '<svg class="diagram-edges" id="diagramEdges" aria-hidden="true">' +
+            '<defs><marker id="diagramArrow" viewBox="0 0 10 10" refX="9" refY="5" ' +
+            'markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+            '<path d="M0,0 L10,5 L0,10 z" fill="#6c757d"></path></marker></defs></svg>' +
+            columnsHtml + '</div></div>' +
+            '<div class="small text-muted mt-1">Hover or focus a course to trace its prerequisite chain. ' +
+            'Click for details, grade entry, and move controls. Drag a course to another term, or use the move buttons.</div>';
+
+        host._diagram = { nodes, edges, warnings, critical };
+        attachDiagramListeners(host);
+        if (diagramSelectedKey) renderDiagramDetail(host, diagramSelectedKey, false);
+        requestAnimationFrame(() => drawDiagramEdges(host));
+    } finally {
+        diagramRendering = false;
+    }
+}
+
+function drawDiagramEdges(host) {
+    const canvas = host.querySelector('#diagramCanvas');
+    const svg = host.querySelector('#diagramEdges');
+    if (!canvas || !svg || !host._diagram) return;
+    svg.querySelectorAll('path[data-edge]').forEach(p => p.remove());
+    if (!diagramShowEdges) return;
+    const canvasRect = canvas.getBoundingClientRect();
+    svg.setAttribute('width', canvas.scrollWidth);
+    svg.setAttribute('height', canvas.scrollHeight);
+    const nodeEls = {};
+    host.querySelectorAll('.diagram-node').forEach(el => {
+        nodeEls[el.dataset.nodeKey] = el;
+    });
+    host._diagram.edges.forEach(edge => {
+        const fromEl = nodeEls[edge.fromKey];
+        const toEl = nodeEls[edge.toKey];
+        if (!fromEl || !toEl) return;
+        const a = fromEl.getBoundingClientRect();
+        const b = toEl.getBoundingClientRect();
+        const x1 = a.right - canvasRect.left + canvas.scrollLeft;
+        const y1 = a.top + a.height / 2 - canvasRect.top + canvas.scrollTop;
+        const x2 = b.left - canvasRect.left + canvas.scrollLeft;
+        const y2 = b.top + b.height / 2 - canvasRect.top + canvas.scrollTop;
+        const bend = Math.max(24, Math.abs(x2 - x1) / 2);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M' + x1 + ',' + y1 + ' C' + (x1 + bend) + ',' + y1 +
+            ' ' + (x2 - bend) + ',' + y2 + ' ' + x2 + ',' + y2);
+        path.setAttribute('data-edge', '1');
+        path.dataset.fromKey = edge.fromKey;
+        path.dataset.toKey = edge.toKey;
+        path.setAttribute('class',
+            (edge.kind === 'coreq' ? 'edge-coreq ' : '') +
+            (edge.orderOk ? '' : 'edge-bad'));
+        path.setAttribute('marker-end', 'url(#diagramArrow)');
+        svg.appendChild(path);
+    });
+}
+
+function highlightDiagramChain(host, key) {
+    if (!host._diagram) return;
+    if (!key) {
+        host.querySelectorAll('.diagram-node').forEach(el =>
+            el.classList.remove('node-dim', 'node-highlight'));
+        host.querySelectorAll('#diagramEdges path[data-edge]').forEach(p =>
+            p.classList.remove('edge-dim', 'edge-highlight'));
+        return;
+    }
+    const chain = window.UTDDiagram.chainFor(key, host._diagram.edges);
+    host.querySelectorAll('.diagram-node').forEach(el => {
+        const inChain = !!chain.all[el.dataset.nodeKey];
+        el.classList.toggle('node-dim', !inChain);
+        el.classList.toggle('node-highlight', inChain);
+    });
+    host.querySelectorAll('#diagramEdges path[data-edge]').forEach(p => {
+        const inChain = !!chain.all[p.dataset.fromKey] && !!chain.all[p.dataset.toKey];
+        p.classList.toggle('edge-dim', !inChain);
+        p.classList.toggle('edge-highlight', inChain);
+    });
+}
+
+function renderDiagramDetail(host, key, focusPanel) {
+    const panel = host.querySelector('#diagramDetail');
+    if (!panel || !host._diagram) return;
+    const node = host._diagram.nodes.find(n => n.key === key);
+    if (!node) { panel.innerHTML = ''; diagramSelectedKey = null; return; }
+    diagramSelectedKey = key;
+    const data = catalogData[node.courseId] || {};
+    const groupName = ((progressData || []).find(g => g.groupId === node.groupId) || {}).name || node.groupId || '—';
+    const nodeWarnings = host._diagram.warnings.filter(w => w.nodeKey === key);
+    const gradeOptions = GRADE_OPTIONS.map(g =>
+        '<option value="' + g + '"' + (node.grade === g ? ' selected' : '') + '>' +
+        (g === '' ? 'Select grade / transfer' : g) + '</option>').join('');
+    const canMove = !node.prior;
+    panel.innerHTML =
+        '<div class="diagram-detail card mb-3"><div class="card-body p-3">' +
+        '<div class="d-flex justify-content-between align-items-start">' +
+        '<div><strong>' + diagramEsc(node.courseId || 'Choice slot') + '</strong> — ' +
+        diagramEsc(node.title) + '<div class="small text-muted">' +
+        (node.termIndex >= 0 ? diagramEsc(termLabelForIndex(node.termIndex)) : 'Prior credit') +
+        ' · ' + (node.credits === null ? 'credits unknown' : node.credits + ' SCH') +
+        ' · Group: ' + diagramEsc(groupName) + '</div></div>' +
+        '<button type="button" class="btn btn-sm btn-outline-secondary" id="diagramDetailClose">Close (Esc)</button></div>' +
+        '<div class="small mt-2"><strong>Prerequisites:</strong> ' +
+        diagramEsc(formatPrereqs(data.prereqs || [])) +
+        (node.corequisiteOf ? '<br><strong>Corequisite:</strong> ' + diagramEsc(node.corequisiteOf) : '') +
+        '<br><strong>Minimum grade:</strong> C or better (C- does not satisfy prerequisites)' +
+        (node.choiceLabel ? '<br><strong>Choice:</strong> ' + diagramEsc(node.choiceLabel) +
+            (node.options.length ? ' (' + node.options.length + ' preapproved options — pick in the builder below)' : '') : '') +
+        '</div>' +
+        (nodeWarnings.length ? '<ul class="small text-danger mb-2 mt-2">' +
+            nodeWarnings.map(w => '<li>' + diagramEsc(w.message) + '</li>').join('') + '</ul>' : '') +
+        (canMove
+            ? '<div class="d-flex flex-wrap gap-2 align-items-end mt-2">' +
+              '<div><label class="form-label small fw-semibold mb-1" for="diagramGradeSelect">Grade</label>' +
+              '<select class="form-select form-select-sm" id="diagramGradeSelect">' + gradeOptions + '</select></div>' +
+              '<button type="button" class="btn btn-sm btn-outline-primary" id="diagramMovePrev"' +
+              (node.termIndex <= 0 ? ' disabled' : '') + '>← Move term earlier</button>' +
+              '<button type="button" class="btn btn-sm btn-outline-primary" id="diagramMoveNext"' +
+              (node.termIndex >= builderState.semesters.length - 1 ? ' disabled' : '') + '>Move term later →</button>' +
+              '</div>'
+            : '<div class="small text-muted mt-2">Prior credit — edit it in the Completed / Transfer inputs.</div>') +
+        '</div></div>';
+
+    const closeBtn = panel.querySelector('#diagramDetailClose');
+    if (closeBtn) closeBtn.addEventListener('click', () => {
+        diagramSelectedKey = null;
+        panel.innerHTML = '';
+        const el = host.querySelector('[data-node-key="' + key + '"]');
+        if (el) el.focus();
+    });
+    const gradeSelect = panel.querySelector('#diagramGradeSelect');
+    if (gradeSelect) gradeSelect.addEventListener('change', () => {
+        const row = builderState.semesters[node.termIndex].rows[node.rowIndex];
+        if (row) row.grade = gradeSelect.value;
+        renderSemesterBuilder();
+        scheduleAutosave();
+    });
+    const move = delta => {
+        builderState.semesters = window.UTDDiagram.moveRow(
+            builderState.semesters, node.termIndex, node.rowIndex, node.termIndex + delta);
+        diagramSelectedKey = null;
+        renderSemesterBuilder();
+        scheduleAutosave();
+    };
+    const prev = panel.querySelector('#diagramMovePrev');
+    const next = panel.querySelector('#diagramMoveNext');
+    if (prev) prev.addEventListener('click', () => move(-1));
+    if (next) next.addEventListener('click', () => move(1));
+    if (focusPanel && closeBtn) closeBtn.focus();
+}
+
+function attachDiagramListeners(host) {
+    const edgesToggle = host.querySelector('#diagramEdgesToggle');
+    if (edgesToggle) edgesToggle.addEventListener('change', () => {
+        diagramShowEdges = edgesToggle.checked;
+        drawDiagramEdges(host);
+    });
+    const criticalToggle = host.querySelector('#diagramCriticalToggle');
+    if (criticalToggle) criticalToggle.addEventListener('change', () => {
+        diagramShowCritical = criticalToggle.checked;
+        renderDiagram();
+    });
+    const printBtn = host.querySelector('#diagramPrintBtn');
+    if (printBtn) printBtn.addEventListener('click', () => window.print());
+    const copyBtn = host.querySelector('#diagramCopyBtn');
+    if (copyBtn) copyBtn.addEventListener('click', async () => {
+        const labels = builderState.semesters.map((_, i) => termLabelForIndex(i));
+        const text = window.UTDDiagram.summaryText(builderState.semesters, labels, catalogData);
+        try {
+            await navigator.clipboard.writeText(text);
+            copyBtn.textContent = 'Copied!';
+        } catch (e) {
+            copyBtn.textContent = 'Copy failed';
+        }
+        setTimeout(() => { copyBtn.textContent = 'Copy summary'; }, 2000);
+    });
+
+    host.querySelectorAll('.diagram-node').forEach(el => {
+        const key = el.dataset.nodeKey;
+        el.addEventListener('mouseenter', () => highlightDiagramChain(host, key));
+        el.addEventListener('mouseleave', () => highlightDiagramChain(host, null));
+        el.addEventListener('focus', () => highlightDiagramChain(host, key));
+        el.addEventListener('blur', () => highlightDiagramChain(host, null));
+        el.addEventListener('click', () => renderDiagramDetail(host, key, false));
+        el.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                renderDiagramDetail(host, key, true);
+            }
+        });
+        el.addEventListener('dragstart', event => {
+            event.dataTransfer.setData('text/plain', JSON.stringify({
+                termIndex: Number(el.dataset.termIndex),
+                rowIndex: Number(el.dataset.rowIndex)
+            }));
+            event.dataTransfer.effectAllowed = 'move';
+        });
+    });
+    host.querySelectorAll('.diagram-term').forEach(col => {
+        const target = Number(col.dataset.termIndex);
+        if (target < 0) return;
+        col.addEventListener('dragover', event => {
+            event.preventDefault();
+            col.classList.add('drop-target');
+        });
+        col.addEventListener('dragleave', () => col.classList.remove('drop-target'));
+        col.addEventListener('drop', event => {
+            event.preventDefault();
+            col.classList.remove('drop-target');
+            try {
+                const src = JSON.parse(event.dataTransfer.getData('text/plain'));
+                if (src.termIndex === target) return;
+                builderState.semesters = window.UTDDiagram.moveRow(
+                    builderState.semesters, src.termIndex, src.rowIndex, target);
+                diagramSelectedKey = null;
+                renderSemesterBuilder();
+                scheduleAutosave();
+            } catch (e) { /* not a diagram drag */ }
+        });
+    });
+    host.onkeydown = event => {
+        if (event.key === 'Escape' && diagramSelectedKey) {
+            const key = diagramSelectedKey;
+            diagramSelectedKey = null;
+            const panel = host.querySelector('#diagramDetail');
+            if (panel) panel.innerHTML = '';
+            const el = host.querySelector('[data-node-key="' + key + '"]');
+            if (el) el.focus();
+        }
+    };
+}
+
+let diagramResizeTimer = null;
+window.addEventListener('resize', () => {
+    clearTimeout(diagramResizeTimer);
+    diagramResizeTimer = setTimeout(() => {
+        const host = document.getElementById('pathwayDiagram');
+        if (host) drawDiagramEdges(host);
+    }, 150);
 });
