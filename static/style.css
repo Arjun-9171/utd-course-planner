@@ -45,3 +45,58 @@ body {
 .map-node .text-secondary {
     color: #5a6d65;
 }
+/* ---- Phase 5: graduation pathway diagram ---- */
+.diagram-toolbar { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+.diagram-legend { display:flex; flex-wrap:wrap; gap:.75rem; font-size:.8rem; }
+.diagram-legend .swatch { display:inline-block; width:.8rem; height:.8rem;
+    border-radius:.2rem; margin-right:.3rem; vertical-align:-.1rem;
+    border:1px solid rgba(0,0,0,.25); }
+.diagram-scroll { overflow-x:auto; overflow-y:hidden; padding-bottom:.5rem;
+    -webkit-overflow-scrolling:touch; }
+.diagram-canvas { position:relative; display:flex; gap:2.25rem;
+    align-items:flex-start; min-width:min-content; padding:.25rem; }
+.diagram-edges { position:absolute; inset:0; pointer-events:none;
+    overflow:visible; z-index:0; }
+.diagram-edges path { fill:none; stroke:#6c757d; stroke-width:1.5;
+    opacity:.45; }
+.diagram-edges path.edge-coreq { stroke-dasharray:4 3; }
+.diagram-edges path.edge-bad { stroke:#d55e00; opacity:.9; }
+.diagram-edges path.edge-highlight { stroke:#154734; stroke-width:2.5; opacity:1; }
+.diagram-edges path.edge-dim { opacity:.08; }
+.diagram-term { flex:0 0 248px; width:248px; position:relative; z-index:1; }
+.diagram-term-header { position:sticky; top:0; z-index:2; }
+.diagram-term.drop-target .diagram-term-card { outline:2px dashed #154734;
+    outline-offset:2px; }
+.diagram-node { border:1px solid rgba(21,71,52,.18); border-left:6px solid #7f7f7f;
+    background:#fff; cursor:pointer; position:relative; }
+.diagram-node:focus-visible { outline:3px solid #e87722; outline-offset:2px; }
+.diagram-node.state-completed { background:#e6f4ea; }
+.diagram-node.state-in-progress { background:#fff4e0; border-color:#e69f00; }
+.diagram-node.state-planned { background:#fff; }
+.diagram-node.state-choice-unpicked { background:#f3e8f7; border-style:dashed; }
+.diagram-node.state-warning { background:#fdecea; border-color:#d55e00; }
+.diagram-node.node-dim { opacity:.3; }
+.diagram-node.node-highlight { box-shadow:0 0 0 3px rgba(21,71,52,.45); }
+.diagram-node.node-critical { box-shadow:0 0 0 3px rgba(213,94,0,.65); }
+.diagram-node[draggable="true"] { cursor:grab; }
+.diagram-badge { font-size:.68rem; font-weight:700; border-radius:1rem;
+    padding:.1rem .45rem; background:#eef2f0; color:#154734; }
+.diagram-badge.badge-warning { background:#d55e00; color:#fff; }
+.diagram-badge.badge-critical { background:#7a3b00; color:#fff; }
+.diagram-detail { border:1px solid rgba(21,71,52,.25); }
+@media (max-width: 576px) {
+    .diagram-term { flex-basis:212px; width:212px; }
+    .diagram-canvas { gap:1.5rem; }
+}
+@media print {
+    nav, #auth-gate, .col-lg-4, #builderContainer, #cometPane,
+    .nav-tabs, .diagram-toolbar, .diagram-detail, #previewContainer {
+        display:none !important; }
+    .col-lg-8 { width:100% !important; flex:0 0 100% !important;
+        max-width:100% !important; }
+    .diagram-scroll { overflow:visible; }
+    .diagram-canvas { flex-wrap:wrap; min-width:0; }
+    .diagram-edges { display:none; }
+    .diagram-node { break-inside:avoid; }
+    body { background:#fff !important; }
+}
